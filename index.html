@@ -1,8 +1,6 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-   <script data-goatcounter="https://mahmoud-metwally.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
-   <script>addEventListener('load',function(){fetch('https://mahmoud-metwally.goatcounter.com/counter/TOTAL.json').then(function(r){return r.json()}).then(function(d){var n=String(d.count).replace(/[0-9]/g,function(x){return '٠١٢٣٤٥٦٧٨٩'[x]});var f=document.querySelector('footer');if(f)f.insertAdjacentHTML('beforeend',' · عدد الزيارات: <b style="color:#d9b25f">'+n+'</b>');var c=document.querySelector('.cinfo');if(c)c.insertAdjacentHTML('beforeend','<div style="margin-top:8px;color:#d9b25f">عدد زيارات الموقع: '+n+'</div>')}).catch(function(){})})</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>محمود متولي محاسب</title>
@@ -53,7 +51,7 @@ main,footer{position:relative;z-index:1}
 .top{position:fixed;z-index:30;top:14px;inset-inline:max(3vw,12px);display:flex;justify-content:space-between;align-items:center;pointer-events:none}
 .pill{pointer-events:auto;display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 18px;border-radius:999px;background:#ffffff12;border:1px solid #ffffff26;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);color:#fff;text-decoration:none;font:800 15px Cairo}
 .pill.cta{background:var(--gd);color:#1a1306;border-color:transparent}
-.links{display:flex;gap:6px}@media(max-width:700px){.links .opt{display:none}}
+.links{display:flex;gap:6px}.vc{color:var(--gd);pointer-events:auto}.vc b{font-family:"Noto Kufi Arabic";font-size:16px}@media(max-width:700px){.links .opt{display:none}}
 </style>
 <canvas id="sheet" aria-hidden="true"></canvas>
 <canvas id="bg" aria-hidden="true"></canvas>
@@ -64,7 +62,7 @@ main,footer{position:relative;z-index:1}
  <div class="reels" id="reels"></div>
  <div class="sub">من ٢٠١٨ لحد النهارده.. <b>والعداد لسه شغال</b></div>
 </div></div>
-<nav class="top"><a class="pill" href="#top">محمود متولي</a><div class="links"><a class="pill opt" href="#khebra">خبرتي</a><a class="pill opt" href="#qayd">قيد فريد</a><a class="pill cta" href="#tawasol">تواصل</a></div></nav>
+<nav class="top"><a class="pill" href="#top">محمود متولي</a><div class="links"><span class="pill vc" id="vc" hidden title="عدد زيارات الموقع"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg><b id="vcn"></b> زيارة</span><a class="pill opt" href="#khebra">خبرتي</a><a class="pill opt" href="#qayd">قيد فريد</a><a class="pill cta" href="#tawasol">تواصل</a></div></nav>
 
 <main>
 <style>
@@ -173,7 +171,15 @@ main,footer{position:relative;z-index:1}
 .pb h4{margin:0 0 6px;font:900 15px "Noto Kufi Arabic";color:#14213d}.pb div:last-child h4{color:#a3362b}.pb ul{margin:0;padding-inline-start:16px;font-size:14.5px}.pb li{margin:3px 0}
 .dv{background:#0b100f;border-radius:24px;padding:9px;box-shadow:0 30px 50px #0006;transform:rotate(-3deg)}
 .sc{background:#f5f7f6;color:#0f1d19;border-radius:17px;overflow:hidden;display:grid;grid-template-columns:54px minmax(0,1fr);min-height:230px}
-.sd{background:var(--c);padding:10px 8px;display:flex;flex-direction:column;gap:8px;align-items:center}.sd i{width:28px;height:28px;border-radius:9px;background:#ffffff50}.sd i:first-child{background:#fff}
+.sd{background:var(--c);padding:10px 8px;display:flex;flex-direction:column;gap:8px;align-items:center}
+.tb{width:34px;height:34px;border-radius:10px;border:0;background:#ffffff40;color:#fff;font:800 15px Cairo;cursor:pointer;transition:.2s}.tb.on{background:#fff;color:var(--c)}.tb:hover{transform:scale(1.08)}
+.mh{display:flex;justify-content:space-between;align-items:center;gap:8px}.nq{border:0;border-radius:999px;background:var(--c);color:#fff;font:800 12px Cairo;padding:6px 12px;cursor:pointer;white-space:nowrap}.nq:active{transform:scale(.95)}
+.vw{display:none;animation:vin .35s ease}.vw.on{display:block}@keyframes vin{from{opacity:0;transform:translateY(8px)}}
+.kt{all:unset;cursor:pointer;background:#fff;border-radius:11px;padding:7px 9px;box-shadow:0 2px 8px #0001;transition:.2s}.kt:hover,.kt.on{box-shadow:0 0 0 2px var(--c)}
+.br{position:relative}.br i{cursor:pointer;transition:opacity .2s,transform .2s;transform-origin:bottom}.br i:hover,.br i:focus{opacity:1;transform:scaleY(1.06);outline:none}
+.tip{position:absolute;top:-30px;left:50%;transform:translateX(-50%);background:#14213d;color:#fff;font:700 11.5px Cairo;padding:3px 9px;border-radius:7px;white-space:nowrap;opacity:0;transition:.2s;pointer-events:none}.tip.on{opacity:1}
+.jr{width:100%;border-collapse:collapse;font-size:12px;background:#fff;border-radius:11px;overflow:hidden;margin-top:9px}.jr th{background:#14213d;color:#fff;padding:5px 6px;text-align:start}.jr td{padding:5px 6px;border-bottom:1px solid #eee}.jr td:nth-child(n+2){text-align:end;white-space:nowrap}.jr tr.new{animation:nr 1.2s ease}@keyframes nr{from{background:#d9b25f66}}
+.al{list-style:none;margin:9px 0 0;padding:0;font-size:12.5px}.al li{background:#fff;border-radius:9px;padding:6px 9px;margin-bottom:6px;border-inline-start:4px solid var(--c)}.al li.g{border-color:#2e9e6a;color:#1f7a4f;font-weight:800}
 .mn{padding:12px}.mn b{font-size:14px}
 .kp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:9px 0}.kp div{background:#fff;border-radius:11px;padding:7px 9px;box-shadow:0 2px 8px #0001}
 .kp small{display:block;font-size:11.5px;color:#56645f}.kp strong{font-size:17px;color:#14213d;white-space:nowrap}
@@ -252,7 +258,8 @@ document.getElementById('m1').innerHTML=mk(S1);document.getElementById('m2').inn
 
 /* jobs */
 const J=[
- ['#d9b25f','٢٠٢٦','حتى الآن','مدارس نهضة التعليم','محاسب مالي · الدمام، السعودية',['المحاسب الوحيد والقائم بكل الأعمال المالية','تجهيز سجلات ومستندات فحص ضريبة القيمة المضافة لدى هيئة الزكاة والضريبة والجمارك','استلام حسابات جمعية التنمية الأهلية بحي الروضة'],'دوام كامل'],
+ ['#d9b25f','٢٠٢٦','حتى الآن','مدارس نهضة التعليم','محاسب مالي · الدمام، السعودية',['المحاسب الوحيد والقائم بكل الأعمال المالية','تجهيز سجلات ومستندات فحص ضريبة القيمة المضافة لدى هيئة الزكاة والضريبة والجمارك'],'دوام كامل'],
+ ['#efe8d6','٢٠٢٦','حتى الآن','جمعية التنمية الأهلية بحي الروضة','محاسب · الدمام، السعودية',['استلام حسابات الجمعية من الأول','سندات قبض وصرف وقيود يومية بدورة اعتماد','الأندية التابعة كمراكز تكلفة وتسوية العهد'],'استلام حسابات'],
  ['#efe8d6','٢٠١٩','لحد نوفمبر ٢٠٢٥','مدارس الرسالة الخاصة للغات','محاسب مالي · الفيوم، مصر',['رواتب ومطابقة أوقات عمل الموظفين','تسويات بنكية ومطابقة الرصيد شهريًا','قيود يومية ودفتر أستاذ ومستحقات ومقدمات','جرد الأصول الثابتة وتقارير للإدارة','لجنة المشتريات وتحصيل الرسوم'],'دوام كامل'],
  ['#d9b25f','٢٠٢١','لحد مايو ٢٠٢٣','الدار العربية لاستقدام العمالة','محاسب مالي · الفيوم، مصر',['بنيت النظام المحاسبي من الصفر','حسابات الموردين والعملاء والتحصيلات','تقارير يومية وشهرية لمدير الشركة','سلف الموظفين والخصومات والرواتب'],'دوام جزئي'],
  ['#efe8d6','٢٠٢٣','لحد مارس ٢٠٢٥','الوكيل للأجهزة المنزلية','محاسب مالي · الفيوم، مصر',['مطابقة حسابات الموردين آجل ونقدي','خصومات شهرية وربع سنوية وسنوية','ضريبة القيمة المضافة ١٤٪'],'دوام جزئي'],
@@ -280,9 +287,14 @@ const P=[
   x:['الرسوم إيراد مؤجل على ٩ شهور','خصومات الإخوة والموظفين بقواعد','تقرير ضريبة يفصل الصفري عن ١٥٪','ثلاث صلاحيات للمستخدمين']}
 ];
 const H=[40,62,48,80,55,72,90];
+const JR=[['من حـ/ الصندوق','٤٬٢٠٠',''],['إلى حـ/ الإيرادات','','٣٬٦٥٢'],['إلى حـ/ ضريبة القيمة المضافة','','٥٤٨']];
 document.getElementById('cards').innerHTML=P.map((p,i)=>`<article class="card" style="--c:${p.c};--i:${i}"><div class="cg"><div><div class="n">${ar(i+1)} / ${ar(P.length)}</div><h3>${p.n}</h3><p class="s">${p.s}</p>
 <div class="pb"><div><h4>مدين · المشكلة</h4><ul>${p.d.map(x=>`<li>${x}</li>`).join('')}</ul></div><div><h4>دائن · الحل</h4><ul>${p.x.map(x=>`<li>${x}</li>`).join('')}</ul></div></div></div>
-<div><div class="dv"><div class="sc"><div class="sd"><i></i><i></i><i></i><i></i></div><div class="mn"><b>قيد فريد · ${p.n}</b><div class="kp">${p.m.map((m,j)=>`<div><small>${m}</small><strong>${p.v[j]}</strong></div>`).join('')}</div><div class="br">${H.map(h=>`<i style="height:${(h+i*9)%70+30}%"></i>`).join('')}</div></div></div></div><div class="dm">شكل توضيحي بأرقام تجريبية</div></div></div></article>`).join('');
+<div><div class="dv" data-i="${i}"><div class="sc"><div class="sd" role="tablist">${['لوحة التحكم','دفتر اليومية','التنبيهات'].map((t,k)=>`<button class="tb${k?'':' on'}" data-v="${k}" title="${t}" aria-label="${t}">${['▦','☰','!'][k]}</button>`).join('')}</div><div class="mn"><div class="mh"><b>قيد فريد · ${p.n}</b><button class="nq">+ قيد جديد</button></div>
+<div class="vw on" data-v="0"><div class="kp">${p.m.map((m,j)=>`<button class="kt" data-j="${j}"><small>${m}</small><strong data-b="${p.v[j]}">${p.v[j]}</strong></button>`).join('')}</div><div class="br">${H.map((h,k)=>`<i tabindex="0" data-t="${['السبت','الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة'][k]}: ${ar(((h+i*9)%70+30)*137)} ر.س" style="height:${(h+i*9)%70+30}%"></i>`).join('')}<span class="tip"></span></div></div>
+<div class="vw" data-v="1"><table class="jr"><thead><tr><th>البيان</th><th>مدين</th><th>دائن</th></tr></thead><tbody>${JR.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join('')}</tbody></table></div>
+<div class="vw" data-v="2"><ul class="al">${p.d.concat(['كل القيود متوازنة ✓']).map((x,k)=>`<li class="${k==p.d.length?'g':''}">${k==p.d.length?x:'تم الحل: '+x}</li>`).join('')}</ul></div>
+</div></div></div><div class="dm">شاشة تفاعلية بأرقام تجريبية · جرب الأزرار</div></div></div></article>`).join('');
 
 /* words */
 const W=document.getElementById('words');const gold=['النضيفة،','بنيته','بإيدي.'];
@@ -293,6 +305,24 @@ const ws=[...W.children];
 const cio=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;cio.unobserve(e.target);const to=+e.target.dataset.to;if(RM){e.target.textContent=ar(to);return}const s=performance.now();const f=n=>{const k=Math.min(1,(n-s)/1400);e.target.textContent=ar(Math.round(to*(1-Math.pow(1-k,3))));if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)}),{threshold:.6});
 document.querySelectorAll('.cnt').forEach(c=>cio.observe(c));
 
+
+/* interactive screens */
+{const toAr=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]),toEn=t=>t.replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d));
+const cardsEl=document.getElementById('cards');
+const showTip=(b,i)=>{const t=b.querySelector('.tip'),r=i.getBoundingClientRect(),br=b.getBoundingClientRect();t.textContent=i.dataset.t;t.style.left=(r.left-br.left+r.width/2)+'px';t.classList.add('on')};
+cardsEl.addEventListener('pointerover',e=>{const i=e.target.closest('.br i');if(i)showTip(i.parentElement,i)});
+cardsEl.addEventListener('focusin',e=>{const i=e.target.closest('.br i');if(i)showTip(i.parentElement,i)});
+cardsEl.addEventListener('pointerout',e=>{const i=e.target.closest('.br i');if(i)i.parentElement.querySelector('.tip').classList.remove('on')});
+cardsEl.addEventListener('click',e=>{const dv=e.target.closest('.dv');if(!dv)return;
+ const tb=e.target.closest('.tb');if(tb){dv.querySelectorAll('.tb').forEach(b=>b.classList.toggle('on',b==tb));dv.querySelectorAll('.vw').forEach(v=>v.classList.toggle('on',v.dataset.v==tb.dataset.v));return}
+ const kt=e.target.closest('.kt');if(kt){dv.querySelectorAll('.kt').forEach(b=>b.classList.toggle('on',b==kt));const bars=dv.querySelectorAll('.br i');bars.forEach(b=>{b.style.height=(25+Math.random()*75)+'%'});return}
+ const bar=e.target.closest('.br i');if(bar){showTip(bar.parentElement,bar);return}
+ if(e.target.closest('.nq')){const st=dv.querySelector('.kt strong');if(st){const m=toEn(st.textContent).match(/\d+/);if(m)st.textContent=st.textContent.replace(/[٠-٩]+/,toAr(+m[0]+1))}
+  const tbd=dv.querySelector('.jr tbody'),amt=toAr((500+Math.round(Math.random()*4500)).toLocaleString('en-US')).replace(/,/g,'٬');
+  tbd.insertAdjacentHTML('afterbegin',`<tr class="new"><td>من حـ/ البنك</td><td>${amt}</td><td></td></tr><tr class="new"><td>إلى حـ/ العملاء</td><td></td><td>${amt}</td></tr>`);
+  const b=e.target.closest('.nq');b.textContent='✓ اترحّل';setTimeout(()=>b.textContent='+ قيد جديد',1200);
+  dv.querySelectorAll('.tb')[1].click()}
+});}
 /* scroll effects */
 const hz=document.querySelector('.hz'),trk=document.getElementById('trk'),me=document.getElementById('me'),cards=[...document.querySelectorAll('.card')];
 const fitHz=()=>{hz.style.height=(innerHeight+Math.max(0,trk.scrollWidth-innerWidth)+innerHeight*.3)+'px'};
@@ -396,5 +426,7 @@ window.__startFx=()=>{
 }
 </script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" onload="document.fonts.ready.then(()=>window.__startFx&&window.__startFx())"></script>
+<script data-goatcounter="https://mahmoud-metwally.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<script>addEventListener('load',function(){fetch('https://mahmoud-metwally.goatcounter.com/counter/TOTAL.json').then(function(r){return r.json()}).then(function(d){var n=String(d.count).replace(/[0-9]/g,function(x){return '٠١٢٣٤٥٦٧٨٩'[x]});var v=document.getElementById('vc');if(v){document.getElementById('vcn').textContent=n;v.hidden=false}var f=document.querySelector('footer');if(f)f.insertAdjacentHTML('beforeend',' · عدد الزيارات: <b style="color:#d9b25f">'+n+'</b>');var c=document.querySelector('.cinfo');if(c)c.insertAdjacentHTML('beforeend','<div style="margin-top:8px;color:#d9b25f">عدد زيارات الموقع: '+n+'</div>')}).catch(function(){})})</script>
 </body>
 </html>
