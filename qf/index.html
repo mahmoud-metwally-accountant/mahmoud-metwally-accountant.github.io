@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>قيد فريد</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="قيد فريد">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#3D4DB5">
+<meta name="format-detection" content="telephone=no">
+<meta name="robots" content="noindex, nofollow">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: linear-gradient(135deg, #A877E6, #3D4DB5); font-family: -apple-system, "SF Arabic", "Geeza Pro", Tahoma, sans-serif; -webkit-text-size-adjust: 100%; }
+  body { position: fixed; inset: 0; }
+  #top { position: absolute; top: 0; left: 0; right: 0; height: env(safe-area-inset-top, 0px); background: linear-gradient(90deg, #A877E6, #3D4DB5); }
+  #app { position: absolute; top: env(safe-area-inset-top, 0px); left: 0; right: 0; bottom: 0; border: 0; width: 100%; height: calc(100% - env(safe-area-inset-top, 0px)); background: #fff; display: block; }
+  #splash { position: absolute; inset: 0; z-index: 5; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; color: #fff; background: linear-gradient(135deg, #A877E6, #3D4DB5); transition: opacity .35s; }
+  #splash.hide { opacity: 0; pointer-events: none; }
+  #splash img { width: 108px; height: 108px; border-radius: 26px; box-shadow: 0 12px 30px rgba(0,0,0,.25); }
+  #splash h1 { margin: 0; font-size: 26px; }
+  #splash p { margin: 0; opacity: .85; font-size: 15px; }
+  .spin { width: 28px; height: 28px; border: 3px solid rgba(255,255,255,.35); border-top-color: #fff; border-radius: 50%; animation: s 1s linear infinite; }
+  @keyframes s { to { transform: rotate(360deg); } }
+  .btn { margin-top: 6px; background: #fff; color: #3D4DB5; border: 0; border-radius: 14px; padding: 12px 26px; font: inherit; font-size: 16px; font-weight: 700; }
+  #msg { display: none; text-align: center; padding: 0 28px; line-height: 1.7; }
+  #inst { position: absolute; inset: 0; z-index: 9; display: none; align-items: flex-end; background: rgba(0,0,0,.45); }
+  #inst .sh { width: 100%; background: #fff; color: #1d1d2b; border-radius: 22px 22px 0 0; padding: 22px 20px calc(20px + env(safe-area-inset-bottom, 0px)); box-sizing: border-box; }
+  #inst h2 { margin: 0 0 6px; font-size: 20px; display: flex; align-items: center; gap: 10px; }
+  #inst h2 img { width: 42px; height: 42px; border-radius: 10px; }
+  #inst ol { margin: 12px 0 16px; padding-inline-start: 22px; line-height: 2; font-size: 16px; }
+  #inst .sh svg { width: 20px; height: 20px; vertical-align: -4px; color: #007AFF; }
+  #inst .row { display: flex; gap: 10px; }
+  #inst .row button { flex: 1; border: 0; border-radius: 14px; padding: 13px; font: inherit; font-size: 15px; font-weight: 700; }
+  #inst .ok { background: #3D4DB5; color: #fff; } #inst .later { background: #eef0f7; color: #3D4DB5; }
+</style>
+</head>
+<body>
+<div id="top"></div>
+<iframe id="app" title="قيد فريد" allow="clipboard-write; clipboard-read; geolocation; camera; microphone"></iframe>
+
+<div id="splash">
+  <img src="apple-touch-icon.png" alt="">
+  <h1>قيد فريد</h1>
+  <div class="spin" id="spin"></div>
+  <p id="wait">جارٍ تجهيز البرنامج…</p>
+  <div id="msg"><p id="msgt"></p><button class="btn" id="retry">إعادة المحاولة</button></div>
+</div>
+
+<div id="inst" role="dialog" aria-modal="true">
+  <div class="sh">
+    <h2><img src="apple-touch-icon.png" alt="">ثبّت «قيد فريد» على جهازك</h2>
+    <div>ليفتح البرنامج من أيقونته مثل أي تطبيق وبملء الشاشة:</div>
+    <ol>
+      <li>اضغط زر المشاركة
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M8 7l4-4 4 4"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg>
+        أسفل الشاشة (أو أعلاها في الآيباد).</li>
+      <li>اختر «إضافة إلى الشاشة الرئيسية».</li>
+      <li>اضغط «إضافة»، ثم افتح البرنامج من الأيقونة الجديدة.</li>
+    </ol>
+    <div class="row"><button class="ok" id="instOk">فهمت</button><button class="later" id="instNo">المتابعة في المتصفح</button></div>
+  </div>
+</div>
+
+<script>
+(function () {
+  var APP = 'https://script.google.com/macros/s/AKfycbzXvs34taz04ItxBaMyPoWV6CkDed9WbYr3xIq-7Z3VMKqh1O16HPZ12S9nD7AkNgja/exec?ios=1';
+  var $ = function (id) { return document.getElementById(id); };
+  var frame = $('app'), splash = $('splash'), ready = false, timer = null, hiddenAt = 0;
+
+  function hideSplash() { ready = true; clearTimeout(timer); splash.classList.add('hide'); }
+  function fail(t) {
+    if (ready) return;
+    $('spin').style.display = 'none'; $('wait').style.display = 'none';
+    $('msgt').textContent = t; $('msg').style.display = 'block';
+  }
+  function load() {
+    ready = false;
+    splash.classList.remove('hide');
+    $('spin').style.display = ''; $('wait').style.display = ''; $('msg').style.display = 'none';
+    if (!navigator.onLine) { fail('لا يوجد اتصال بالإنترنت. تحقّق من الشبكة ثم أعد المحاولة.'); return; }
+    frame.src = APP + '&t=' + Date.now();
+    clearTimeout(timer);
+    timer = setTimeout(function () { fail('تأخّر فتح البرنامج. تحقّق من الاتصال ثم أعد المحاولة.'); }, 30000);
+  }
+  // البرنامج يرسل «جاهز» بعد ظهور شاشة الدخول أو الرئيسية؛ واحتياطًا نخفي الشاشة بعد تحميل الإطار بثوانٍ
+  window.addEventListener('message', function (e) {
+    if (!/^https:\/\/[a-z0-9-]+-script\.googleusercontent\.com$/.test(e.origin) && e.origin !== 'https://script.google.com') return;
+    if (e.data && e.data.qf === 'ready') hideSplash();
+  });
+  frame.addEventListener('load', function () { if (frame.src) setTimeout(hideSplash, 4000); });
+  $('retry').addEventListener('click', load);
+  window.addEventListener('online', function () { if (!ready) load(); });
+  // إذا بقي التطبيق في الخلفية أكثر من 6 ساعات يُعاد تحميله عند الرجوع
+  document.addEventListener('visibilitychange', function () {
+    if (document.hidden) hiddenAt = Date.now();
+    else if (hiddenAt && Date.now() - hiddenAt > 6 * 3600 * 1000) load();
+  });
+
+  // إرشاد التثبيت: يظهر فقط في Safari على الآيفون/الآيباد إذا لم يُفتح من الأيقونة
+  var ios = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  var standalone = window.navigator.standalone === true || (window.matchMedia && matchMedia('(display-mode: standalone)').matches);
+  var seen = false; try { seen = localStorage.getItem('qf_inst') === '1'; } catch (e) {}
+  if (ios && !standalone && !seen) $('inst').style.display = 'flex';
+  function closeInst(remember) { $('inst').style.display = 'none'; if (remember) try { localStorage.setItem('qf_inst', '1'); } catch (e) {} }
+  $('instOk').addEventListener('click', function () { closeInst(false); });
+  $('instNo').addEventListener('click', function () { closeInst(true); });
+
+  load();
+})();
+</script>
+</body>
+</html>
