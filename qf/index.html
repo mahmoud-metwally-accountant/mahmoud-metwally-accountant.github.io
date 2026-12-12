@@ -91,6 +91,7 @@
   window.addEventListener('message', function (e) {
     if (!/^https:\/\/[a-z0-9-]+-script\.googleusercontent\.com$/.test(e.origin) && e.origin !== 'https://script.google.com') return;
     if (e.data && e.data.qf === 'ready') hideSplash();
+    if (e.data && e.data.qf === 'reload') load(); // زر «تحديث» في البرنامج: إعادة التحميل داخل التطبيق
   });
   frame.addEventListener('load', function () { if (frame.src) setTimeout(hideSplash, 4000); });
   $('retry').addEventListener('click', load);
