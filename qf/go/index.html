@@ -45,9 +45,12 @@
   #setup label { display: block; font-size: 14px; font-weight: 700; margin: 12px 0 6px; }
   #setup input { width: 100%; box-sizing: border-box; border: 1.5px solid #d6d9e8; border-radius: 12px; padding: 12px; font: inherit; font-size: 15px; direction: ltr; text-align: left; }
   #setup input:focus { outline: none; border-color: #3D4DB5; }
+  #setup .rm { display: flex; align-items: center; gap: 8px; font-weight: 600; margin-top: 14px; }
+  #setup .rm input { width: 18px; height: 18px; padding: 0; }
+  #setup .go:disabled { opacity: .7; }
   #setup .er { color: #c0263b; font-size: 13px; min-height: 18px; margin-top: 6px; }
   #setup .go { width: 100%; margin-top: 10px; background: #3D4DB5; color: #fff; border: 0; border-radius: 14px; padding: 13px; font: inherit; font-size: 16px; font-weight: 700; }
-  #chg { position: absolute; bottom: calc(14px + env(safe-area-inset-bottom, 0px)); left: 0; right: 0; text-align: center; color: rgba(255,255,255,.8); font-size: 13px; text-decoration: underline; cursor: pointer; }
+  #chgX { position: absolute; bottom: calc(14px + env(safe-area-inset-bottom, 0px)); left: 0; right: 0; text-align: center; color: rgba(255,255,255,.8); font-size: 13px; text-decoration: underline; cursor: pointer; }
 </style>
 </head>
 <body>
@@ -59,21 +62,23 @@
   <h1>قيد فريد</h1>
   <div class="spin" id="spin"></div>
   <p id="wait">جارٍ تجهيز البرنامج…</p>
-  <div id="chg">تغيير رابط المدرسة</div>
   <div id="msg"><p id="msgt"></p><button class="btn" id="retry">إعادة المحاولة</button></div>
 </div>
 
 <div id="setup" role="dialog" aria-modal="true">
-  <div class="bx">
+  <form class="bx" id="sf" autocomplete="on" onsubmit="return false">
     <h2><img src="apple-touch-icon.png" alt="">قيد فريد</h2>
-    <p>أدخل رابط برنامج مدرستك مرة واحدة فقط، وسيُحفظ على هذا الجهاز. بعدها تدخل باسم المستخدم وكلمة السر كالمعتاد.</p>
-    <label for="su">رابط برنامج المدرسة</label>
-    <input id="su" type="url" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="https://script.google.com/macros/s/…/exec">
-    <label for="sn">اسم المدرسة (اختياري)</label>
-    <input id="sn" type="text" style="direction:rtl;text-align:right" placeholder="مثال: مدارس النهضة">
+    <p id="sp">تسجيل الدخول إلى برنامج مدرستك</p>
+    <label for="su">رابط البرنامج</label>
+    <input id="su" name="url" type="url" inputmode="url" autocomplete="url" autocapitalize="off" spellcheck="false" placeholder="https://script.google.com/macros/s/…/exec">
+    <label for="sn">اسم المستخدم</label>
+    <input id="sn" name="username" type="text" autocomplete="username" autocapitalize="off" spellcheck="false" style="direction:rtl;text-align:right">
+    <label for="sw">كلمة السر</label>
+    <input id="sw" name="password" type="password" autocomplete="current-password" style="direction:rtl;text-align:right">
+    <label class="rm"><input type="checkbox" id="sr" checked> تذكرني على هذا الجهاز (30 يومًا)</label>
     <div class="er" id="ser"></div>
-    <button class="go" id="sgo">حفظ ومتابعة</button>
-  </div>
+    <button class="go" id="sgo" type="submit">تسجيل الدخول ←</button>
+  </form>
 </div>
 
 <div id="inst" role="dialog" aria-modal="true">
@@ -93,11 +98,15 @@
 
 <script>
 (function () {
-  /* نسخة عامة: لا رابط ثابت. رابط برنامج المدرسة يُدخَل باليد مرة واحدة ويُحفظ على الجهاز (أو يُمرَّر ?app=…) */
+  /* نسخة عامة: الرابط واسم المستخدم وكلمة السر في شاشة دخول واحدة. يُحفظ الرابط والاسم فقط (عند «تذكرني»)، وكلمة السر لا تُحفظ أبدًا */
   var OK = /^https:\/\/script\.google\.com\/(a\/[^\/?#]+\/)?macros\/s\/[A-Za-z0-9_-]{20,}\/exec$/;
   function clean(u) { u = String(u || '').trim().replace(/[?#].*$/, ''); u = u.replace(/\/a\/~\//, '/'); return OK.test(u) ? u : ''; }
-  var qs = location.search, qa = (qs.match(/[?&]app=([^&]+)/) || [])[1], APP = '', NM = '';
-  try { if (qa) { var c0 = clean(decodeURIComponent(qa)); if (c0) localStorage.setItem('qf_app', c0); } if (/[?&]reset=1/.test(qs)) localStorage.removeItem('qf_app'); APP = clean(localStorage.getItem('qf_app')); NM = localStorage.getItem('qf_nm') || ''; } catch (e) {}
+  function lsg(k) { try { return localStorage.getItem(k) || ''; } catch (e) { return ''; } }
+  function lss(k, v) { try { if (v) localStorage.setItem(k, v); else localStorage.removeItem(k); } catch (e) { } }
+  var qs = location.search, qa = (qs.match(/[?&]app=([^&]+)/) || [])[1];
+  if (/[?&]reset=1/.test(qs)) { lss('qf_app', ''); lss('qf_u', ''); lss('qf_in', ''); }
+  var APP = clean(qa ? decodeURIComponent(qa) : lsg('qf_app')), IN = lsg('qf_in') === '1' && !!APP;
+  var src = null, srcO = '', pend = null;
   var $ = function (id) { return document.getElementById(id); };
   // فتح شاشة معيّنة في تبويب جديد من القائمة الجانبية (?s=اسم الشاشة) — أول تحميل فقط
   var SCR = (location.search.match(/[?&]s=([a-z0-9_]+)/) || [])[1] || '';
@@ -110,34 +119,40 @@
     $('msgt').textContent = t; $('msg').style.display = 'block';
   }
   function load() {
-    ready = false;
+    ready = false; src = null;
     splash.classList.remove('hide');
     $('spin').style.display = ''; $('wait').style.display = ''; $('msg').style.display = 'none';
     if (!navigator.onLine) { fail('لا يوجد اتصال بالإنترنت. تحقّق من الشبكة ثم أعد المحاولة.'); return; }
     if (!APP) { showSetup(); return; }
     frame.src = APP + '?ios=1' + (SCR ? '&s=' + SCR : '') + '&t=' + Date.now(); SCR = '';
+    frame.dataset.app = APP;
     clearTimeout(timer);
-    timer = setTimeout(function () { fail('تأخّر فتح البرنامج. تحقّق من الاتصال ثم أعد المحاولة.'); }, 30000);
+    timer = setTimeout(function () { if (!src) fail('تأخّر فتح البرنامج. تحقّق من الرابط والاتصال ثم أعد المحاولة.'); }, 30000);
   }
   // البرنامج يرسل «جاهز» بعد ظهور شاشة الدخول أو الرئيسية؛ واحتياطًا نخفي الشاشة بعد تحميل الإطار بثوانٍ
   window.addEventListener('message', function (e) {
     if (!/^https:\/\/[a-z0-9-]+-script\.googleusercontent\.com$/.test(e.origin) && e.origin !== 'https://script.google.com') return;
-    if (e.data && e.data.qf === 'ready') hideSplash();
+    if (e.data && e.data.qf === 'ready') { src = e.source; srcO = e.origin; if (pend) { send(pend); pend = null; } if (IN) hideSplash(); }
+    if (e.data && e.data.qf === 'in') { IN = true; if ($('sr').checked || lsg('qf_in')) lss('qf_in', '1'); $('setup').style.display = 'none'; $('sgo').disabled = false; $('sgo').textContent = 'تسجيل الدخول ←'; $('sw').value = ''; hideSplash(); }
+    if (e.data && e.data.qf === 'out') { IN = false; lss('qf_in', ''); showSetup(); }
+    if (e.data && e.data.qf === 'bad') { $('sgo').disabled = false; $('sgo').textContent = 'تسجيل الدخول ←'; $('ser').textContent = e.data.m || 'تعذّر تسجيل الدخول.'; }
     if (e.data && e.data.qf === 'reload') load(); // زر «تحديث» في البرنامج: إعادة التحميل داخل التطبيق
   });
-  frame.addEventListener('load', function () { if (frame.src) setTimeout(hideSplash, 4000); });
+  frame.addEventListener('load', function () { if (frame.src && IN) setTimeout(hideSplash, 4000); });
   $('retry').addEventListener('click', load);
-  function showSetup() { clearTimeout(timer); frame.removeAttribute('src'); $('su').value = APP; $('sn').value = NM; $('ser').textContent = ''; $('setup').style.display = 'flex'; }
-  $('sgo').addEventListener('click', function () {
-    var u = clean($('su').value);
-    if (!u) { $('ser').textContent = 'الرابط غير صحيح. انسخه كاملًا من إدارة البرنامج، ويبدأ بـ https://script.google.com وينتهي بـ /exec'; return; }
-    APP = u; NM = $('sn').value.trim();
-    try { localStorage.setItem('qf_app', u); localStorage.setItem('qf_nm', NM); } catch (e) {}
-    if (NM) document.title = 'قيد فريد - ' + NM;
-    $('setup').style.display = 'none'; load();
+  function showSetup() { $('su').value = APP; $('sn').value = $('sn').value || lsg('qf_u'); $('ser').textContent = ''; $('setup').style.display = 'flex'; setTimeout(function () { (APP ? ($('sn').value ? $('sw') : $('sn')) : $('su')).focus(); }, 50); }
+  function send(m) { try { src.postMessage(m, srcO); } catch (e) { $('ser').textContent = 'تعذّر الاتصال بالبرنامج. أعد المحاولة.'; $('sgo').disabled = false; } }
+  $('sf').addEventListener('submit', function () {
+    var u = clean($('su').value), n = $('sn').value.trim(), w = $('sw').value, r = $('sr').checked;
+    $('ser').textContent = '';
+    if (!u) { $('ser').textContent = 'رابط البرنامج غير صحيح. انسخه كاملًا كما وصلك، ويبدأ بـ https://script.google.com وينتهي بـ /exec'; return; }
+    if (!n || !w) { $('ser').textContent = 'أدخل اسم المستخدم وكلمة السر.'; return; }
+    lss('qf_app', u); lss('qf_u', r ? n : '');
+    $('sgo').disabled = true; $('sgo').textContent = 'جارٍ الدخول…';
+    var m = { qf: 'login', u: n, p: w, r: r };
+    if (u !== APP || frame.dataset.app !== u || !src) { APP = u; pend = m; if (frame.dataset.app !== u) load(); }
+    else send(m);
   });
-  $('chg').addEventListener('click', showSetup);
-  if (NM) document.title = 'قيد فريد - ' + NM;
   window.addEventListener('online', function () { if (!ready) load(); });
   // إذا بقي التطبيق في الخلفية أكثر من 6 ساعات يُعاد تحميله عند الرجوع
   document.addEventListener('visibilitychange', function () {
@@ -154,7 +169,7 @@
   $('instOk').addEventListener('click', function () { closeInst(false); });
   $('instNo').addEventListener('click', function () { closeInst(true); });
 
-  load();
+  if (IN) load(); else { showSetup(); if (APP) load(); }
 })();
 </script>
 </body>
