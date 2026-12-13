@@ -70,6 +70,8 @@
 (function () {
   var APP = 'https://script.google.com/macros/s/AKfycbzXvs34taz04ItxBaMyPoWV6CkDed9WbYr3xIq-7Z3VMKqh1O16HPZ12S9nD7AkNgja/exec?ios=1';
   var $ = function (id) { return document.getElementById(id); };
+  // فتح شاشة معيّنة في تبويب جديد من القائمة الجانبية (?s=اسم الشاشة) — أول تحميل فقط
+  var SCR = (location.search.match(/[?&]s=([a-z0-9_]+)/) || [])[1] || '';
   var frame = $('app'), splash = $('splash'), ready = false, timer = null, hiddenAt = 0;
 
   function hideSplash() { ready = true; clearTimeout(timer); splash.classList.add('hide'); }
@@ -83,7 +85,7 @@
     splash.classList.remove('hide');
     $('spin').style.display = ''; $('wait').style.display = ''; $('msg').style.display = 'none';
     if (!navigator.onLine) { fail('لا يوجد اتصال بالإنترنت. تحقّق من الشبكة ثم أعد المحاولة.'); return; }
-    frame.src = APP + '&t=' + Date.now();
+    frame.src = APP + (SCR ? '&s=' + SCR : '') + '&t=' + Date.now(); SCR = '';
     clearTimeout(timer);
     timer = setTimeout(function () { fail('تأخّر فتح البرنامج. تحقّق من الاتصال ثم أعد المحاولة.'); }, 30000);
   }
