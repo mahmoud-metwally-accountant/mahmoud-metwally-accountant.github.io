@@ -48,6 +48,7 @@
   #setup .rm { display: flex; align-items: center; gap: 8px; font-weight: 600; margin-top: 14px; }
   #setup .rm input { width: 18px; height: 18px; padding: 0; }
   #setup .go:disabled { opacity: .7; }
+  #setup .sch { color: #1f7a4d; font-size: 13px; font-weight: 700; min-height: 16px; margin-top: 4px; }
   #setup .er { color: #c0263b; font-size: 13px; min-height: 18px; margin-top: 6px; }
   #setup .go { width: 100%; margin-top: 10px; background: #3D4DB5; color: #fff; border: 0; border-radius: 14px; padding: 13px; font: inherit; font-size: 16px; font-weight: 700; }
   #chgX { position: absolute; bottom: calc(14px + env(safe-area-inset-bottom, 0px)); left: 0; right: 0; text-align: center; color: rgba(255,255,255,.8); font-size: 13px; text-decoration: underline; cursor: pointer; }
@@ -69,8 +70,9 @@
   <form class="bx" id="sf" autocomplete="on" onsubmit="return false">
     <h2><img src="apple-touch-icon.png" alt="">قيد فريد</h2>
     <p id="sp">تسجيل الدخول إلى برنامج مدرستك</p>
-    <label for="su">رابط البرنامج</label>
-    <input id="su" name="url" type="url" inputmode="url" autocomplete="url" autocapitalize="off" spellcheck="false" placeholder="https://script.google.com/macros/s/…/exec">
+    <label for="su">رمز المدرسة</label>
+    <input id="su" name="school" type="text" inputmode="url" autocomplete="organization" autocapitalize="off" spellcheck="false" placeholder="مثال: nahda — أو الصق رابط البرنامج كاملًا">
+    <div class="sch" id="sch"></div>
     <label for="sn">اسم المستخدم</label>
     <input id="sn" name="username" type="text" autocomplete="username" autocapitalize="off" spellcheck="false" style="direction:rtl;text-align:right">
     <label for="sw">كلمة السر</label>
@@ -101,10 +103,22 @@
   /* نسخة عامة: الرابط واسم المستخدم وكلمة السر في شاشة دخول واحدة. يُحفظ الرابط والاسم فقط (عند «تذكرني»)، وكلمة السر لا تُحفظ أبدًا */
   var OK = /^https:\/\/script\.google\.com\/(a\/[^\/?#]+\/)?macros\/s\/[A-Za-z0-9_-]{20,}\/exec$/;
   function clean(u) { u = String(u || '').trim().replace(/[?#].*$/, ''); u = u.replace(/\/a\/~\//, '/'); return OK.test(u) ? u : ''; }
+  /* رمز المدرسة → رابط برنامجها من قائمة المدارس (schools.json بجوار هذه الصفحة) */
+  var SC = null, scQ = [];
+  function scLoad(cb) {
+    if (SC) return cb(SC); scQ.push(cb); if (scQ.length > 1) return;
+    var x = new XMLHttpRequest(); x.open('GET', 'schools.json?t=' + Math.floor(Date.now() / 600000)); x.timeout = 15000;
+    x.onload = function () { try { SC = JSON.parse(x.responseText).schools || {}; } catch (e) { SC = null; } done(); };
+    x.onerror = x.ontimeout = function () { done(); };
+    function done() { var q = scQ; scQ = []; q.forEach(function (f) { f(SC); }); }
+    x.send();
+  }
+  function code(v) { v = String(v || '').trim().toLowerCase(); return /^[a-z0-9][a-z0-9-]{1,29}$/.test(v) ? v : ''; }
   function lsg(k) { try { return localStorage.getItem(k) || ''; } catch (e) { return ''; } }
   function lss(k, v) { try { if (v) localStorage.setItem(k, v); else localStorage.removeItem(k); } catch (e) { } }
   var qs = location.search, qa = (qs.match(/[?&]app=([^&]+)/) || [])[1];
-  if (/[?&]reset=1/.test(qs)) { lss('qf_app', ''); lss('qf_u', ''); lss('qf_in', ''); }
+  if (/[?&]reset=1/.test(qs)) { lss('qf_app', ''); lss('qf_u', ''); lss('qf_in', ''); lss('qf_sc', ''); }
+  var qsc = code((qs.match(/[?&]school=([^&]+)/) || [])[1]);
   var APP = clean(qa ? decodeURIComponent(qa) : lsg('qf_app')), IN = lsg('qf_in') === '1' && !!APP;
   var src = null, srcO = '', pend = null;
   var $ = function (id) { return document.getElementById(id); };
@@ -140,19 +154,44 @@
   });
   frame.addEventListener('load', function () { if (frame.src && IN) setTimeout(hideSplash, 4000); });
   $('retry').addEventListener('click', load);
-  function showSetup() { $('su').value = APP; $('sn').value = $('sn').value || lsg('qf_u'); $('ser').textContent = ''; $('setup').style.display = 'flex'; setTimeout(function () { (APP ? ($('sn').value ? $('sw') : $('sn')) : $('su')).focus(); }, 50); }
+  function showSetup() { $('su').value = lsg('qf_sc') || APP; scName(); $('sn').value = $('sn').value || lsg('qf_u'); $('ser').textContent = ''; $('setup').style.display = 'flex'; setTimeout(function () { (APP ? ($('sn').value ? $('sw') : $('sn')) : $('su')).focus(); }, 50); }
   function send(m) { try { src.postMessage(m, srcO); } catch (e) { $('ser').textContent = 'تعذّر الاتصال بالبرنامج. أعد المحاولة.'; $('sgo').disabled = false; } }
+  function scName() {
+    var c = code($('su').value); $('sch').textContent = ''; $('ser').textContent = '';
+    if (!c) return;
+    scLoad(function (L) { if (code($('su').value) !== c) return; var s = L && L[c]; $('sch').textContent = s ? '✓ ' + (s.n || c) : ''; });
+  }
+  $('su').addEventListener('input', scName);
   $('sf').addEventListener('submit', function () {
-    var u = clean($('su').value), n = $('sn').value.trim(), w = $('sw').value, r = $('sr').checked;
+    var v = $('su').value, c = code(v), u = clean(v), n = $('sn').value.trim(), w = $('sw').value, r = $('sr').checked;
     $('ser').textContent = '';
-    if (!u) { $('ser').textContent = 'رابط البرنامج غير صحيح. انسخه كاملًا كما وصلك، ويبدأ بـ https://script.google.com وينتهي بـ /exec'; return; }
+    if (!v.trim()) { $('ser').textContent = 'أدخل رمز المدرسة كما وصلك من إدارة المدرسة.'; return; }
+    if (!u && !c) { $('ser').textContent = 'رمز المدرسة أو الرابط غير صحيح. الرمز حروف إنجليزية وأرقام فقط، والرابط يبدأ بـ https://script.google.com وينتهي بـ /exec'; return; }
     if (!n || !w) { $('ser').textContent = 'أدخل اسم المستخدم وكلمة السر.'; return; }
-    lss('qf_app', u); lss('qf_u', r ? n : '');
+    if (!u) {
+      $('sgo').disabled = true; $('sgo').textContent = 'جارٍ البحث عن المدرسة…';
+      scLoad(function (L) {
+        $('sgo').disabled = false; $('sgo').textContent = 'تسجيل الدخول ←';
+        if (!L) { $('ser').textContent = 'تعذّر تحميل قائمة المدارس. تحقّق من الاتصال ثم أعد المحاولة.'; return; }
+        var s = L[c], su = s && clean(s.u);
+        if (!su) { $('ser').textContent = 'لا توجد مدرسة بهذا الرمز. تأكّد من الرمز مع إدارة المدرسة.'; return; }
+        go(su, c, n, w, r);
+      });
+      return;
+    }
+    go(u, '', n, w, r);
+  });
+  function go(u, c, n, w, r) {
+    lss('qf_app', u); lss('qf_sc', c); lss('qf_u', r ? n : '');
     $('sgo').disabled = true; $('sgo').textContent = 'جارٍ الدخول…';
     var m = { qf: 'login', u: n, p: w, r: r };
     if (u !== APP || frame.dataset.app !== u || !src) { APP = u; pend = m; if (frame.dataset.app !== u) load(); }
     else send(m);
-  });
+  }
+  if (qsc && !qa) {
+    if (lsg('qf_sc') !== qsc) { APP = ''; IN = false; lss('qf_sc', qsc); }
+    if (!APP) $('su').value = qsc;
+  }
   window.addEventListener('online', function () { if (!ready) load(); });
   // إذا بقي التطبيق في الخلفية أكثر من 6 ساعات يُعاد تحميله عند الرجوع
   document.addEventListener('visibilitychange', function () {
