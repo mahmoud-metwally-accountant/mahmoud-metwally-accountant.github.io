@@ -10,7 +10,7 @@
 (function () {
   var p = '';
   try { p = decodeURIComponent(location.pathname + location.search).toLowerCase(); } catch (e) { p = (location.pathname + location.search).toLowerCase(); }
-  var rules = [[/\/qf\/md(?=[\/?#]|$)/g, '/qf/md/'], [/\/qf\/(m|canteen)(?=[\/?#]|$)/g, '/qf/m/'], [/\/qf\/go(?=[\/?#]|$)/g, '/qf/go/'], [/\/qf(?=[\/?#]|$)/g, '/qf/']];
+  var rules = [[/\/qf\/md(?=[\/?#]|$)/g, '/qf/md/'], [/\/qf\/sy(?=[\/?#]|$)/g, '/qf/sy/'], [/\/qf\/(m|canteen)(?=[\/?#]|$)/g, '/qf/m/'], [/\/qf\/go(?=[\/?#]|$)/g, '/qf/go/'], [/\/qf(?=[\/?#]|$)/g, '/qf/']];
   var best = null, at = -1;
   for (var i = 0; i < rules.length; i++) { var m, re = rules[i][0]; while ((m = re.exec(p))) { if (m.index > at || (m.index === at && !best)) { at = m.index; best = rules[i][1]; } } if (best && at >= 0 && i === 0) break; }
   if (best) { location.replace(best); return; }
