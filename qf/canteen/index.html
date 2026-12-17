@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>قيد فريد - مقاصف</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="قيد فريد مقاصف">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#6E1A3A">
+<meta name="format-detection" content="telephone=no">
+<meta name="robots" content="noindex, nofollow">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: linear-gradient(135deg, #F08A2E, #6E1A3A); font-family: -apple-system, "SF Arabic", "Geeza Pro", Tahoma, sans-serif; -webkit-text-size-adjust: 100%; }
+  body { position: fixed; inset: 0; }
+  #top { position: absolute; top: 0; left: 0; right: 0; height: env(safe-area-inset-top, 0px); background: linear-gradient(90deg, #F08A2E, #6E1A3A); }
+  #app { position: absolute; top: env(safe-area-inset-top, 0px); left: 0; right: 0; bottom: 0; border: 0; width: 100%; height: calc(100% - env(safe-area-inset-top, 0px)); background: #fff; display: block; }
+  #splash { position: absolute; inset: 0; z-index: 5; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; color: #fff; background: linear-gradient(135deg, #F08A2E, #6E1A3A); transition: opacity .35s; }
+  #splash.hide { opacity: 0; pointer-events: none; }
+  #splash img { width: 108px; height: 108px; border-radius: 26px; box-shadow: 0 12px 30px rgba(0,0,0,.25); }
+  #splash h1 { margin: 0; font-size: 26px; }
+  #splash p { margin: 0; opacity: .85; font-size: 15px; }
+  .spin { width: 28px; height: 28px; border: 3px solid rgba(255,255,255,.35); border-top-color: #fff; border-radius: 50%; animation: s 1s linear infinite; }
+  @keyframes s { to { transform: rotate(360deg); } }
+  .btn { margin-top: 6px; background: #fff; color: #6E1A3A; border: 0; border-radius: 14px; padding: 12px 26px; font: inherit; font-size: 16px; font-weight: 700; }
+  #msg { display: none; text-align: center; padding: 0 28px; line-height: 1.7; }
+  #inst { position: absolute; inset: 0; z-index: 9; display: none; align-items: flex-end; background: rgba(0,0,0,.45); }
+  #inst .sh { width: 100%; background: #fff; color: #1d1d2b; border-radius: 22px 22px 0 0; padding: 22px 20px calc(20px + env(safe-area-inset-bottom, 0px)); box-sizing: border-box; }
+  #inst h2 { margin: 0 0 6px; font-size: 20px; display: flex; align-items: center; gap: 10px; }
+  #inst h2 img { width: 42px; height: 42px; border-radius: 10px; }
+  #inst ol { margin: 12px 0 16px; padding-inline-start: 22px; line-height: 2; font-size: 16px; }
+  #inst .sh svg { width: 20px; height: 20px; vertical-align: -4px; color: #007AFF; }
+  #inst .row { display: flex; gap: 10px; }
+  #inst .row button { flex: 1; border: 0; border-radius: 14px; padding: 13px; font: inherit; font-size: 15px; font-weight: 700; }
+  #inst .ok { background: #6E1A3A; color: #fff; } #inst .later { background: #eef0f7; color: #6E1A3A; }
+  #setup { position: absolute; inset: 0; z-index: 8; display: none; align-items: center; justify-content: center; padding: 20px; box-sizing: border-box; background: linear-gradient(135deg, #F08A2E, #6E1A3A); }
+  #setup .bx { width: 100%; max-width: 420px; background: #fff; color: #1d1d2b; border-radius: 22px; padding: 26px 22px; box-sizing: border-box; box-shadow: 0 20px 50px rgba(0,0,0,.25); }
+  #setup h2 { margin: 0 0 4px; font-size: 21px; display: flex; align-items: center; gap: 10px; }
+  #setup h2 img { width: 44px; height: 44px; border-radius: 11px; }
+  #setup p { margin: 6px 0 14px; color: #555a70; font-size: 14px; line-height: 1.7; }
+  #setup label { display: block; font-size: 14px; font-weight: 700; margin: 12px 0 6px; }
+  #setup input { width: 100%; box-sizing: border-box; border: 1.5px solid #d6d9e8; border-radius: 12px; padding: 12px; font: inherit; font-size: 15px; direction: ltr; text-align: left; }
+  #setup input:focus { outline: none; border-color: #6E1A3A; }
+  #setup .rm { display: flex; align-items: center; gap: 8px; font-weight: 600; margin-top: 14px; }
+  #setup .rm input { width: 18px; height: 18px; padding: 0; }
+  #setup .go:disabled { opacity: .7; }
+  #setup .sch { color: #1f7a4d; font-size: 13px; font-weight: 700; min-height: 16px; margin-top: 4px; }
+  #setup .er { color: #c0263b; font-size: 13px; min-height: 18px; margin-top: 6px; }
+  #setup .go { width: 100%; margin-top: 10px; background: #6E1A3A; color: #fff; border: 0; border-radius: 14px; padding: 13px; font: inherit; font-size: 16px; font-weight: 700; }
+  #chgX { position: absolute; bottom: calc(14px + env(safe-area-inset-bottom, 0px)); left: 0; right: 0; text-align: center; color: rgba(255,255,255,.8); font-size: 13px; text-decoration: underline; cursor: pointer; }
+</style>
+</head>
+<body>
+<div id="top"></div>
+<iframe id="app" title="قيد فريد - مقاصف" allow="clipboard-write; clipboard-read; geolocation; camera; microphone"></iframe>
+
+<div id="splash">
+  <img src="apple-touch-icon.png" alt="">
+  <h1>قيد فريد - مقاصف</h1>
+  <div class="spin" id="spin"></div>
+  <p id="wait">جارٍ تجهيز البرنامج…</p>
+  <div id="msg"><p id="msgt"></p><button class="btn" id="retry">إعادة المحاولة</button></div>
+</div>
+
+<div id="setup" role="dialog" aria-modal="true">
+  <form class="bx" id="sf" autocomplete="on" onsubmit="return false">
+    <h2><img src="apple-touch-icon.png" alt="">قيد فريد - مقاصف</h2>
+    <p id="sp">تسجيل الدخول إلى برنامج المقصف</p>
+    <label for="su">رمز المقصف</label>
+    <input id="su" name="canteen" type="text" inputmode="url" autocomplete="organization" autocapitalize="off" spellcheck="false" placeholder="مثال: nahda — أو الصق رابط البرنامج كاملًا">
+    <div class="sch" id="sch"></div>
+    <label for="sn">اسم المستخدم</label>
+    <input id="sn" name="username" type="text" autocomplete="username" autocapitalize="off" spellcheck="false" style="direction:rtl;text-align:right">
+    <label for="sw">كلمة السر</label>
+    <input id="sw" name="password" type="password" autocomplete="current-password" style="direction:rtl;text-align:right">
+    <label class="rm"><input type="checkbox" id="sr" checked> تذكرني على هذا الجهاز (30 يومًا)</label>
+    <div class="er" id="ser"></div>
+    <button class="go" id="sgo" type="submit">تسجيل الدخول ←</button>
+  </form>
+</div>
+
+<div id="inst" role="dialog" aria-modal="true">
+  <div class="sh">
+    <h2><img src="apple-touch-icon.png" alt="">ثبّت «قيد فريد - مقاصف» على جهازك</h2>
+    <div>ليفتح البرنامج من أيقونته مثل أي تطبيق وبملء الشاشة:</div>
+    <ol>
+      <li>اضغط زر المشاركة
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M8 7l4-4 4 4"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg>
+        أسفل الشاشة (أو أعلاها في الآيباد).</li>
+      <li>اختر «إضافة إلى الشاشة الرئيسية».</li>
+      <li>اضغط «إضافة»، ثم افتح البرنامج من الأيقونة الجديدة.</li>
+    </ol>
+    <div class="row"><button class="ok" id="instOk">فهمت</button><button class="later" id="instNo">المتابعة في المتصفح</button></div>
+  </div>
+</div>
+
+<script>
+(function () {
+  /* نسخة عامة: الرابط واسم المستخدم وكلمة السر في شاشة دخول واحدة. يُحفظ الرابط والاسم فقط (عند «تذكرني»)، وكلمة السر لا تُحفظ أبدًا */
+  var OK = /^https:\/\/script\.google\.com\/(a\/[^\/?#]+\/)?macros\/s\/[A-Za-z0-9_-]{20,}\/exec$/;
+  function clean(u) { u = String(u || '').trim().replace(/[?#].*$/, ''); u = u.replace(/\/a\/~\//, '/'); return OK.test(u) ? u : ''; }
+  /* رمز المقصف → رابط برنامجه من قائمة المقاصف (canteens.json بجوار هذه الصفحة) */
+  var SC = null, scQ = [];
+  function scLoad(cb) {
+    if (SC) return cb(SC); scQ.push(cb); if (scQ.length > 1) return;
+    var x = new XMLHttpRequest(); x.open('GET', 'canteens.json?t=' + Math.floor(Date.now() / 600000)); x.timeout = 15000;
+    x.onload = function () { try { SC = JSON.parse(x.responseText).canteens || {}; } catch (e) { SC = null; } done(); };
+    x.onerror = x.ontimeout = function () { done(); };
+    function done() { var q = scQ; scQ = []; q.forEach(function (f) { f(SC); }); }
+    x.send();
+  }
+  function code(v) { v = String(v || '').trim().toLowerCase(); return /^[a-z0-9][a-z0-9-]{1,29}$/.test(v) ? v : ''; }
+  function lsg(k) { try { return localStorage.getItem(k) || ''; } catch (e) { return ''; } }
+  function lss(k, v) { try { if (v) localStorage.setItem(k, v); else localStorage.removeItem(k); } catch (e) { } }
+  var qs = location.search, qa = (qs.match(/[?&]app=([^&]+)/) || [])[1];
+  if (/[?&]reset=1/.test(qs)) { lss('qfc_app', ''); lss('qfc_u', ''); lss('qfc_in', ''); lss('qfc_sc', ''); }
+  var qsc = code((qs.match(/[?&](?:canteen|school)=([^&]+)/) || [])[1]);
+  var APP = clean(qa ? decodeURIComponent(qa) : lsg('qfc_app')), IN = lsg('qfc_in') === '1' && !!APP;
+  var src = null, srcO = '', pend = null;
+  var $ = function (id) { return document.getElementById(id); };
+  // فتح شاشة معيّنة في تبويب جديد من القائمة الجانبية (?s=اسم الشاشة) — أول تحميل فقط
+  var SCR = (location.search.match(/[?&]s=([a-z0-9_]+)/) || [])[1] || '';
+  var frame = $('app'), splash = $('splash'), ready = false, timer = null, hiddenAt = 0;
+
+  function hideSplash() { ready = true; clearTimeout(timer); splash.classList.add('hide'); }
+  function fail(t) {
+    if (ready) return;
+    $('spin').style.display = 'none'; $('wait').style.display = 'none';
+    $('msgt').textContent = t; $('msg').style.display = 'block';
+  }
+  function load() {
+    ready = false; src = null;
+    splash.classList.remove('hide');
+    $('spin').style.display = ''; $('wait').style.display = ''; $('msg').style.display = 'none';
+    if (!navigator.onLine) { fail('لا يوجد اتصال بالإنترنت. تحقّق من الشبكة ثم أعد المحاولة.'); return; }
+    if (!APP) { showSetup(); return; }
+    frame.src = APP + '?ios=1' + (SCR ? '&s=' + SCR : '') + '&t=' + Date.now(); SCR = '';
+    frame.dataset.app = APP;
+    clearTimeout(timer);
+    timer = setTimeout(function () { if (!src) fail('تأخّر فتح البرنامج. تحقّق من الرابط والاتصال ثم أعد المحاولة.'); }, 30000);
+  }
+  // البرنامج يرسل «جاهز» بعد ظهور شاشة الدخول أو الرئيسية؛ واحتياطًا نخفي الشاشة بعد تحميل الإطار بثوانٍ
+  window.addEventListener('message', function (e) {
+    if (!/^https:\/\/[a-z0-9-]+-script\.googleusercontent\.com$/.test(e.origin) && e.origin !== 'https://script.google.com') return;
+    if (e.data && e.data.qf === 'ready') { src = e.source; srcO = e.origin; if (pend) { send(pend); pend = null; } if (IN) hideSplash(); }
+    if (e.data && e.data.qf === 'in') { IN = true; if ($('sr').checked || lsg('qfc_in')) lss('qfc_in', '1'); $('setup').style.display = 'none'; $('sgo').disabled = false; $('sgo').textContent = 'تسجيل الدخول ←'; $('sw').value = ''; hideSplash(); }
+    if (e.data && e.data.qf === 'out') { IN = false; lss('qfc_in', ''); showSetup(); }
+    if (e.data && e.data.qf === 'bad') { $('sgo').disabled = false; $('sgo').textContent = 'تسجيل الدخول ←'; $('ser').textContent = e.data.m || 'تعذّر تسجيل الدخول.'; }
+    if (e.data && e.data.qf === 'reload') load(); // زر «تحديث» في البرنامج: إعادة التحميل داخل التطبيق
+  });
+  frame.addEventListener('load', function () { if (frame.src && IN) setTimeout(hideSplash, 4000); });
+  $('retry').addEventListener('click', load);
+  function showSetup() { $('su').value = lsg('qfc_sc') || APP; scName(); $('sn').value = $('sn').value || lsg('qfc_u'); $('ser').textContent = ''; $('setup').style.display = 'flex'; setTimeout(function () { (APP ? ($('sn').value ? $('sw') : $('sn')) : $('su')).focus(); }, 50); }
+  function send(m) { try { src.postMessage(m, srcO); } catch (e) { $('ser').textContent = 'تعذّر الاتصال بالبرنامج. أعد المحاولة.'; $('sgo').disabled = false; } }
+  function scName() {
+    var c = code($('su').value); $('sch').textContent = ''; $('ser').textContent = '';
+    if (!c) return;
+    scLoad(function (L) { if (code($('su').value) !== c) return; var s = L && L[c]; $('sch').textContent = s ? '✓ ' + (s.n || c) : ''; });
+  }
+  $('su').addEventListener('input', scName);
+  $('sf').addEventListener('submit', function () {
+    var v = $('su').value, c = code(v), u = clean(v), n = $('sn').value.trim(), w = $('sw').value, r = $('sr').checked;
+    $('ser').textContent = '';
+    if (!v.trim()) { $('ser').textContent = 'أدخل رمز المقصف كما وصلك من إدارة المقصف.'; return; }
+    if (!u && !c) { $('ser').textContent = 'رمز المقصف أو الرابط غير صحيح. الرمز حروف إنجليزية وأرقام فقط، والرابط يبدأ بـ https://script.google.com وينتهي بـ /exec'; return; }
+    if (!n || !w) { $('ser').textContent = 'أدخل اسم المستخدم وكلمة السر.'; return; }
+    if (!u) {
+      $('sgo').disabled = true; $('sgo').textContent = 'جارٍ البحث عن المقصف…';
+      scLoad(function (L) {
+        $('sgo').disabled = false; $('sgo').textContent = 'تسجيل الدخول ←';
+        if (!L) { $('ser').textContent = 'تعذّر تحميل قائمة المقاصف. تحقّق من الاتصال ثم أعد المحاولة.'; return; }
+        var s = L[c], su = s && clean(s.u);
+        if (!su) { $('ser').textContent = 'لا يوجد مقصف بهذا الرمز. تأكّد من الرمز مع إدارة المقصف.'; return; }
+        go(su, c, n, w, r);
+      });
+      return;
+    }
+    go(u, '', n, w, r);
+  });
+  function go(u, c, n, w, r) {
+    lss('qfc_app', u); lss('qfc_sc', c); lss('qfc_u', r ? n : '');
+    $('sgo').disabled = true; $('sgo').textContent = 'جارٍ الدخول…';
+    var m = { qf: 'login', u: n, p: w, r: r };
+    if (u !== APP || frame.dataset.app !== u || !src) { APP = u; pend = m; if (frame.dataset.app !== u) load(); }
+    else send(m);
+  }
+  if (qsc && !qa) {
+    if (lsg('qfc_sc') !== qsc) { APP = ''; IN = false; lss('qfc_sc', qsc); }
+    if (!APP) $('su').value = qsc;
+  }
+  window.addEventListener('online', function () { if (!ready) load(); });
+  // إذا بقي التطبيق في الخلفية أكثر من 6 ساعات يُعاد تحميله عند الرجوع
+  document.addEventListener('visibilitychange', function () {
+    if (document.hidden) hiddenAt = Date.now();
+    else if (hiddenAt && Date.now() - hiddenAt > 6 * 3600 * 1000) load();
+  });
+
+  // إرشاد التثبيت: يظهر فقط في Safari على الآيفون/الآيباد إذا لم يُفتح من الأيقونة
+  var ios = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  var standalone = window.navigator.standalone === true || (window.matchMedia && matchMedia('(display-mode: standalone)').matches);
+  var seen = false; try { seen = localStorage.getItem('qfc_inst') === '1'; } catch (e) {}
+  if (ios && !standalone && !seen) $('inst').style.display = 'flex';
+  function closeInst(remember) { $('inst').style.display = 'none'; if (remember) try { localStorage.setItem('qfc_inst', '1'); } catch (e) {} }
+  $('instOk').addEventListener('click', function () { closeInst(false); });
+  $('instNo').addEventListener('click', function () { closeInst(true); });
+
+  if (IN) load(); else { showSetup(); if (APP) load(); }
+})();
+</script>
+</body>
+</html>
