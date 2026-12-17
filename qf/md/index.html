@@ -67,6 +67,8 @@
 </div>
 
 <script>
+/* مسح بيانات شاشة الدخول القديمة (رمز المقصف) من الجهاز */
+try { ['qfc_app','qfc_u','qfc_in','qfc_sc'].forEach(function (k) { localStorage.removeItem(k); }); } catch (e) {}
 (function () {
   var APP = 'https://script.google.com/macros/s/AKfycbxqB7V8fMrZhKPzz8c6A7RzEBArlH2Lkk4AQ54ewKceJqM8aKHooRLLFVaNcV8hCcME/exec?ios=1';
   var $ = function (id) { return document.getElementById(id); };
