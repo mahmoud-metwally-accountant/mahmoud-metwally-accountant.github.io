@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>قيد فريد</title>
+<script>
+/* تصحيح العناوين المكتوبة غلط (مثل لصق الرابط مرتين) وتحويلها للصفحة الصحيحة */
+(function () {
+  var p = '';
+  try { p = decodeURIComponent(location.pathname + location.search).toLowerCase(); } catch (e) { p = (location.pathname + location.search).toLowerCase(); }
+  var rules = [[/\/qf\/md(?=[\/?#]|$)/g, '/qf/md/'], [/\/qf\/(m|canteen)(?=[\/?#]|$)/g, '/qf/m/'], [/\/qf\/go(?=[\/?#]|$)/g, '/qf/go/'], [/\/qf(?=[\/?#]|$)/g, '/qf/']];
+  var best = null, at = -1;
+  for (var i = 0; i < rules.length; i++) { var m, re = rules[i][0]; while ((m = re.exec(p))) { if (m.index > at || (m.index === at && !best)) { at = m.index; best = rules[i][1]; } } if (best && at >= 0 && i === 0) break; }
+  if (best) { location.replace(best); return; }
+  window.qfNF = true;
+})();
+</script>
+<style>body{font-family:Tahoma,Arial,sans-serif;background:#faf7f2;color:#333;text-align:center;padding:70px 20px}a{color:#6E1A3A;font-weight:bold}</style>
+</head>
+<body>
+<h2>هذه الصفحة غير موجودة</h2>
+<p>تأكد من الرابط، أو <a href="/">ارجع إلى الصفحة الرئيسية</a>.</p>
+</body>
+</html>
