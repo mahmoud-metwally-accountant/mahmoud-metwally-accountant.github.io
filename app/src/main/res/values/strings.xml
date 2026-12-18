@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="appName">مكتب قيد فريد</string>
+    <string name="launchUrl">https://mahmoud-metwally-accountant.github.io/qf/me/</string>
+    <string name="providerAuthority">com.qaydfarid.office.fileprovider</string>
+    <string name="assetStatements" translatable="false">[{ \"relation\": [\"delegate_permission/common.handle_all_urls\"], \"target\": { \"namespace\": \"web\", \"site\": \"https://mahmoud-metwally-accountant.github.io\" } }]</string>
+</resources>
