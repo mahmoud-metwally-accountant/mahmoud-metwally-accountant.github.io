@@ -479,7 +479,7 @@
   }
   function show(d) {
     CUR = d; theme(d || FD);
-    var open = !!(d && d.m === 'open');
+    var open = false;
     $('who').classList.toggle('on', !!d); $('whoN').textContent = d ? d.n : ''; $('whoT').textContent = d ? d.t : '';
     document.documentElement.style.setProperty('--ac', d && /^#[0-9a-f]{3,6}$/i.test(d.c || '') ? d.c : '#3D4DB5');
     $('whoT').style.display = d && d.t ? '' : 'none';
@@ -635,7 +635,7 @@
       if (r) keep({ c: d.link ? d.u : sc, n: d.n, t: d.t, k: d.c || '', f: d.byName ? FLD : '' });
       lss('qf_n', d.n); lss('qf_t', d.t || ''); lss('qf_k', d.c || '');
       $('go').disabled = true; $('go').textContent = 'جارٍ الفتح…';
-      if (d.m === 'open') { lss('qf_app', ''); lss('qf_in', ''); lss('qf_sc', ''); location.replace(d.u); return; }
+      /* كل البرامج بتفتح جوه البوابة، والعنوان يفضل على موقعك */
       lss('qf_app', r ? d.u : ''); lss('qf_sc', r && !d.link ? sc : ''); lss('qf_f', r && d.byName ? FLD : '');
       if (d.u !== APP) { IN = false; lss('qf_in', ''); }
       APP = d.u; load(true);
