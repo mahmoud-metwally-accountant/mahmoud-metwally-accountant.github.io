@@ -28,6 +28,10 @@ iframe{position:fixed;inset:0;width:100%;height:100%;border:0;background:#0b1020
 /* الصفحة دي باب بس: الحماية جوه اللوحة نفسها باليوزر والباسورد */
 var f=document.getElementById('f');
 f.addEventListener('load',function(){setTimeout(function(){document.getElementById('ld').classList.add('off')},400)});
+/* «تذكرني»: الآيفون بيمسح تخزين اللوحة اللي جوه الإطار لما تقفلها، فالرمز بيتحفظ هنا كمان (مش كلمة السر) */
+window.addEventListener('message',function(e){if(!/^https:\/\/[a-z0-9-]+-script\.googleusercontent\.com$/.test(e.origin))return;var d=e.data||{};
+ if(d.qf==='rm?'){var v='';try{v=localStorage.getItem('qfRm')||''}catch(x){}try{e.source.postMessage({qf:'rm',v:v},e.origin)}catch(x){}}
+ else if(d.qf==='rmSet'){try{/^[a-f0-9]{64}$/.test(d.v||'')?localStorage.setItem('qfRm',d.v):localStorage.removeItem('qfRm')}catch(x){}}});
 f.src='https://script.google.com/macros/s/AKfycbysEN3ofuLpHtnyUCN65IJzp_2yvcfHuI-MJox-_xx-zXaDKCrKQa0QnfgxfjeCG35a/exec';
 </script>
 </body>
