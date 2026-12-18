@@ -135,6 +135,22 @@
   .hint { color: var(--mut); font-size: 12.5px; margin-top: 6px; line-height: 1.7; }
   #chg { position: absolute; z-index: 7; top: calc(env(safe-area-inset-top, 0px) + 10px); left: 10px; display: none; align-items: center; gap: 6px; border: 0; border-radius: 999px; padding: 7px 13px; font: 700 12.5px/1 inherit; font-family: inherit; color: #fff; background: rgba(20,24,40,.62); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); box-shadow: 0 4px 14px rgba(0,0,0,.18); cursor: pointer; }
   #chg.on { display: inline-flex; }
+  /* الدعم الفني: زرار صغير جنب «تغيير الشركة» وهو جوه البرنامج */
+  #sup { position: absolute; z-index: 7; top: calc(env(safe-area-inset-top, 0px) + 48px); left: 10px; display: none; align-items: center; gap: 5px; border: 0; border-radius: 999px; padding: 7px 11px; font: 700 12.5px/1 inherit; font-family: inherit; color: #fff; background: rgba(20,24,40,.62); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); box-shadow: 0 4px 14px rgba(0,0,0,.18); cursor: pointer; opacity: .8; }
+  #sup.on { display: inline-flex; }
+  #sup:hover, #sup:focus { opacity: 1; }
+  #supm { position: fixed; inset: 0; z-index: 30; display: none; align-items: center; justify-content: center; background: rgba(10,12,24,.55); padding: 16px; }
+  #supm.on { display: flex; }
+  #supm .bx { width: 100%; max-width: 400px; background: #fff; color: #1b1f33; border-radius: 18px; padding: 18px; box-shadow: 0 20px 50px rgba(0,0,0,.3); direction: rtl; font-family: inherit; }
+  #supm h4 { margin: 0 0 4px; font-size: 17px; }
+  #supm p { margin: 0 0 12px; font-size: 13px; color: #59607a; line-height: 1.7; }
+  #supm textarea, #supm input { width: 100%; box-sizing: border-box; border: 1px solid #d9dcea; border-radius: 12px; padding: 10px 12px; font: 14px/1.7 inherit; font-family: inherit; margin-bottom: 10px; }
+  #supm .bt { display: flex; gap: 8px; flex-wrap: wrap; }
+  #supm .bt a, #supm .bt button { flex: 1 1 140px; text-align: center; text-decoration: none; border: 0; border-radius: 12px; padding: 11px 10px; font: 700 14px/1 inherit; font-family: inherit; cursor: pointer; }
+  #supm .wa { background: #1fa855; color: #fff; }
+  #supm .ml { background: #3D4DB5; color: #fff; }
+  #supm .cx { background: #eef0f7; color: #1b1f33; flex: 0 0 auto; padding: 11px 16px; }
+  #supm .er { color: #b0213a; font-size: 13px; min-height: 18px; }
   /* وهو جوه البرنامج: زرار صغير على الجنب، يكبر لما تلمسه */
   #chg.mini { padding: 7px 9px; opacity: .55; transition: opacity .2s, padding .2s; }
   #chg.mini .lb { display: none; }
@@ -301,6 +317,8 @@
 </div>
 
 <button id="chg" type="button" title="تغيير الشركة" aria-label="تغيير الشركة">⇄<span class="lb"> تغيير الشركة</span></button>
+<button id="sup" type="button" title="الدعم الفني" aria-label="الدعم الفني">🛟 الدعم الفني</button>
+<div id="supm" role="dialog" aria-modal="true" aria-label="الدعم الفني"><div class="bx"><h4>الدعم الفني</h4><p>اكتب مشكلتك أو طلبك، واختر طريقة الإرسال. يصل طلبك مباشرة إلى المحاسب محمود متولي.</p><textarea id="supT" rows="4" placeholder="مثال: لا أستطيع حفظ سند القبض"></textarea><input id="supP" type="tel" inputmode="tel" dir="ltr" placeholder="رقم جوالك للتواصل (اختياري)"><div class="er" id="supE"></div><div class="bt"><a class="wa" id="supW" target="_blank" rel="noopener">واتساب</a><a class="ml" id="supM">البريد الإلكتروني</a><button type="button" class="cx" id="supX">إغلاق</button></div></div></div>
 
 <div id="splash">
   <img src="apple-touch-icon.png" alt="">
@@ -590,6 +608,23 @@
   var APP = clean(qa ? decodeURIComponent(qa) : lsg('qf_app')), IN = lsg('qf_in') === '1' && !!APP;
   var frame = $('app'), splash = $('splash'), src = null, ready = false, timer = null, hiddenAt = 0;
   function chg(on) { var b = $('chg'); b.classList.toggle('on', !!on || on === 0); b.classList.toggle('mini', on === 0); }
+  /* الدعم الفني: الرسالة بتتبعت من جهاز العميل نفسه على واتساب أو البريد، ومفيش محادثة عامة */
+  (function () {
+    var obs = new MutationObserver(function () { $('sup').classList.toggle('on', $('chg').classList.contains('on')); });
+    obs.observe($('chg'), { attributes: true, attributeFilter: ['class'] });
+    function body() {
+      var n = lsg('qf_n') || '', c = lsg('qf_sc') || '', t = $('supT').value.trim(), ph = $('supP').value.trim();
+      return 'طلب دعم فني – قيد فريد\nالشركة: ' + n + (c ? ' (رمزها: ' + c + ')' : '') + (ph ? '\nجوال التواصل: ' + ph : '') + '\n\nالطلب:\n' + t;
+    }
+    function ok() { if ($('supT').value.trim().length < 3) { $('supE').textContent = 'اكتب طلبك أولًا.'; $('supT').focus(); return false; } $('supE').textContent = ''; return true; }
+    function upd() { $('supW').href = 'https://wa.me/' + WA[0][1] + '?text=' + encodeURIComponent(body()); $('supM').href = 'mailto:' + MAIL + '?subject=' + encodeURIComponent('طلب دعم فني – ' + (lsg('qf_n') || 'قيد فريد')) + '&body=' + encodeURIComponent(body()); }
+    $('supT').addEventListener('input', upd); $('supP').addEventListener('input', upd);
+    $('supW').addEventListener('click', function (e) { if (!ok()) { e.preventDefault(); return; } upd(); });
+    $('supM').addEventListener('click', function (e) { if (!ok()) { e.preventDefault(); return; } upd(); });
+    $('sup').addEventListener('click', function () { $('supE').textContent = ''; upd(); $('supm').classList.add('on'); setTimeout(function () { try { $('supT').focus(); } catch (e) { } }, 60); });
+    $('supX').addEventListener('click', function () { $('supm').classList.remove('on'); });
+    $('supm').addEventListener('click', function (e) { if (e.target.id === 'supm') $('supm').classList.remove('on'); });
+  })();
 
   function gate(keepStep) { chg(false); step(keepStep ? 2 : 1); splash.classList.remove('on', 'hide'); $('gate').classList.add('on'); $('go').disabled = false; $('go').textContent = 'متابعة ←'; show(CUR); chips(); setTimeout(function () { var f = $('co').value ? $('go') : $('co'); try { f.focus({ preventScroll: true }); } catch (e) { } }, 60); }
   function hideAll() { ready = true; clearTimeout(timer); $('gate').classList.remove('on'); splash.classList.add('hide'); setTimeout(function () { splash.classList.remove('on'); }, 400); }
