@@ -579,6 +579,7 @@
   if (/[?&]reset=1/.test(qs)) ['qf_app', 'qf_u', 'qf_in', 'qf_sc', 'qf_n', 'qfp_list'].forEach(function (k) { lss(k, ''); });
   var qa = (qs.match(/[?&]app=([^&]+)/) || [])[1], qc = (qs.match(/[?&](?:school|c)=([^&]+)/) || [])[1];
   try { qc = qc ? decodeURIComponent(qc) : ''; } catch (e) { qc = ''; }
+  var QF = (qs.match(/[?&]f=([a-z]+)/) || [])[1] || ''; // رابط مجال: يفتح البوابة على المجال ده
   var SCR = (qs.match(/[?&]s=([a-z0-9_]+)/) || [])[1] || ''; // فتح شاشة معيّنة (من «فتح في تبويب جديد» جوه البرنامج)
   var APP = clean(qa ? decodeURIComponent(qa) : lsg('qf_app')), IN = lsg('qf_in') === '1' && !!APP;
   var frame = $('app'), splash = $('splash'), src = null, ready = false, timer = null, hiddenAt = 0;
@@ -663,6 +664,7 @@
     if (norm(lsg('qf_sc')) !== norm(qc)) { APP = ''; IN = false; }
     $('co').value = qc; splash.classList.add('on'); $('spN').textContent = 'قيد فريد'; submit();
   }
+  else if (QF && fOf(QF) && !APP) { gate(); toField(QF); } /* رابط مجال زي /qf/schools */
   else if (APP && /[?&](gate|change)=1/.test(qs)) gate(); /* رابط يفتح شاشة البوابة نفسها حتى لو فيه شركة محفوظة */
   else if (APP) { /* آخر شركة اتفتحت على الجهاز ده */
     setField(lsg('qf_f'), 1); $('co').value = lsg('qf_sc') || APP; show(saved()); load(true);
