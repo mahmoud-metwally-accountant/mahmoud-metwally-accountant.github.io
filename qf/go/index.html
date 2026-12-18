@@ -635,7 +635,7 @@
     check(function (d) {
       $('go').disabled = false; $('go').textContent = 'متابعة ←';
       if (d && d.many) { if (!$('gate').classList.contains('on')) gate(1); $('er').textContent = 'توجد أكثر من شركة بهذه البداية في هذا المجال، أكمل كتابة الاسم.'; return; }
-      if (d && d.wrong) { if (!$('gate').classList.contains('on')) gate(1); $('er').textContent = 'هذا الرمز غير مسجّل في هذا المجال. اختر مجال شركتك الصحيح، أو تحقّق من الرمز مع إدارة شركتك.'; return; }
+      if (d && d.wrong) { if (!$('gate').classList.contains('on')) gate(1); $('hint').style.display = 'none'; $('er').textContent = 'هذا الرمز غير مسجّل في هذا المجال. اختر مجال شركتك الصحيح، أو تحقّق من الرمز مع إدارة شركتك.'; return; }
       if (d && d.off) { if (!$('gate').classList.contains('on')) gate(1); $('er').textContent = 'برنامج «' + d.n + '» موقوف حاليًا. يُرجى التواصل مع إدارة شركتك.'; return; }
       if (!d) { if (!$('gate').classList.contains('on')) gate(1); $('er').textContent = REG || OLD ? (FLD ? 'لا توجد شركة بهذا الاسم أو الرمز في هذا المجال. تحقّق من ذلك مع إدارة شركتك.' : 'لا توجد شركة بهذا الرمز. تحقّق من الرمز مع إدارة شركتك.') : 'تعذّر تحميل قائمة الشركات. تحقّق من الاتصال وحاول مرة أخرى.'; return; }
       var sc = d.byName ? d.n : v.trim();
