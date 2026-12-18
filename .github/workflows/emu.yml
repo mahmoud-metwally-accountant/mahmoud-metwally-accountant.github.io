@@ -29,12 +29,17 @@ jobs:
             mkdir -p /tmp/o
             adb install -r app/build/outputs/apk/debug/app-debug.apk > /tmp/o/install.txt 2>&1 || true
             adb logcat -c
-            adb shell am start -W -n com.qaydfarid.office/com.google.androidbrowserhelper.trusted.LauncherActivity > /tmp/o/start.txt 2>&1 || true
+            adb shell am start -W -n com.qaydfarid.office/.StartActivity > /tmp/o/start.txt 2>&1 || true
             sleep 25
             adb logcat -d > /tmp/o/logcat.txt 2>&1 || true
             adb shell dumpsys activity activities | grep -E "mResumedActivity|topResumedActivity|ResumedActivity" > /tmp/o/top.txt 2>&1 || true
             adb exec-out screencap -p > /tmp/o/screen.png || true
             adb shell pm list packages | grep -iE "chrome|webview|browser" > /tmp/o/browsers.txt || true
+            adb shell am start -W -n com.qaydfarid.office/.UpdateActivity > /tmp/o/start2.txt 2>&1 || true
+            sleep 12
+            adb exec-out screencap -p > /tmp/o/update.png || true
+            adb shell dumpsys activity activities | grep -E "ResumedActivity" > /tmp/o/top2.txt 2>&1 || true
+            adb logcat -d > /tmp/o/logcat.txt 2>&1 || true
       - name: publish
         if: always()
         run: |
