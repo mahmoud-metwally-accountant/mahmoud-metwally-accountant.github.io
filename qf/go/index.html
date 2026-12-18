@@ -70,6 +70,43 @@
   @media (prefers-reduced-motion: reduce) { .scene .ic, .scene .cl, .scene .pl, .sky i, .sky b { animation: none; } }
   .card { width: 100%; max-width: 420px; background: #fff; color: var(--ink); border-radius: 24px; padding: 24px 22px 18px; box-shadow: 0 30px 70px rgba(5,8,30,.45); }
   .card h3 { margin: 0; font-size: 21px; font-weight: 800; }
+  /* اختيار المجال */
+  .fl { font-size: 14px; font-weight: 800; margin: 4px 0 10px; }
+  .flds { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .fd { position: relative; overflow: hidden; display: flex; flex-direction: column; align-items: flex-start; gap: 2px; text-align: right; padding: 12px 12px 11px; border-radius: 16px; border: 1.5px solid color-mix(in srgb, var(--fc) 22%, #fff); background: linear-gradient(160deg, color-mix(in srgb, var(--fc) 9%, #fff), #fff 70%); color: var(--ink); font: inherit; cursor: pointer; transition: transform .2s, box-shadow .2s, border-color .2s; animation: up .45s ease both; }
+  .fd:nth-child(2) { animation-delay: .05s } .fd:nth-child(3) { animation-delay: .1s } .fd:nth-child(4) { animation-delay: .15s } .fd:nth-child(5) { animation-delay: .2s } .fd:nth-child(6) { animation-delay: .25s } .fd:nth-child(7) { animation-delay: .3s }
+  .fd:hover, .fd:focus-visible { transform: translateY(-3px); border-color: var(--fc); box-shadow: 0 12px 24px color-mix(in srgb, var(--fc) 28%, transparent); outline: none; }
+  .fd i { width: 38px; height: 38px; border-radius: 12px; display: grid; place-items: center; color: #fff; background: linear-gradient(135deg, var(--fc), color-mix(in srgb, var(--fc) 60%, #000)); box-shadow: 0 8px 16px color-mix(in srgb, var(--fc) 35%, transparent); margin-bottom: 6px; }
+  .fd i svg { width: 22px; height: 22px; }
+  .fd b { font-size: 14.5px; font-weight: 800; }
+  .fd small { font-size: 11.5px; color: var(--mut); line-height: 1.5; }
+  .fd:last-child:nth-child(odd) { grid-column: 1 / -1; }
+  .lnk { background: none; border: 0; padding: 0; font: inherit; font-size: 13px; font-weight: 700; color: var(--a); cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+  #hasCode { display: block; margin: 14px auto 2px; }
+  .cs { margin: 10px 0 6px; font-size: 18px; font-weight: 800; }
+  .cl2 { margin: 0 0 12px; padding: 0; list-style: none; display: grid; gap: 7px; }
+  .cl2 li { position: relative; padding-right: 24px; font-size: 14px; line-height: 1.7; }
+  .cl2 li:before { content: "✓"; position: absolute; right: 0; top: 0; width: 18px; height: 18px; margin-top: 3px; border-radius: 50%; display: grid; place-items: center; font-size: 11px; color: #fff; background: var(--ac); }
+  .ctt { font-size: 13.5px; font-weight: 800; color: var(--mut); margin-bottom: 8px; }
+  .cts { display: grid; gap: 9px; }
+  .ct { display: flex; align-items: center; gap: 12px; padding: 11px 14px; border-radius: 16px; text-decoration: none; color: #fff; background: linear-gradient(135deg, var(--ac), color-mix(in srgb, var(--ac) 55%, #000)); box-shadow: 0 10px 22px color-mix(in srgb, var(--ac) 30%, transparent); transition: transform .2s; }
+  .ct:hover { transform: translateY(-2px); }
+  .ct.wa { background: linear-gradient(135deg, #25D366, #128C4A); box-shadow: 0 10px 22px rgba(37,211,102,.3); }
+  .ct svg { width: 26px; height: 26px; flex: none; }
+  .ct b { display: block; font-size: 15px; } .ct small { display: block; font-size: 12.5px; opacity: .9; text-align: right; }
+  .sig a { white-space: nowrap; }
+  .sig { display: flex; align-items: center; justify-content: center; gap: 10px; text-align: right !important; line-height: 1.8; }
+  .sig .mi { width: 40px; height: 40px; border-radius: 50%; object-fit: cover; flex: none; box-shadow: 0 0 0 2px #fff, 0 0 0 4px var(--ac); }
+  .own { display: inline-flex; align-items: center; gap: 12px; margin-top: 18px; padding: 8px 18px 8px 8px; border-radius: 999px; background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.22); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+  .own img { width: 56px; height: 56px; border-radius: 50%; object-fit: cover; box-shadow: 0 0 0 3px var(--em, #F7C948); }
+  .own b { display: block; font-size: 16px; } .own small { display: block; font-size: 12.5px; opacity: .85; }
+  @media (max-width: 860px) { .own { margin-top: 10px; padding: 5px 14px 5px 5px; } .own img { width: 40px; height: 40px; } .own b { font-size: 14px; } .own small { font-size: 11.5px; } }
+  .spo { display: flex; align-items: center; gap: 8px; font-size: 13px; opacity: .85; } .spo img { width: 30px !important; height: 30px !important; border-radius: 50% !important; animation: none !important; object-fit: cover; }
+  .fbar { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 2px 0 4px; }
+  .fb { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 800; color: #fff; background: linear-gradient(135deg, var(--ac), color-mix(in srgb, var(--ac) 60%, #000)); padding: 6px 14px 6px 10px; border-radius: 999px; box-shadow: 0 8px 18px color-mix(in srgb, var(--ac) 35%, transparent); }
+  .fb svg { width: 18px; height: 18px; }
+  .eds button { font: inherit; color: inherit; cursor: pointer; font-size: 13px; font-weight: 700; padding: 6px 12px; border-radius: 999px; background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.16); transition: background .2s; }
+  .eds button:hover, .eds button.on { background: rgba(255,255,255,.26); }
   .card .sub { margin: 2px 0 14px; color: var(--mut); font-size: 14px; }
   .saved { margin: 0 0 6px; }
   .saved .t { font-size: 13px; font-weight: 700; color: var(--mut); margin-bottom: 8px; }
@@ -98,6 +135,11 @@
   .hint { color: var(--mut); font-size: 12.5px; margin-top: 6px; line-height: 1.7; }
   #chg { position: absolute; z-index: 7; top: calc(env(safe-area-inset-top, 0px) + 10px); left: 10px; display: none; align-items: center; gap: 6px; border: 0; border-radius: 999px; padding: 7px 13px; font: 700 12.5px/1 inherit; font-family: inherit; color: #fff; background: rgba(20,24,40,.62); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); box-shadow: 0 4px 14px rgba(0,0,0,.18); cursor: pointer; }
   #chg.on { display: inline-flex; }
+  /* وهو جوه البرنامج: زرار صغير على الجنب، يكبر لما تلمسه */
+  #chg.mini { padding: 7px 9px; opacity: .55; transition: opacity .2s, padding .2s; }
+  #chg.mini .lb { display: none; }
+  #chg.mini:hover, #chg.mini:focus { opacity: 1; padding: 7px 13px; }
+  #chg.mini:hover .lb, #chg.mini:focus .lb { display: inline; }
   .note { display: none; margin-top: 12px; background: #f3f5fc; border-radius: 12px; padding: 10px 12px; font-size: 13.5px; line-height: 1.8; color: #3b4061; }
   .note.on { display: block; }
   .rm { display: flex; align-items: center; gap: 8px; font-weight: 600; font-size: 14px; margin-top: 14px; cursor: pointer; }
@@ -178,7 +220,8 @@
 @keyframes gs{60%,100%{transform:translateX(120%)}}
 .who.on{animation:up .35s ease both}
 #splash img{animation:lg 3s ease-in-out infinite}
-@media(prefers-reduced-motion:reduce){#gate:before,.logo img,.logo h1,.card,.card:before,.go:after,.brand>*,.brand h2 em:after{animation:none!important}}
+#rot{transition:opacity .35s,transform .35s}#rot.out{opacity:0;transform:translateY(-.35em)}
+@media(prefers-reduced-motion:reduce){#rot{transition:none}#gate:before,.logo img,.logo h1,.card,.card:before,.go:after,.brand>*,.brand h2 em:after{animation:none!important}}
 </style>
 </head>
 <body>
@@ -191,46 +234,71 @@
   <div class="wrap">
     <section class="brand">
       <div class="logo"><img src="apple-touch-icon.png" alt=""><h1>قيد فريد<small>إبداع – المحاسب محمود متولي</small></h1></div>
-      <h2 id="bh">كل برامجك في <em>مكان واحد</em></h2>
-      <p id="bp">اكتب رمز شركتك مرة واحدة، وبعد كده البوابة تفتحلك برنامجك على طول.</p>
-      <div class="eds"><span>مدارس</span><span>مقاصف</span><span>سياحة وطيران</span><span>إلحاق عمالة</span><span>بنوك الدم</span><span>نوادي رياضية</span><span>جمعيات أهلية</span></div>
+      <h2 id="bh">منظومة محاسبية تعمل في <em id="rot">المدارس</em></h2>
+      <p id="bp">برامج محاسبية متخصصة لكل مجال، صُمّمت بخبرة محاسب ممارس. اختر مجالك وادخل إلى برنامجك.</p>
+      <div class="own"><img src="../../av.webp" alt="محمود متولي"><span><b>المحاسب محمود متولي</b><small>مؤسس ومصمم منظومة قيد فريد</small></span></div>
+      <div class="eds" id="eds"></div>
       <div class="cmp"><b id="cmpN"></b><span id="cmpT"></span></div>
     </section>
 
     <form class="card" id="sf" autocomplete="on" method="post" action="#" novalidate>
-      <h3>ادخل على برنامجك</h3>
+      <h3>الدخول إلى برنامجك</h3>
       <div class="sub">بوابة الدخول الموحّدة لبرامج قيد فريد</div>
 
+      <div id="st1">
       <div class="saved" id="saved" hidden>
         <div class="t">شركاتك المحفوظة على هذا الجهاز</div>
         <div class="chips" id="chips"></div>
         <div class="or">أو شركة أخرى</div>
       </div>
+      <div class="fl">اختر مجال شركتك</div>
+      <div class="flds" id="flds"></div>
+      <button type="button" class="lnk" id="hasCode">لديّ رمز الشركة</button>
+      </div>
 
-      <label class="l" for="co">رمز الشركة</label>
+      <div id="st3" hidden>
+      <div class="fbar"><span class="fb" id="fb3"></span><button type="button" class="lnk" id="fback3">العودة إلى المجالات</button></div>
+      <h4 class="cs">أتولّى إدارة حسابات شركتك</h4>
+      <ul class="cl2">
+        <li>تقارير أسبوعية وشهرية واضحة عن الوضع المالي لشركتك</li>
+        <li>مراجعة أعمال المحاسب لديك وتصحيح الأخطاء</li>
+        <li>متابعة التحصيل والمصروفات والخزينة والبنوك</li>
+        <li>تجهيز برنامج قيد فريد لشركتك عند الرغبة</li>
+      </ul>
+      <div class="ctt">تواصل معي للاتفاق</div>
+      <div class="cts" id="cts"></div>
+      <div class="hint">الرقمان متاحان عبر واتساب، اختر ما يناسبك.</div>
+      </div>
+
+      <div id="st2" hidden>
+      <div class="fbar"><span class="fb" id="fb"></span><button type="button" class="lnk" id="fback">تغيير المجال</button></div>
+
+      <label class="l" for="co" id="coL">رمز الشركة</label>
       <div class="in">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/><path d="M9 21v-6h6v6"/></svg>
-        <input id="co" name="organization" type="text" autocomplete="organization" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="الرمز اللي وصلك مع البرنامج">
+        <input id="co" name="organization" type="text" autocomplete="organization" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="الرمز المرسل إليك مع البرنامج">
       </div>
       <div class="who" id="who"><span>✓</span><span id="whoN"></span><span class="bd" id="whoT"></span></div>
-      <div class="hint" id="hint">ممكن كمان تلصق رابط البرنامج كامل بدل الرمز.</div>
+      <div class="hint" id="hint">يمكنك أيضًا لصق رابط البرنامج كاملًا بدلًا من الرمز.</div>
 
-      <div class="note on" id="note">بعد ما تدوس «متابعة» هتفتح شاشة الدخول بتاعة برنامجك نفسه، وتكتب فيها اسم المستخدم وكلمة السر.</div>
+      <div class="note on" id="note">بعد الضغط على «متابعة» تظهر شاشة الدخول الخاصة ببرنامجك، لتكتب فيها اسم المستخدم وكلمة المرور.</div>
 
-      <label class="rm"><input type="checkbox" id="rm" checked> افتكر شركتي على هذا الجهاز</label>
+      <label class="rm"><input type="checkbox" id="rm" checked> تذكّر شركتي على هذا الجهاز</label>
       <div class="er" id="er" role="alert"></div>
       <button class="go" id="go" type="submit">متابعة ←</button>
-      <div class="sec"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/></svg>البوابة بتحفظ رمز شركتك بس، وكلمة السر بتكتبها في شاشة برنامجك</div>
-      <div class="sig"><b>قيد فريد</b> · إبداع – المحاسب محمود متولي · <a href="tel:+966539336110">0539336110</a></div>
+      </div>
+      <div class="sec"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/></svg>تحفظ البوابة رمز شركتك فقط، أما كلمة المرور فتكتبها في شاشة برنامجك</div>
+      <div class="sig"><img class="mi" src="../../av.webp" alt=""><div><b>قيد فريد</b> · إبداع – المحاسب محمود متولي<br>واتساب: <span id="sigWa"></span></div></div>
     </form>
   </div>
 </div>
 
-<button id="chg" type="button">⇄ تغيير الشركة</button>
+<button id="chg" type="button" title="تغيير الشركة" aria-label="تغيير الشركة">⇄<span class="lb"> تغيير الشركة</span></button>
 
 <div id="splash">
   <img src="apple-touch-icon.png" alt="">
   <h4 id="spN">قيد فريد</h4>
+  <div class="spo"><img src="../../av.webp" alt="">إبداع – المحاسب محمود متولي</div>
   <div class="spin" id="spin"></div>
   <p id="wait">جارٍ فتح البرنامج…</p>
   <div id="msg"><p id="msgt"></p><div class="row"><button id="retry" type="button">إعادة المحاولة</button><button class="ghost" id="direct" type="button">افتح البرنامج مباشرة</button><button class="ghost" id="back" type="button">رجوع</button></div></div>
@@ -239,15 +307,15 @@
 <div id="inst" role="dialog" aria-modal="true">
   <div class="sh">
     <h2><img src="apple-touch-icon.png" alt="">ثبّت «قيد فريد» على جهازك</h2>
-    <div>عشان يفتح من أيقونته زي أي تطبيق وبملء الشاشة:</div>
+    <div>ليفتح من أيقونته كأي تطبيق وبملء الشاشة:</div>
     <ol>
       <li>اضغط زر المشاركة
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M8 7l4-4 4 4"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg>
-        تحت في الشاشة (أو فوق في الآيباد).</li>
-      <li>اختار «إضافة إلى الشاشة الرئيسية».</li>
+        أسفل الشاشة (أو أعلاها في الآيباد).</li>
+      <li>اختر «إضافة إلى الشاشة الرئيسية».</li>
       <li>اضغط «إضافة»، وافتح البرنامج من الأيقونة الجديدة.</li>
     </ol>
-    <div class="row"><button class="ok" id="instOk" type="button">فهمت</button><button class="later" id="instNo" type="button">أكمّل في المتصفح</button></div>
+    <div class="row"><button class="ok" id="instOk" type="button">فهمت</button><button class="later" id="instNo" type="button">المتابعة في المتصفح</button></div>
   </div>
 </div>
 
@@ -331,7 +399,7 @@
   }
   function pick(i) {
     var x = list()[i]; if (!x) return;
-    $('co').value = x.c; $('er').textContent = ''; submit();
+    setField(x.f || '', 1); $('co').value = x.c; $('er').textContent = ''; submit();
   }
   $('chips').addEventListener('click', function (e) {
     var x = e.target.closest('[data-x]'); if (x) { e.stopPropagation(); drop(+x.getAttribute('data-x')); return; }
@@ -366,16 +434,20 @@
     ball: '<circle cx="12" cy="12" r="9"/><path d="M12 8l3 2-1 4h-4l-1-4zM12 3v5M15 10l5-1M14 14l2 5M10 14l-2 5M9 10l-5-1"/>',
     trophy: '<path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M9 21h6"/>',
     timer: '<circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M10 2h4"/>',
+    chart: '<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',
+    mail: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>',
+    wa: '<path d="M4 20l1.3-3.9A8 8 0 1 1 8 18.8z"/><path d="M9 9.5c.3 2 2.5 4.2 4.5 4.6l1.2-1.1 1.8.9c-.2 1-1 1.7-2 1.7-3.5 0-7-3.5-7-7 0-1 .7-1.8 1.7-2l.9 1.8z" fill="currentColor" stroke="none"/>',
     hands: '<path d="M12 21s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.6-7 10-7 10z"/><path d="M8.5 12.5l2.5 2 4-4.5"/>'
   };
   var TH = {
-    school:  { k: /مدرس|مدارس|تعليم/, em: '#F7C948', h: 'مدرستك كلها في <em>برنامج واحد</em>', p: 'الطلاب والرسوم والتحصيل والحسابات، من شاشة واحدة.', i: ['book', 'cap', 'pencil', 'bus', 'book', 'cap'] },
-    canteen: { k: /مقص|مقاصف/, em: '#FFE08A', h: 'مقصفك تحت <em>إيدك</em>', p: 'البيع والمخزون والكاشير والأرباح، أول بأول.', i: ['cup', 'burger', 'apple', 'cart', 'cup', 'apple'] },
-    travel:  { k: /سياح|طيران|سفر/, em: '#FFD166', h: 'رحلاتك وحساباتك في <em>مكان واحد</em>', p: 'الحجوزات والتذاكر والعملاء والخزنة، من أول الحجز لحد الإقلاع.', i: ['globe', 'ticket', 'bag', 'globe', 'ticket', 'bag'], fly: 1 },
-    labor:   { k: /عمال|استقدام|إلحاق|الحاق/, em: '#C8F2A8', h: 'ملفات العمالة <em>منظمة</em> من أول يوم', p: 'العقود والتأشيرات والعملاء والحسابات، كل ملف في مكانه.', i: ['passport', 'users', 'doc', 'globe', 'passport', 'doc'] },
-    blood:   { k: /دم/, em: '#FFD3D8', h: 'كل كيس دم <em>محسوب</em>', p: 'المتبرعين والفصائل والمخزون والحسابات، بدقة ومن غير ورق.', i: ['drop', 'heart', 'pulse', 'cross', 'drop', 'drop'] },
-    club:    { k: /ناد|نادي|رياض/, em: '#FFE08A', h: 'ناديك في <em>أحسن حالاته</em>', p: 'الاشتراكات والحصص والمدربين والتحصيل، كله متابَع.', i: ['ball', 'trophy', 'timer', 'ball', 'trophy', 'ball'] },
-    assoc:   { k: /جمعي|خيري/, em: '#FFE7A3', h: 'جمعيتك <em>منظمة وواضحة</em>', p: 'التبرعات والمستفيدين والمشاريع والحسابات، بمعايير القطاع غير الربحي.', i: ['hands', 'users', 'heart', 'doc', 'hands', 'heart'] }
+    school:  { k: /مدرس|مدارس|تعليم/, em: '#F7C948', h: 'مدرستك بأكملها في <em>منظومة واحدة</em>', p: 'الطلاب والرسوم والتحصيل والحسابات، من شاشة واحدة.', i: ['book', 'cap', 'pencil', 'bus', 'book', 'cap'] },
+    canteen: { k: /مقص|مقاصف/, em: '#FFE08A', h: 'مقصفك تحت <em>سيطرتك</em>', p: 'البيع والمخزون والكاشير والأرباح، لحظة بلحظة.', i: ['cup', 'burger', 'apple', 'cart', 'cup', 'apple'] },
+    travel:  { k: /سياح|طيران|سفر/, em: '#FFD166', h: 'رحلاتك وحساباتك في <em>منصة واحدة</em>', p: 'الحجوزات والتذاكر والعملاء والخزينة، من لحظة الحجز حتى الإقلاع.', i: ['globe', 'ticket', 'bag', 'globe', 'ticket', 'bag'], fly: 1 },
+    labor:   { k: /عمال|استقدام|إلحاق|الحاق/, em: '#C8F2A8', h: 'ملفات العمالة <em>منظّمة</em> منذ اليوم الأول', p: 'العقود والتأشيرات والعملاء والحسابات، كل ملف في مكانه.', i: ['passport', 'users', 'doc', 'globe', 'passport', 'doc'] },
+    blood:   { k: /دم/, em: '#FFD3D8', h: 'كل كيس دم <em>محسوب بدقة</em>', p: 'المتبرعون والفصائل والمخزون والحسابات، بدقة ودون أوراق.', i: ['drop', 'heart', 'pulse', 'cross', 'drop', 'drop'] },
+    club:    { k: /ناد|نادي|رياض/, em: '#FFE08A', h: 'ناديك في <em>أفضل حالاته</em>', p: 'الاشتراكات والحصص والمدربون والتحصيل، كلها تحت المتابعة.', i: ['ball', 'trophy', 'timer', 'ball', 'trophy', 'ball'] },
+    consult: { k: /استشار/, em: '#FFE08A', h: 'حسابات شركتك تحت <em>إشراف محاسب</em>', p: 'تقارير أسبوعية وشهرية، ومراجعة لأعمال المحاسب لديك، ومتابعة دقيقة لكل وارد ومنصرف.', i: ['chart', 'doc', 'pulse', 'chart', 'doc', 'pulse'] },
+    assoc:   { k: /جمعي|خيري/, em: '#FFE7A3', h: 'جمعيتك <em>منظمة وواضحة</em>', p: 'التبرعات والمستفيدون والمشاريع والحسابات، بمعايير القطاع غير الربحي.', i: ['hands', 'users', 'heart', 'doc', 'hands', 'heart'] }
   };
   var SPOT = [[12, 6, 92, 0, '8deg'], [62, 4, 70, -3, '-6deg'], [18, 44, 54, -6, '10deg'], [76, 40, 84, -2, '-8deg'], [8, 82, 66, -5, '6deg'], [58, 86, 100, -7, '-10deg']];
   var DEF = { h: $('bh').innerHTML, p: $('bp').textContent }, THK = '';
@@ -386,7 +458,7 @@
     var key = '', t = d && d.t ? d.t + ' ' + (d.n || '') : '';
     if (t) for (var k in TH) if (TH[k].k.test(t)) { key = k; break; }
     var c = d && /^#[0-9a-f]{6}$/i.test(d.c || '') ? d.c : '#3D4DB5', g = $('gate'), sc = $('scene');
-    $('cmpN').textContent = d ? d.n : ''; $('cmpT').textContent = d && d.t ? d.t : ''; $('cmpT').style.display = d && d.t ? '' : 'none';
+    $('cmpN').textContent = d ? d.n : ''; $('cmpT').textContent = d && d.t ? d.t : ''; $('cmpT').style.display = d && d.t && d.n ? '' : 'none';
     if (key === THK) return; THK = key;
     if (!key) { g.classList.remove('th'); g.style.background = ''; splash.style.background = ''; sc.classList.remove('on'); $('bh').innerHTML = DEF.h; $('bp').textContent = DEF.p; document.documentElement.style.removeProperty('--em'); return; }
     var T = TH[key], bg = 'radial-gradient(1100px 680px at 85% -10%, ' + mix(c, .25) + ', transparent 60%), radial-gradient(900px 600px at -10% 110%, ' + mix(c, -.15) + ', transparent 60%), linear-gradient(160deg, ' + mix(c, -.45) + ', ' + mix(c, -.68) + ' 60%, ' + mix(c, -.8) + ')';
@@ -399,7 +471,7 @@
     sc.classList.remove('on'); sc.innerHTML = h; void sc.offsetWidth; sc.classList.add('on');
   }
   function show(d) {
-    CUR = d; theme(d);
+    CUR = d; theme(d || FD);
     var open = !!(d && d.m === 'open');
     $('who').classList.toggle('on', !!d); $('whoN').textContent = d ? d.n : ''; $('whoT').textContent = d ? d.t : '';
     document.documentElement.style.setProperty('--ac', d && /^#[0-9a-f]{3,6}$/i.test(d.c || '') ? d.c : '#3D4DB5');
@@ -407,10 +479,81 @@
     $('hint').style.display = d ? 'none' : '';
     $('go').textContent = 'متابعة ←';
   }
+  /* ---------- مجالات قيد فريد ---------- */
+  var ROT = ['المدارس', 'المقاصف', 'السياحة والطيران', 'إلحاق العمالة', 'بنوك الدم', 'الأندية الرياضية', 'الجمعيات الأهلية'], ri = 0;
+  setInterval(function () {
+    var r = $('rot'); if (!r || document.hidden) return;
+    r.classList.add('out');
+    setTimeout(function () { var x = $('rot'); if (!x) return; ri = (ri + 1) % ROT.length; x.textContent = ROT[ri]; x.classList.remove('out'); }, 360);
+  }, 2600);
+  var FL = [
+    { k: 'school', n: 'مدارس', s: 'الطلاب والرسوم والتحصيل', c: '#3D4DB5', i: 'cap' },
+    { k: 'canteen', n: 'مقاصف', s: 'البيع والمخزون والكاشير', c: '#C2551F', i: 'burger' },
+    { k: 'travel', n: 'سياحة وطيران', s: 'الحجوزات والتذاكر والخزينة', c: '#0F6FA8', i: 'plane' },
+    { k: 'labor', n: 'إلحاق عمالة', s: 'العقود والتأشيرات والعملاء', c: '#1F7A4D', i: 'passport' },
+    { k: 'blood', n: 'بنوك الدم', s: 'المتبرعون والفصائل والمخزون', c: '#B0213A', i: 'drop' },
+    { k: 'club', n: 'أندية رياضية', s: 'الاشتراكات والحصص والمدربون', c: '#0E8A6A', i: 'ball' },
+    { k: 'assoc', n: 'جمعيات أهلية', s: 'التبرعات والمستفيدون والمشاريع', c: '#7A3FB0', i: 'hands' },
+    { k: 'consult', n: 'استشارات وإدارة حسابات', s: 'تقارير أسبوعية وشهرية ومراجعة لحسابات شركتك', c: '#9A7410', i: 'chart', x: 1 }
+  ], FLD = '', FD = null;
+  /* التواصل: الإيميل والرقمين واتساب */
+  var MAIL = 'mahmoudmetwallywork@gmail.com', WA = [['السعودية', '966539336110', '0539336110'], ['مصر', '201091315166', '01091315166']];
+  (function () {
+    var sub = encodeURIComponent('أرغب في الاتفاق على إدارة حسابات شركتي'), body = encodeURIComponent('السلام عليكم أستاذ محمود،\nاسم الشركة: \nمجال الشركة: \nالخدمة المطلوبة: \n\n(عبر بوابة قيد فريد)');
+    var h = '<a class="ct" href="mailto:' + MAIL + '?subject=' + sub + '&body=' + body + '">' + svg('mail') + '<span><b>راسلني عبر البريد</b><small dir="ltr">' + MAIL + '</small></span></a>';
+    WA.forEach(function (w) { if (w[1]) h += '<a class="ct wa" target="_blank" rel="noopener" href="https://wa.me/' + w[1] + '?text=' + encodeURIComponent('السلام عليكم أستاذ محمود، أرغب في الاتفاق على إدارة حسابات شركتي (عبر بوابة قيد فريد)') + '">' + svg('wa') + '<span><b>واتساب ' + w[0] + '</b><small dir="ltr">' + w[2] + '</small></span></a>'; });
+    $('cts').innerHTML = h;
+    $('sigWa').innerHTML = WA.filter(function (w) { return w[1]; }).map(function (w) { return '<a target="_blank" rel="noopener" href="https://wa.me/' + w[1] + '">' + w[0] + ' ' + w[2] + '</a>'; }).join(' · ');
+  })();
+  function fOf(k) { for (var i = 0; i < FL.length; i++) if (FL[i].k === k) return FL[i]; return null; }
+  $('flds').innerHTML = FL.map(function (f) { return '<button type="button" class="fd" data-f="' + f.k + '" style="--fc:' + f.c + '"><i>' + svg(f.i) + '</i><b>' + f.n + '</b><small>' + f.s + '</small></button>'; }).join('');
+  $('eds').innerHTML = FL.map(function (f) { return '<button type="button" data-f="' + f.k + '">' + f.n + '</button>'; }).join('');
+  function step(n) { $('st1').hidden = n !== 1; $('st2').hidden = n !== 2; $('st3').hidden = n !== 3; }
+  function setField(k, quiet) {
+    var F = fOf(k); FLD = F ? k : ''; lss('qf_f', FLD); FD = F ? { n: '', t: F.n, c: F.c } : null;
+    [].forEach.call(document.querySelectorAll('#eds button'), function (b) { b.classList.toggle('on', b.getAttribute('data-f') === FLD); });
+    $('fb').innerHTML = $('fb3').innerHTML = F ? svg(F.i) + F.n : 'كل المجالات'; $('fb').style.display = '';
+    $('coL').textContent = F ? 'اسم شركتك أو رمزها' : 'رمز الشركة';
+    $('co').placeholder = F ? 'اكتب بداية اسم شركتك' : 'الرمز المرسل إليك مع البرنامج';
+    $('hint').textContent = F ? 'تكفي الكلمة الأولى من اسم شركتك، أو الرمز المرسل إليك.' : 'يمكنك أيضًا لصق رابط البرنامج كاملًا بدلًا من الرمز.';
+    if (!quiet) { THK = '-'; show(CUR); }
+  }
+  function toField(k) { if (fOf(k) && fOf(k).x) { setField(k); lss('qf_f', ''); step(3); return; } $('co').value = ''; $('er').textContent = ''; CUR = null; setField(k); step(2); setTimeout(function () { try { $('co').focus({ preventScroll: true }); } catch (e) { } }, 60); }
+  $('flds').addEventListener('click', function (e) { var b = e.target.closest('[data-f]'); if (b) toField(b.getAttribute('data-f')); });
+  $('eds').addEventListener('click', function (e) { var b = e.target.closest('[data-f]'); if (b) { if (!$('gate').classList.contains('on')) return; toField(b.getAttribute('data-f')); } });
+  $('hasCode').addEventListener('click', function () { toField(''); });
+  $('fback3').addEventListener('click', function () { setField(''); step(1); });
+  $('fback').addEventListener('click', function () { $('co').value = ''; $('er').textContent = ''; CUR = null; setField(''); step(1); });
+  /* الاسم: الدليل بيرد بس لو الكلام بيطابق شركة واحدة في المجال ده */
+  var ncache = {};
+  function byName(v, f, cb) {
+    var q = norm(v), key = f + '|' + q;
+    if (!f || q.length < 3) return cb(null);
+    if (key in ncache) return cb(ncache[key]);
+    regLoad(function (R) {
+      if (!R || !R.reg) return cb(null);
+      var ac = window.AbortController ? new AbortController() : null, t = setTimeout(function () { if (ac) ac.abort(); }, 8000);
+      fetch(R.reg + '?f=' + f + '&p=' + encodeURIComponent(v.trim().slice(0, 40)), ac ? { signal: ac.signal } : {}).then(function (r) { clearTimeout(t); return r.json(); }).then(function (j) {
+        var d = j && j.ok && j.d, out = null;
+        if (d && d.many) out = { many: 1 };
+        else if (d && d.off) out = { off: 1, n: String(d.n || '') };
+        else if (d) { d.u = clean(d.u); if (d.u) out = { n: d.n, t: d.t, u: d.u, m: d.m === 'open' ? 'open' : 'frame', c: d.c, byName: 1 }; }
+        ncache[key] = out; cb(out);
+      }).catch(function () { cb(null); });
+    });
+  }
+  function find(v, f, cb) {
+    var a, b, n = 0, fin = function () { if (++n < 2) return; cb(a && !a.many ? a : b && !b.many ? b : a || b || null); };
+    lookup(v, function (d) { a = d; fin(); });
+    byName(v, f, function (d) { b = d; fin(); });
+  }
   function check(cb) {
     var v = $('co').value, my = ++seq, u = clean(v);
     if (u) { var d = { n: 'رابط برنامج قيد فريد', t: '', u: u, m: 'frame', link: 1 }; show(d); return cb && cb(d); }
-    lookup(v, function (d) { if (my !== seq) return; show(d && d.off ? null : d); cb && cb(d); });
+    find(v, FLD, function (d) { if (my !== seq) return; show(d && (d.off || d.many) ? null : d);
+      if (d && d.many) $('hint').textContent = 'توجد أكثر من شركة بهذه البداية في هذا المجال، أكمل كتابة الاسم.';
+      else if (!d && FLD) setField(FLD, 1);
+      $('hint').style.display = d && !d.many ? 'none' : ''; cb && cb(d); });
   }
   $('co').addEventListener('input', function () { $('er').textContent = ''; clearTimeout(tmr); show(null); tmr = setTimeout(check, 350); });
 
@@ -422,9 +565,9 @@
   var SCR = (qs.match(/[?&]s=([a-z0-9_]+)/) || [])[1] || ''; // فتح شاشة معيّنة (من «فتح في تبويب جديد» جوه البرنامج)
   var APP = clean(qa ? decodeURIComponent(qa) : lsg('qf_app')), IN = lsg('qf_in') === '1' && !!APP;
   var frame = $('app'), splash = $('splash'), src = null, ready = false, timer = null, hiddenAt = 0;
-  function chg(on) { $('chg').classList.toggle('on', !!on); }
+  function chg(on) { var b = $('chg'); b.classList.toggle('on', !!on || on === 0); b.classList.toggle('mini', on === 0); }
 
-  function gate() { chg(false); splash.classList.remove('on', 'hide'); $('gate').classList.add('on'); $('go').disabled = false; $('go').textContent = 'متابعة ←'; show(CUR); chips(); setTimeout(function () { var f = $('co').value ? $('go') : $('co'); try { f.focus({ preventScroll: true }); } catch (e) { } }, 60); }
+  function gate(keepStep) { chg(false); step(keepStep ? 2 : 1); splash.classList.remove('on', 'hide'); $('gate').classList.add('on'); $('go').disabled = false; $('go').textContent = 'متابعة ←'; show(CUR); chips(); setTimeout(function () { var f = $('co').value ? $('go') : $('co'); try { f.focus({ preventScroll: true }); } catch (e) { } }, 60); }
   function hideAll() { ready = true; clearTimeout(timer); $('gate').classList.remove('on'); splash.classList.add('hide'); setTimeout(function () { splash.classList.remove('on'); }, 400); }
   function fail(t) {
     if (ready) return;
@@ -437,21 +580,21 @@
     $('spin').style.display = ''; $('wait').style.display = ''; $('msg').style.display = 'none';
     $('spN').textContent = lsg('qf_n') || 'قيد فريد';
     chg(false); if (withSplash) { $('gate').classList.remove('on'); splash.classList.add('on'); splash.classList.remove('hide'); }
-    if (!navigator.onLine) { fail('مفيش اتصال بالإنترنت. اتأكد من الشبكة وجرّب تاني.'); return; }
+    if (!navigator.onLine) { fail('لا يوجد اتصال بالإنترنت. تحقّق من الشبكة وحاول مرة أخرى.'); return; }
     if (!APP) { gate(); return; }
     frame.src = APP + '?ios=1' + (SCR ? '&s=' + SCR : '') + '&t=' + Date.now(); SCR = '';
     frame.dataset.app = APP;
-    timer = setTimeout(function () { if (!src) fail('البرنامج اتأخر يفتح. ممكن الاتصال ضعيف، أو البرنامج ده محتاج يتفتح مباشرة.'); }, 30000);
+    timer = setTimeout(function () { if (!src) fail('تأخّر فتح البرنامج. قد يكون الاتصال ضعيفًا، أو يحتاج هذا البرنامج إلى الفتح مباشرة.'); }, 30000);
   }
   window.addEventListener('message', function (e) {
     if (!goodOrigin(e.origin) || !e.data) return; /* الرسالة بتيجي من إطار جوه إطار جوجل، فالتحقق بالأصل */
     var q = e.data.qf;
-    if (q === 'ready') { src = e.source; hideAll(); chg(!IN); }
-    else if (q === 'in') { IN = true; if ($('rm').checked) lss('qf_in', '1'); chg(false); hideAll(); }
+    if (q === 'ready') { src = e.source; hideAll(); chg(IN ? 0 : true); }
+    else if (q === 'in') { IN = true; if ($('rm').checked) lss('qf_in', '1'); chg(0); hideAll(); }
     else if (q === 'out') { IN = false; lss('qf_in', ''); chg(true); }
     else if (q === 'reload') load(true);
   });
-  frame.addEventListener('load', function () { if (frame.getAttribute('src')) setTimeout(function () { if (!ready && frame.getAttribute('src')) { hideAll(); chg(!IN); } }, 6000); });
+  frame.addEventListener('load', function () { if (frame.getAttribute('src')) setTimeout(function () { if (!ready && frame.getAttribute('src')) { hideAll(); chg(IN ? 0 : true); } }, 6000); });
   function leave() { clearTimeout(timer); frame.removeAttribute('src'); frame.dataset.app = ''; APP = ''; IN = false; ['qf_app', 'qf_in', 'qf_sc'].forEach(function (k) { lss(k, ''); }); gate(); }
 
   $('retry').addEventListener('click', function () { load(true); });
@@ -463,17 +606,19 @@
   function submit() {
     var v = $('co').value, r = $('rm').checked;
     $('er').textContent = '';
-    if (!v.trim()) { $('er').textContent = 'اكتب رمز الشركة زي ما وصلك مع البرنامج.'; $('co').focus(); return; }
+    if (!v.trim()) { $('er').textContent = FLD ? 'اكتب اسم شركتك أو رمزها.' : 'اكتب رمز الشركة كما وصلك مع البرنامج.'; $('co').focus(); return; }
     $('go').disabled = true; $('go').textContent = 'جارٍ البحث…';
     check(function (d) {
       $('go').disabled = false; $('go').textContent = 'متابعة ←';
-      if (d && d.off) { if (!$('gate').classList.contains('on')) gate(); $('er').textContent = 'برنامج «' + d.n + '» موقوف دلوقتي. كلّم إدارة شركتك.'; return; }
-      if (!d) { if (!$('gate').classList.contains('on')) gate(); $('er').textContent = REG || OLD ? 'مفيش شركة بالرمز ده. اتأكد من الرمز مع إدارة شركتك.' : 'تعذّر تحميل قائمة الشركات. اتأكد من الاتصال وجرّب تاني.'; return; }
-      if (r) keep({ c: d.link ? d.u : v.trim(), n: d.n, t: d.t, k: d.c || '' });
+      if (d && d.many) { if (!$('gate').classList.contains('on')) gate(1); $('er').textContent = 'توجد أكثر من شركة بهذه البداية في هذا المجال، أكمل كتابة الاسم.'; return; }
+      if (d && d.off) { if (!$('gate').classList.contains('on')) gate(1); $('er').textContent = 'برنامج «' + d.n + '» موقوف حاليًا. يُرجى التواصل مع إدارة شركتك.'; return; }
+      if (!d) { if (!$('gate').classList.contains('on')) gate(1); $('er').textContent = REG || OLD ? (FLD ? 'لا توجد شركة بهذا الاسم أو الرمز في هذا المجال. تحقّق من ذلك مع إدارة شركتك.' : 'لا توجد شركة بهذا الرمز. تحقّق من الرمز مع إدارة شركتك.') : 'تعذّر تحميل قائمة الشركات. تحقّق من الاتصال وحاول مرة أخرى.'; return; }
+      var sc = d.byName ? d.n : v.trim();
+      if (r) keep({ c: d.link ? d.u : sc, n: d.n, t: d.t, k: d.c || '', f: d.byName ? FLD : '' });
       lss('qf_n', d.n); lss('qf_t', d.t || ''); lss('qf_k', d.c || '');
       $('go').disabled = true; $('go').textContent = 'جارٍ الفتح…';
       if (d.m === 'open') { lss('qf_app', ''); lss('qf_in', ''); lss('qf_sc', ''); location.replace(d.u); return; }
-      lss('qf_app', r ? d.u : ''); lss('qf_sc', r && !d.link ? v.trim() : '');
+      lss('qf_app', r ? d.u : ''); lss('qf_sc', r && !d.link ? sc : ''); lss('qf_f', r && d.byName ? FLD : '');
       if (d.u !== APP) { IN = false; lss('qf_in', ''); }
       APP = d.u; load(true);
     });
@@ -501,9 +646,10 @@
     if (norm(lsg('qf_sc')) !== norm(qc)) { APP = ''; IN = false; }
     $('co').value = qc; splash.classList.add('on'); $('spN').textContent = 'قيد فريد'; submit();
   }
+  else if (APP && /[?&](gate|change)=1/.test(qs)) gate(); /* رابط يفتح شاشة البوابة نفسها حتى لو فيه شركة محفوظة */
   else if (APP) { /* آخر شركة اتفتحت على الجهاز ده */
-    $('co').value = lsg('qf_sc') || APP; show(saved()); load(true);
-    if (lsg('qf_sc')) lookup(lsg('qf_sc'), function (d) { if (d && d.off) { leave(); $('er').textContent = 'برنامج «' + d.n + '» موقوف دلوقتي. كلّم إدارة شركتك.'; } });
+    setField(lsg('qf_f'), 1); $('co').value = lsg('qf_sc') || APP; show(saved()); load(true);
+    if (lsg('qf_sc')) find(lsg('qf_sc'), lsg('qf_f'), function (d) { if (d && d.off) { leave(); $('er').textContent = 'برنامج «' + d.n + '» موقوف حاليًا. يُرجى التواصل مع إدارة شركتك.'; } });
   }
   else gate();
 })();
