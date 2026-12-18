@@ -519,6 +519,9 @@
     };
     $('sigWa').innerHTML = WA.filter(function (w) { return w[1]; }).map(function (w) { return '<a target="_blank" rel="noopener" href="https://wa.me/' + w[1] + '">' + w[0] + ' ' + w[2] + '</a>'; }).join(' · ');
   })();
+  /* الرمز يفتح بس تحت مجال شركته (بنقارن بنشاط الشركة المسجّل، مش باسمها) */
+  var FR = { school: /مدرس|مدارس|تعليم/, canteen: /مقص|مقاصف/, travel: /سياح|طيران|سفر/, labor: /عمال|استقدام|إلحاق|الحاق/, blood: /دم/, club: /ناد|رياض/, assoc: /جمعي|خيري/ };
+  function fits(k, t) { return !k || !!(FR[k] && FR[k].test(String(t || ''))); }
   function fOf(k) { for (var i = 0; i < FL.length; i++) if (FL[i].k === k) return FL[i]; return null; }
   $('flds').innerHTML = FL.map(function (f) { return '<button type="button" class="fd" data-f="' + f.k + '" style="--fc:' + f.c + '"><i>' + svg(f.i) + '</i><b>' + f.n + '</b><small>' + f.s + '</small></button>'; }).join('');
   $('eds').innerHTML = FL.map(function (f) { return '<button type="button" data-f="' + f.k + '">' + f.n + '</button>'; }).join('');
@@ -567,10 +570,13 @@
   function check(cb) {
     var v = $('co').value, my = ++seq, u = clean(v);
     if (u) { var d = { n: 'رابط برنامج قيد فريد', t: '', u: u, m: 'frame', link: 1 }; show(d); return cb && cb(d); }
-    find(v, FLD, function (d) { if (my !== seq) return; show(d && (d.off || d.many) ? null : d);
+    find(v, FLD, function (d) { if (my !== seq) return;
+      if (d && !d.off && !d.many && !fits(FLD, d.t)) d = { wrong: 1 };
+      show(d && (d.off || d.many || d.wrong) ? null : d);
       if (d && d.many) $('hint').textContent = 'توجد أكثر من شركة بهذه البداية في هذا المجال، أكمل كتابة الاسم.';
       else if (!d && FLD) setField(FLD, 1);
-      $('hint').style.display = d && !d.many ? 'none' : ''; cb && cb(d); });
+      if (d && d.wrong) $('hint').textContent = 'هذا الرمز غير مسجّل في هذا المجال. تأكّد من اختيار مجال شركتك الصحيح.';
+      $('hint').style.display = d && !d.many && !d.wrong ? 'none' : ''; cb && cb(d); });
   }
   $('co').addEventListener('input', function () { $('er').textContent = ''; clearTimeout(tmr); show(null); tmr = setTimeout(check, 350); });
 
@@ -629,6 +635,7 @@
     check(function (d) {
       $('go').disabled = false; $('go').textContent = 'متابعة ←';
       if (d && d.many) { if (!$('gate').classList.contains('on')) gate(1); $('er').textContent = 'توجد أكثر من شركة بهذه البداية في هذا المجال، أكمل كتابة الاسم.'; return; }
+      if (d && d.wrong) { if (!$('gate').classList.contains('on')) gate(1); $('er').textContent = 'هذا الرمز غير مسجّل في هذا المجال. اختر مجال شركتك الصحيح، أو تحقّق من الرمز مع إدارة شركتك.'; return; }
       if (d && d.off) { if (!$('gate').classList.contains('on')) gate(1); $('er').textContent = 'برنامج «' + d.n + '» موقوف حاليًا. يُرجى التواصل مع إدارة شركتك.'; return; }
       if (!d) { if (!$('gate').classList.contains('on')) gate(1); $('er').textContent = REG || OLD ? (FLD ? 'لا توجد شركة بهذا الاسم أو الرمز في هذا المجال. تحقّق من ذلك مع إدارة شركتك.' : 'لا توجد شركة بهذا الرمز. تحقّق من الرمز مع إدارة شركتك.') : 'تعذّر تحميل قائمة الشركات. تحقّق من الاتصال وحاول مرة أخرى.'; return; }
       var sc = d.byName ? d.n : v.trim();
@@ -662,7 +669,7 @@
   function saved() { return { n: lsg('qf_n') || 'قيد فريد', t: lsg('qf_t'), c: lsg('qf_k'), m: 'frame', u: APP }; }
   if (qc && !qa) { /* رابط فيه رمز الشركة: يفتح البرنامج على طول */
     if (norm(lsg('qf_sc')) !== norm(qc)) { APP = ''; IN = false; }
-    $('co').value = qc; splash.classList.add('on'); $('spN').textContent = 'قيد فريد'; submit();
+    setField('', 1); $('co').value = qc; splash.classList.add('on'); $('spN').textContent = 'قيد فريد'; submit();
   }
   else if (QF && fOf(QF) && !APP) { gate(); toField(QF); } /* رابط مجال زي /qf/schools */
   else if (APP && /[?&](gate|change)=1/.test(qs)) gate(); /* رابط يفتح شاشة البوابة نفسها حتى لو فيه شركة محفوظة */
