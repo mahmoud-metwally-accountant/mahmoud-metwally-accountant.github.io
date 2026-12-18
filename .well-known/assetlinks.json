@@ -1,0 +1,8 @@
+[{
+  "relation": ["delegate_permission/common.handle_all_urls"],
+  "target": {
+    "namespace": "android_app",
+    "package_name": "com.qaydfarid.office",
+    "sha256_cert_fingerprints": ["A5:F7:7B:46:ED:BC:70:16:AD:28:9E:5C:E0:25:1A:88:15:00:DF:30:84:38:F2:29:9F:50:E7:71:83:7B:73:64"]
+  }
+}]

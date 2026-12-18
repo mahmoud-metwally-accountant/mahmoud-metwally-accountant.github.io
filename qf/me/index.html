@@ -2,12 +2,12 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<title>لوحتي - قيد فريد</title>
+<title>مكتب قيد فريد – لوحتي</title>
 <meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="لوحتي">
+<meta name="apple-mobile-web-app-title" content="مكتب قيد فريد">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="theme-color" content="#0b1020">
 <link rel="manifest" href="manifest.webmanifest">
@@ -19,17 +19,52 @@ iframe{position:fixed;inset:0;width:100%;height:100%;border:0;background:#0b1020
 #ld.off{opacity:0;pointer-events:none}
 #ld i{width:34px;height:34px;border-radius:50%;border:3px solid #2a3250;border-top-color:#d9a94a;animation:r 1s linear infinite}
 @keyframes r{to{transform:rotate(360deg)}}
+#pk{position:fixed;inset:0;z-index:9;background:rgba(5,8,16,.72);display:none;align-items:center;justify-content:center;padding:18px}
+#pk.on{display:flex}
+#pk div{background:#141b33;color:#eef1fa;border:1px solid #2a3250;border-radius:20px;max-width:380px;width:100%;padding:22px 20px;text-align:center;font:15px/1.8 system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif}
+#pk b{display:block;font-size:18px;margin-bottom:6px}
+#pk button{font:700 16px system-ui,-apple-system,Tahoma,sans-serif;border:0;border-radius:14px;padding:13px 18px;width:100%;margin-top:12px;cursor:pointer}
+#pkY{background:linear-gradient(160deg,#F2D48A,#B98A2E);color:#24180A}#pkN{background:#232b47;color:#cbd2e6}
+#pkE{color:#ff9b8a;font-size:13px;min-height:1em}
 </style>
 </head>
 <body>
 <div id="ld"><i></i>بيفتح لوحتك…</div>
+<div id="pk"><div><b>🔔 إشعارات مكتبك</b>هيوصلك على الجهاز ده إشعار بأي دخول أو حركة أو طلب دعم في شركاتك.<div id="pkE"></div><button id="pkY">سماح بالإشعارات</button><button id="pkN">مش دلوقتي</button></div></div>
 <iframe id="f" title="لوحة صاحب البرنامج" allow="clipboard-write" referrerpolicy="no-referrer"></iframe>
 <script>
 /* الصفحة دي باب بس: الحماية جوه اللوحة نفسها باليوزر والباسورد */
 var f=document.getElementById('f');
 f.addEventListener('load',function(){setTimeout(function(){document.getElementById('ld').classList.add('off')},400)});
 /* «تذكرني»: الآيفون بيمسح تخزين اللوحة اللي جوه الإطار لما تقفلها، فالرمز بيتحفظ هنا كمان (مش كلمة السر) */
-window.addEventListener('message',function(e){if(!/^https:\/\/[a-z0-9-]+-script\.googleusercontent\.com$/.test(e.origin))return;var d=e.data||{};
+
+/* إشعارات مكتبك: الموبايل بيدّي إذن الإشعارات للصفحة دي بس، فاللوحة اللي جوه بتطلب منها */
+var IFO='',IFW=null,OPEN=/[?&]n=1/.test(location.search),KEY='';
+var IOS=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+var SA=(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone===true||/^android-app:/.test(document.referrer);
+var PUSH='serviceWorker' in navigator&&'PushManager' in window&&'Notification' in window;
+if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(function(){});
+ navigator.serviceWorker.addEventListener('message',function(e){if((e.data||{}).qf==='openNotes'){OPEN=true;sendSt()}})}
+function dev(){var u=navigator.userAgent,d=/iPad/.test(u)?'آيباد':/iPhone/.test(u)?'آيفون':/Android/.test(u)?'أندرويد':/Windows/.test(u)?'لابتوب ويندوز':/Mac/.test(u)?'ماك':'جهاز';
+ return d+(/^android-app:/.test(document.referrer)?' (التطبيق)':SA?' (من الشاشة الرئيسية)':/Edg\//.test(u)?' – إيدج':/Chrome\//.test(u)?' – كروم':/Safari\//.test(u)?' – سفاري':'')}
+function toF(m){if(IFW&&IFO)try{IFW.postMessage(m,IFO)}catch(x){}}
+function sendSt(){var o={ok:PUSH,perm:window.Notification?Notification.permission:'denied',ios:IOS,sa:SA,nm:dev(),open:OPEN?1:0};OPEN=false;
+ if(!PUSH)return toF({qf:'push',st:o});
+ navigator.serviceWorker.ready.then(function(r){return r.pushManager.getSubscription()}).then(function(s){o.sub=!!s;toF({qf:'push',st:o})}).catch(function(){toF({qf:'push',st:o})})}
+function u8(b){b=b.replace(/-/g,'+').replace(/_/g,'/');while(b.length%4)b+='=';var r=atob(b),a=new Uint8Array(r.length);for(var i=0;i<r.length;i++)a[i]=r.charCodeAt(i);return a}
+function same(ab,k){if(!ab)return false;var a=new Uint8Array(ab);if(a.length!==k.length)return false;for(var i=0;i<a.length;i++)if(a[i]!==k[i])return false;return true}
+function pkClose(){document.getElementById('pk').classList.remove('on')}
+document.getElementById('pkN').onclick=function(){pkClose();toF({qf:'pushErr',m:'ما اتشغّلتش الإشعارات على الجهاز ده.'})};
+document.getElementById('pkY').onclick=function(){var b=this,E=document.getElementById('pkE');b.disabled=true;E.textContent='';
+ Notification.requestPermission().then(function(p){if(p!=='granted')throw new Error('perm');return navigator.serviceWorker.ready}).then(function(r){var k=u8(KEY);
+  return r.pushManager.getSubscription().then(function(s){if(s&&same(s.options&&s.options.applicationServerKey,k))return s;return(s?s.unsubscribe():Promise.resolve()).then(function(){return r.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:k})})})})
+ .then(function(s){b.disabled=false;pkClose();toF({qf:'pushSub',sub:JSON.stringify(s),nm:dev()})})
+ .catch(function(e){b.disabled=false;E.textContent=e&&e.message==='perm'?'الإذن اترفض. افتح إعدادات الموقع وخلّي الإشعارات «سماح».':'ما قدرناش نشغّل الإشعارات على الجهاز ده.'})};
+window.addEventListener('message',function(e){if(!/^https:\/\/[a-z0-9-]+-script\.googleusercontent\.com$/.test(e.origin))return;var d=e.data||{};IFO=e.origin;IFW=e.source;
+ if(d.qf==='push?')sendSt();
+ else if(d.qf==='pushOn'&&typeof d.key==='string'&&/^[A-Za-z0-9_-]{80,100}$/.test(d.key)){if(!PUSH)return sendSt();KEY=d.key;document.getElementById('pk').classList.add('on')}
+ else if(d.qf==='badge'&&navigator.setAppBadge){try{d.n>0?navigator.setAppBadge(d.n):navigator.clearAppBadge()}catch(x){}}
+ else 
  if(d.qf==='rm?'){var v='';try{v=localStorage.getItem('qfRm')||''}catch(x){}try{e.source.postMessage({qf:'rm',v:v},e.origin)}catch(x){}}
  else if(d.qf==='rmSet'){try{/^[a-f0-9]{64}$/.test(d.v||'')?localStorage.setItem('qfRm',d.v):localStorage.removeItem('qfRm')}catch(x){}}});
 f.src='https://script.google.com/macros/s/AKfycbysEN3ofuLpHtnyUCN65IJzp_2yvcfHuI-MJox-_xx-zXaDKCrKQa0QnfgxfjeCG35a/exec';
