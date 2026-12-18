@@ -2,213 +2,510 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<title>قيد فريد</title>
+<title>قيد فريد - بوابة الدخول</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="قيد فريد">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="theme-color" content="#3D4DB5">
+<meta name="theme-color" content="#262B6E">
 <meta name="format-detection" content="telephone=no">
 <meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" href="icon-192.png">
 <link rel="manifest" href="manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap">
 <style>
-  html, body { margin: 0; height: 100%; overflow: hidden; background: linear-gradient(135deg, #A877E6, #3D4DB5); font-family: -apple-system, "SF Arabic", "Geeza Pro", Tahoma, sans-serif; -webkit-text-size-adjust: 100%; }
+  :root { --a: #3D4DB5; --b: #A877E6; --d: #1B1F4B; --ink: #1d1f36; --mut: #626783; --line: #dfe2f0; --ok: #1f7a4d; --er: #c0263b; --ac: #3D4DB5; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; overflow: hidden; font-family: Cairo, -apple-system, "SF Arabic", "Geeza Pro", Tahoma, sans-serif; -webkit-text-size-adjust: 100%; background: var(--d); }
   body { position: fixed; inset: 0; }
-  #top { position: absolute; top: 0; left: 0; right: 0; height: env(safe-area-inset-top, 0px); background: linear-gradient(90deg, #A877E6, #3D4DB5); }
+  #top { position: absolute; top: 0; left: 0; right: 0; height: env(safe-area-inset-top, 0px); background: linear-gradient(90deg, var(--b), var(--a)); z-index: 3; }
   #app { position: absolute; top: env(safe-area-inset-top, 0px); left: 0; right: 0; bottom: 0; border: 0; width: 100%; height: calc(100% - env(safe-area-inset-top, 0px)); background: #fff; display: block; }
-  #splash { position: absolute; inset: 0; z-index: 5; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; color: #fff; background: linear-gradient(135deg, #A877E6, #3D4DB5); transition: opacity .35s; }
+
+  /* شاشة البوابة */
+  #gate { position: absolute; inset: 0; z-index: 8; display: none; overflow-y: auto; -webkit-overflow-scrolling: touch; color: #fff;
+    background: radial-gradient(1200px 700px at 85% -10%, rgba(168,119,230,.55), transparent 60%), radial-gradient(900px 600px at -10% 110%, rgba(61,77,181,.75), transparent 60%), linear-gradient(160deg, #262B6E, #1B1F4B 60%, #141737); }
+  #gate.on { display: block; }
+  .sky { position: fixed; inset: 0; pointer-events: none; overflow: hidden; }
+  .sky i { position: absolute; border-radius: 50%; background: rgba(255,255,255,.06); animation: fl 14s ease-in-out infinite; }
+  .sky i:nth-child(1) { width: 260px; height: 260px; top: 8%; left: -60px; }
+  .sky i:nth-child(2) { width: 140px; height: 140px; bottom: 12%; right: 6%; animation-delay: -5s; background: rgba(168,119,230,.12); }
+  .sky i:nth-child(3) { width: 70px; height: 70px; top: 22%; right: 30%; animation-delay: -9s; }
+  .sky b { position: absolute; width: 6px; height: 6px; border-radius: 50%; background: #F7C948; box-shadow: 0 0 12px #F7C948; opacity: .7; animation: tw 4s ease-in-out infinite; }
+  @keyframes fl { 50% { transform: translateY(-22px) scale(1.04); } }
+  @keyframes tw { 50% { opacity: .15; } }
+  .wrap { position: relative; min-height: 100%; display: flex; align-items: center; justify-content: center; gap: 56px; padding: calc(26px + env(safe-area-inset-top, 0px)) 20px calc(26px + env(safe-area-inset-bottom, 0px)); }
+  .brand { max-width: 420px; }
+  .logo { display: flex; align-items: center; gap: 14px; }
+  .logo img { width: 74px; height: 74px; border-radius: 20px; box-shadow: 0 14px 34px rgba(0,0,0,.35); }
+  .logo h1 { margin: 0; font-size: 38px; font-weight: 800; line-height: 1.15; }
+  .logo small { display: block; font-size: 14px; font-weight: 600; opacity: .8; }
+  .brand h2 { margin: 26px 0 8px; font-size: 26px; font-weight: 800; line-height: 1.5; }
+  .brand h2 em { font-style: normal; color: #F7C948; }
+  .brand p { margin: 0; opacity: .82; font-size: 15px; line-height: 1.9; }
+  .eds { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+  .eds span { font-size: 13px; font-weight: 700; padding: 6px 12px; border-radius: 999px; background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.16); }
+  /* شكل كل نشاط */
+  #gate { transition: background .5s; }
+  .brand h2 em { color: var(--em, #F7C948); }
+  .scene { position: fixed; inset: 0; pointer-events: none; overflow: hidden; opacity: 0; transition: opacity .6s; }
+  .scene.on { opacity: 1; }
+  #gate.th .sky { opacity: 0; } .sky { transition: opacity .6s; }
+  .scene .ic { position: absolute; color: #fff; opacity: .13; animation: bob 9s ease-in-out infinite; }
+  .scene .ic svg { width: 100%; height: 100%; display: block; }
+  @keyframes bob { 50% { transform: translateY(-18px) rotate(var(--r, 6deg)); } }
+  .scene .cl { position: absolute; color: #fff; opacity: .16; animation: drift 38s linear infinite; }
+  .scene .cl svg { width: 100%; height: 100%; display: block; }
+  @keyframes drift { from { transform: translateX(-30vw); } to { transform: translateX(130vw); } }
+  .scene .pl { position: absolute; left: 0; top: 0; width: 64px; height: 64px; color: #fff; opacity: .9; filter: drop-shadow(0 6px 14px rgba(0,0,0,.3)); animation: fly 16s linear infinite; }
+  .scene .pl svg { width: 100%; height: 100%; display: block; transform: rotate(-55deg); }
+  @keyframes fly { 0% { transform: translate(105vw, 78vh) scale(.7); opacity: 0; } 8% { opacity: .9; } 85% { opacity: .9; } 100% { transform: translate(-12vw, 6vh) scale(1.15); opacity: 0; } }
+  .cmp { display: none; margin-top: 18px; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .cmp b { font-size: 17px; } .cmp span { font-size: 12.5px; font-weight: 700; padding: 4px 11px; border-radius: 999px; background: rgba(255,255,255,.16); }
+  #gate.th .eds { display: none; } #gate.th .cmp { display: flex; }
+  @media (max-width: 860px) { #gate.th .cmp { display: none; } .scene .ic { opacity: .09; } .scene .pl { width: 46px; height: 46px; } }
+  @media (prefers-reduced-motion: reduce) { .scene .ic, .scene .cl, .scene .pl, .sky i, .sky b { animation: none; } }
+  .card { width: 100%; max-width: 420px; background: #fff; color: var(--ink); border-radius: 24px; padding: 24px 22px 18px; box-shadow: 0 30px 70px rgba(5,8,30,.45); }
+  .card h3 { margin: 0; font-size: 21px; font-weight: 800; }
+  .card .sub { margin: 2px 0 14px; color: var(--mut); font-size: 14px; }
+  .saved { margin: 0 0 6px; }
+  .saved .t { font-size: 13px; font-weight: 700; color: var(--mut); margin-bottom: 8px; }
+  .chips { display: flex; flex-direction: column; gap: 8px; }
+  .chip { display: flex; align-items: center; gap: 10px; width: 100%; border: 1.5px solid var(--line); background: #f8f9fd; border-radius: 14px; padding: 9px 10px; font: inherit; color: inherit; text-align: right; cursor: pointer; }
+  .chip:hover, .chip:focus { border-color: var(--a); outline: none; }
+  .chip .dot { width: 34px; height: 34px; flex: none; border-radius: 10px; display: grid; place-items: center; color: #fff; font-weight: 800; font-size: 16px; }
+  .chip .tx { flex: 1; min-width: 0; line-height: 1.35; }
+  .chip .tx b { display: block; font-size: 14.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .chip .tx small { color: var(--mut); font-size: 12.5px; }
+  .chip .x { flex: none; width: 28px; height: 28px; border-radius: 8px; border: 0; background: transparent; color: #9aa0bb; font-size: 18px; cursor: pointer; }
+  .chip .x:hover { background: #eceff8; color: var(--er); }
+  .or { display: flex; align-items: center; gap: 10px; color: #a3a8c3; font-size: 12.5px; margin: 14px 0 2px; }
+  .or::before, .or::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+  label.l { display: block; font-size: 14px; font-weight: 700; margin: 12px 0 6px; }
+  .in { position: relative; }
+  .in input { width: 100%; border: 1.5px solid var(--line); border-radius: 13px; padding: 12px 42px 12px 12px; font: inherit; font-size: 15.5px; background: #fff; color: var(--ink); }
+  .in input:focus { outline: none; border-color: var(--ac); box-shadow: 0 0 0 4px rgba(61,77,181,.12); }
+  .in svg { position: absolute; right: 13px; top: 50%; width: 19px; height: 19px; transform: translateY(-50%); color: #9aa0bb; pointer-events: none; }
+  .in .eye { position: absolute; left: 6px; top: 50%; transform: translateY(-50%); border: 0; background: transparent; color: #9aa0bb; padding: 8px; cursor: pointer; }
+  .in .eye svg { position: static; transform: none; width: 20px; height: 20px; }
+  #co { text-align: right; }
+  .who { display: none; align-items: center; gap: 8px; margin-top: 8px; font-size: 13.5px; font-weight: 700; color: var(--ok); }
+  .who.on { display: flex; }
+  .who .bd { font-size: 12px; font-weight: 700; color: #fff; background: var(--ac); border-radius: 999px; padding: 2px 10px; }
+  .hint { color: var(--mut); font-size: 12.5px; margin-top: 6px; line-height: 1.7; }
+  #chg { position: absolute; z-index: 7; top: calc(env(safe-area-inset-top, 0px) + 10px); left: 10px; display: none; align-items: center; gap: 6px; border: 0; border-radius: 999px; padding: 7px 13px; font: 700 12.5px/1 inherit; font-family: inherit; color: #fff; background: rgba(20,24,40,.62); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); box-shadow: 0 4px 14px rgba(0,0,0,.18); cursor: pointer; }
+  #chg.on { display: inline-flex; }
+  .note { display: none; margin-top: 12px; background: #f3f5fc; border-radius: 12px; padding: 10px 12px; font-size: 13.5px; line-height: 1.8; color: #3b4061; }
+  .note.on { display: block; }
+  .rm { display: flex; align-items: center; gap: 8px; font-weight: 600; font-size: 14px; margin-top: 14px; cursor: pointer; }
+  .rm input { width: 18px; height: 18px; margin: 0; accent-color: var(--ac); }
+  .er { color: var(--er); font-size: 13.5px; min-height: 20px; margin-top: 8px; line-height: 1.7; }
+  .go { width: 100%; margin-top: 6px; background: linear-gradient(90deg, var(--ac), #5a3fc0); color: #fff; border: 0; border-radius: 14px; padding: 13px; font: inherit; font-size: 16.5px; font-weight: 800; cursor: pointer; box-shadow: 0 10px 24px rgba(61,77,181,.35); }
+  .go:disabled { opacity: .7; cursor: default; }
+  .sec { display: flex; align-items: center; justify-content: center; gap: 6px; color: #8d92ad; font-size: 12px; margin-top: 12px; }
+  .sec svg { width: 14px; height: 14px; }
+  .sig { text-align: center; margin-top: 14px; padding-top: 12px; border-top: 1px dashed var(--line); font-size: 12.5px; color: var(--mut); }
+  .sig b { color: var(--ink); }
+  .sig a { color: var(--a); font-weight: 700; text-decoration: none; direction: ltr; unicode-bidi: embed; }
+  @media (max-width: 860px) {
+    .wrap { flex-direction: column; gap: 18px; justify-content: flex-start; }
+    .brand { text-align: center; }
+    .logo { justify-content: center; }
+    .logo img { width: 58px; height: 58px; border-radius: 16px; }
+    .logo h1 { font-size: 30px; }
+    .brand h2 { font-size: 19px; margin: 12px 0 0; }
+    .brand p, .eds { display: none; }
+  }
+
+  /* شاشة التحميل */
+  #splash { position: absolute; inset: 0; z-index: 9; display: none; flex-direction: column; align-items: center; justify-content: center; gap: 14px; color: #fff; text-align: center; padding: 0 24px;
+    background: linear-gradient(160deg, #262B6E, #1B1F4B 65%, #141737); transition: opacity .35s; }
+  #splash.on { display: flex; }
   #splash.hide { opacity: 0; pointer-events: none; }
-  #splash img { width: 108px; height: 108px; border-radius: 26px; box-shadow: 0 12px 30px rgba(0,0,0,.25); }
-  #splash h1 { margin: 0; font-size: 26px; }
+  #splash img { width: 96px; height: 96px; border-radius: 24px; box-shadow: 0 12px 30px rgba(0,0,0,.35); }
+  #splash h4 { margin: 0; font-size: 22px; font-weight: 800; }
   #splash p { margin: 0; opacity: .85; font-size: 15px; }
-  .spin { width: 28px; height: 28px; border: 3px solid rgba(255,255,255,.35); border-top-color: #fff; border-radius: 50%; animation: s 1s linear infinite; }
+  .spin { width: 28px; height: 28px; border: 3px solid rgba(255,255,255,.3); border-top-color: #F7C948; border-radius: 50%; animation: s 1s linear infinite; }
   @keyframes s { to { transform: rotate(360deg); } }
-  .btn { margin-top: 6px; background: #fff; color: #3D4DB5; border: 0; border-radius: 14px; padding: 12px 26px; font: inherit; font-size: 16px; font-weight: 700; }
-  #msg { display: none; text-align: center; padding: 0 28px; line-height: 1.7; }
-  #inst { position: absolute; inset: 0; z-index: 9; display: none; align-items: flex-end; background: rgba(0,0,0,.45); }
-  #inst .sh { width: 100%; background: #fff; color: #1d1d2b; border-radius: 22px 22px 0 0; padding: 22px 20px calc(20px + env(safe-area-inset-bottom, 0px)); box-sizing: border-box; }
-  #inst h2 { margin: 0 0 6px; font-size: 20px; display: flex; align-items: center; gap: 10px; }
+  #msg { display: none; line-height: 1.8; }
+  #msg .row { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-top: 10px; }
+  #msg button { border: 0; border-radius: 13px; padding: 11px 20px; font: inherit; font-size: 15px; font-weight: 700; cursor: pointer; background: #fff; color: var(--a); }
+  #msg button.ghost { background: rgba(255,255,255,.14); color: #fff; }
+
+  /* إرشاد التثبيت على الآيفون */
+  #inst { position: absolute; inset: 0; z-index: 10; display: none; align-items: flex-end; background: rgba(0,0,0,.45); }
+  #inst .sh { width: 100%; background: #fff; color: #1d1d2b; border-radius: 22px 22px 0 0; padding: 22px 20px calc(20px + env(safe-area-inset-bottom, 0px)); }
+  #inst h2 { margin: 0 0 6px; font-size: 19px; display: flex; align-items: center; gap: 10px; }
   #inst h2 img { width: 42px; height: 42px; border-radius: 10px; }
-  #inst ol { margin: 12px 0 16px; padding-inline-start: 22px; line-height: 2; font-size: 16px; }
+  #inst ol { margin: 12px 0 16px; padding-inline-start: 22px; line-height: 2; font-size: 15.5px; }
   #inst .sh svg { width: 20px; height: 20px; vertical-align: -4px; color: #007AFF; }
   #inst .row { display: flex; gap: 10px; }
   #inst .row button { flex: 1; border: 0; border-radius: 14px; padding: 13px; font: inherit; font-size: 15px; font-weight: 700; }
-  #inst .ok { background: #3D4DB5; color: #fff; } #inst .later { background: #eef0f7; color: #3D4DB5; }
-  #setup { position: absolute; inset: 0; z-index: 8; display: none; align-items: center; justify-content: center; padding: 20px; box-sizing: border-box; background: linear-gradient(135deg, #A877E6, #3D4DB5); }
-  #setup .bx { width: 100%; max-width: 420px; background: #fff; color: #1d1d2b; border-radius: 22px; padding: 26px 22px; box-sizing: border-box; box-shadow: 0 20px 50px rgba(0,0,0,.25); }
-  #setup h2 { margin: 0 0 4px; font-size: 21px; display: flex; align-items: center; gap: 10px; }
-  #setup h2 img { width: 44px; height: 44px; border-radius: 11px; }
-  #setup p { margin: 6px 0 14px; color: #555a70; font-size: 14px; line-height: 1.7; }
-  #setup label { display: block; font-size: 14px; font-weight: 700; margin: 12px 0 6px; }
-  #setup input { width: 100%; box-sizing: border-box; border: 1.5px solid #d6d9e8; border-radius: 12px; padding: 12px; font: inherit; font-size: 15px; direction: ltr; text-align: left; }
-  #setup input:focus { outline: none; border-color: #3D4DB5; }
-  #setup .rm { display: flex; align-items: center; gap: 8px; font-weight: 600; margin-top: 14px; }
-  #setup .rm input { width: 18px; height: 18px; padding: 0; }
-  #setup .go:disabled { opacity: .7; }
-  #setup .sch { color: #1f7a4d; font-size: 13px; font-weight: 700; min-height: 16px; margin-top: 4px; }
-  #setup .er { color: #c0263b; font-size: 13px; min-height: 18px; margin-top: 6px; }
-  #setup .go { width: 100%; margin-top: 10px; background: #3D4DB5; color: #fff; border: 0; border-radius: 14px; padding: 13px; font: inherit; font-size: 16px; font-weight: 700; }
-  #chgX { position: absolute; bottom: calc(14px + env(safe-area-inset-bottom, 0px)); left: 0; right: 0; text-align: center; color: rgba(255,255,255,.8); font-size: 13px; text-decoration: underline; cursor: pointer; }
+  #inst .ok { background: var(--a); color: #fff; } #inst .later { background: #eef0f7; color: var(--a); }
+</style>
+<style id="skin">
+#gate:before{content:"";position:fixed;inset:-20%;pointer-events:none;background:conic-gradient(from 0deg at 70% 30%,transparent,rgba(168,119,230,.18),transparent 30%,rgba(61,77,181,.22),transparent 60%,rgba(247,201,72,.1),transparent);animation:rot 40s linear infinite;filter:blur(40px)}
+@keyframes rot{to{transform:rotate(360deg)}}
+.logo img{animation:lg 5s ease-in-out infinite;box-shadow:0 0 0 4px rgba(255,255,255,.1),0 16px 40px rgba(0,0,0,.4)}
+@keyframes lg{50%{transform:translateY(-4px) rotate(-3deg);box-shadow:0 0 0 4px rgba(255,255,255,.16),0 18px 50px rgba(247,201,72,.35)}}
+.logo h1{background:linear-gradient(90deg,#fff 0%,#fff 40%,#FFE29A 50%,#fff 60%,#fff 100%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:tx 5s linear infinite}
+.logo h1 small{-webkit-text-fill-color:rgba(255,255,255,.82)}
+@keyframes tx{to{background-position:-250% 0}}
+.brand h2{font-size:30px}
+.brand h2 em{position:relative;display:inline-block}
+.brand h2 em:after{content:"";position:absolute;right:0;left:0;bottom:2px;height:8px;border-radius:8px;background:currentColor;opacity:.25;transform-origin:right;animation:ul 1.2s .4s cubic-bezier(.2,.8,.2,1) both}
+@keyframes ul{from{transform:scaleX(0)}}
+.brand>*{animation:up .7s cubic-bezier(.2,.8,.2,1) both}.brand>*:nth-child(2){animation-delay:.08s}.brand>*:nth-child(3){animation-delay:.16s}.brand>*:nth-child(4){animation-delay:.24s}
+@keyframes up{from{opacity:0;transform:translateY(20px)}}
+.eds span{backdrop-filter:blur(6px);transition:transform .2s,background .2s}.eds span:hover{transform:translateY(-2px);background:rgba(255,255,255,.18)}
+.card{position:relative;isolation:isolate;border-radius:28px;background:rgba(255,255,255,.96);box-shadow:0 40px 90px rgba(5,8,30,.55),0 0 0 1px rgba(255,255,255,.4) inset;animation:cd .8s .15s cubic-bezier(.2,.9,.3,1.1) both}
+.card:before{content:"";position:absolute;inset:-3px;z-index:-1;border-radius:31px;background:conic-gradient(from var(--an,0deg),var(--b),var(--a),#F7C948,var(--b));animation:ring 6s linear infinite;filter:saturate(1.2)}
+.card:after{content:"";position:absolute;inset:0;z-index:-1;border-radius:28px;background:#fff}
+@property --an{syntax:"<angle>";inherits:false;initial-value:0deg}
+@keyframes ring{to{--an:360deg}}
+@keyframes cd{from{opacity:0;transform:translateY(30px) scale(.96)}}
+.card h3{font-size:23px;background:linear-gradient(90deg,var(--a),var(--b));-webkit-background-clip:text;background-clip:text;color:transparent}
+.chip{transition:transform .2s,box-shadow .2s,border-color .2s}.chip:hover{transform:translateY(-2px);box-shadow:0 10px 22px rgba(30,40,110,.14)}
+.chip .dot{box-shadow:0 6px 14px rgba(0,0,0,.18)}
+.in input{transition:border-color .2s,box-shadow .2s;background:#fbfcff}
+.in input:focus{box-shadow:0 0 0 5px color-mix(in srgb,var(--ac) 16%,transparent)}
+.go{position:relative;overflow:hidden;border-radius:16px;padding:14px;background:linear-gradient(90deg,var(--ac),var(--b));transition:transform .15s,box-shadow .2s}
+.go:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 16px 32px color-mix(in srgb,var(--ac) 45%,transparent)}
+.go:after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.4) 50%,transparent 65%);transform:translateX(-120%);animation:gs 3.2s ease-in-out infinite}
+@keyframes gs{60%,100%{transform:translateX(120%)}}
+.who.on{animation:up .35s ease both}
+#splash img{animation:lg 3s ease-in-out infinite}
+@media(prefers-reduced-motion:reduce){#gate:before,.logo img,.logo h1,.card,.card:before,.go:after,.brand>*,.brand h2 em:after{animation:none!important}}
 </style>
 </head>
 <body>
 <div id="top"></div>
 <iframe id="app" title="قيد فريد" allow="clipboard-write; clipboard-read; geolocation; camera; microphone"></iframe>
 
-<div id="splash">
-  <img src="apple-touch-icon.png" alt="">
-  <h1>قيد فريد</h1>
-  <div class="spin" id="spin"></div>
-  <p id="wait">جارٍ تجهيز البرنامج…</p>
-  <div id="msg"><p id="msgt"></p><button class="btn" id="retry">إعادة المحاولة</button></div>
+<div id="gate">
+  <div class="scene" id="scene" aria-hidden="true"></div>
+  <div class="sky"><i></i><i></i><i></i><b style="top:14%;right:18%"></b><b style="top:70%;left:12%;animation-delay:-2s"></b><b style="bottom:18%;right:40%;animation-delay:-1s"></b></div>
+  <div class="wrap">
+    <section class="brand">
+      <div class="logo"><img src="apple-touch-icon.png" alt=""><h1>قيد فريد<small>إبداع – المحاسب محمود متولي</small></h1></div>
+      <h2 id="bh">كل برامجك في <em>مكان واحد</em></h2>
+      <p id="bp">اكتب رمز شركتك مرة واحدة، وبعد كده البوابة تفتحلك برنامجك على طول.</p>
+      <div class="eds"><span>مدارس</span><span>مقاصف</span><span>سياحة وطيران</span><span>إلحاق عمالة</span><span>بنوك الدم</span><span>نوادي رياضية</span><span>جمعيات أهلية</span></div>
+      <div class="cmp"><b id="cmpN"></b><span id="cmpT"></span></div>
+    </section>
+
+    <form class="card" id="sf" autocomplete="on" method="post" action="#" novalidate>
+      <h3>ادخل على برنامجك</h3>
+      <div class="sub">بوابة الدخول الموحّدة لبرامج قيد فريد</div>
+
+      <div class="saved" id="saved" hidden>
+        <div class="t">شركاتك المحفوظة على هذا الجهاز</div>
+        <div class="chips" id="chips"></div>
+        <div class="or">أو شركة أخرى</div>
+      </div>
+
+      <label class="l" for="co">رمز الشركة</label>
+      <div class="in">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/><path d="M9 21v-6h6v6"/></svg>
+        <input id="co" name="organization" type="text" autocomplete="organization" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="الرمز اللي وصلك مع البرنامج">
+      </div>
+      <div class="who" id="who"><span>✓</span><span id="whoN"></span><span class="bd" id="whoT"></span></div>
+      <div class="hint" id="hint">ممكن كمان تلصق رابط البرنامج كامل بدل الرمز.</div>
+
+      <div class="note on" id="note">بعد ما تدوس «متابعة» هتفتح شاشة الدخول بتاعة برنامجك نفسه، وتكتب فيها اسم المستخدم وكلمة السر.</div>
+
+      <label class="rm"><input type="checkbox" id="rm" checked> افتكر شركتي على هذا الجهاز</label>
+      <div class="er" id="er" role="alert"></div>
+      <button class="go" id="go" type="submit">متابعة ←</button>
+      <div class="sec"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/></svg>البوابة بتحفظ رمز شركتك بس، وكلمة السر بتكتبها في شاشة برنامجك</div>
+      <div class="sig"><b>قيد فريد</b> · إبداع – المحاسب محمود متولي · <a href="tel:+966539336110">0539336110</a></div>
+    </form>
+  </div>
 </div>
 
-<div id="setup" role="dialog" aria-modal="true">
-  <form class="bx" id="sf" autocomplete="on" onsubmit="return false">
-    <h2><img src="apple-touch-icon.png" alt="">قيد فريد</h2>
-    <p id="sp">تسجيل الدخول إلى برنامج مدرستك</p>
-    <label for="su">رمز المدرسة</label>
-    <input id="su" name="school" type="text" inputmode="url" autocomplete="organization" autocapitalize="off" spellcheck="false" placeholder="مثال: nahda — أو الصق رابط البرنامج كاملًا">
-    <div class="sch" id="sch"></div>
-    <label for="sn">اسم المستخدم</label>
-    <input id="sn" name="username" type="text" autocomplete="username" autocapitalize="off" spellcheck="false" style="direction:rtl;text-align:right">
-    <label for="sw">كلمة السر</label>
-    <input id="sw" name="password" type="password" autocomplete="current-password" style="direction:rtl;text-align:right">
-    <label class="rm"><input type="checkbox" id="sr" checked> تذكرني على هذا الجهاز (30 يومًا)</label>
-    <div class="er" id="ser"></div>
-    <button class="go" id="sgo" type="submit">تسجيل الدخول ←</button>
-  </form>
+<button id="chg" type="button">⇄ تغيير الشركة</button>
+
+<div id="splash">
+  <img src="apple-touch-icon.png" alt="">
+  <h4 id="spN">قيد فريد</h4>
+  <div class="spin" id="spin"></div>
+  <p id="wait">جارٍ فتح البرنامج…</p>
+  <div id="msg"><p id="msgt"></p><div class="row"><button id="retry" type="button">إعادة المحاولة</button><button class="ghost" id="direct" type="button">افتح البرنامج مباشرة</button><button class="ghost" id="back" type="button">رجوع</button></div></div>
 </div>
 
 <div id="inst" role="dialog" aria-modal="true">
   <div class="sh">
     <h2><img src="apple-touch-icon.png" alt="">ثبّت «قيد فريد» على جهازك</h2>
-    <div>ليفتح البرنامج من أيقونته مثل أي تطبيق وبملء الشاشة:</div>
+    <div>عشان يفتح من أيقونته زي أي تطبيق وبملء الشاشة:</div>
     <ol>
       <li>اضغط زر المشاركة
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M8 7l4-4 4 4"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg>
-        أسفل الشاشة (أو أعلاها في الآيباد).</li>
-      <li>اختر «إضافة إلى الشاشة الرئيسية».</li>
-      <li>اضغط «إضافة»، ثم افتح البرنامج من الأيقونة الجديدة.</li>
+        تحت في الشاشة (أو فوق في الآيباد).</li>
+      <li>اختار «إضافة إلى الشاشة الرئيسية».</li>
+      <li>اضغط «إضافة»، وافتح البرنامج من الأيقونة الجديدة.</li>
     </ol>
-    <div class="row"><button class="ok" id="instOk">فهمت</button><button class="later" id="instNo">المتابعة في المتصفح</button></div>
+    <div class="row"><button class="ok" id="instOk" type="button">فهمت</button><button class="later" id="instNo" type="button">أكمّل في المتصفح</button></div>
   </div>
 </div>
 
 <script>
 (function () {
-  /* نسخة عامة: الرابط واسم المستخدم وكلمة السر في شاشة دخول واحدة. يُحفظ الرابط والاسم فقط (عند «تذكرني»)، وكلمة السر لا تُحفظ أبدًا */
+  /* بوابة قيد فريد الموحّدة (الإصدار ٢)
+     - رمز الشركة يتحوّل لبرنامجها من سجل مشفّر (c.json): الملف العام ما يكشفش أسماء الشركات ولا روابطها إلا لمن يعرف الرمز.
+     - نوعين دخول: «frame» البرنامج يفتح جوه البوابة وتوصله بيانات الدخول برسالة مباشرة (مش في الرابط)،
+       و«open» البرنامج يفتح على شاشة دخوله هو.
+     - البوابة ما بتحفظش كلمة السر أبدًا؛ المتصفح هو اللي يحفظها في مدير كلمات السر بتاعه. */
+  var $ = function (id) { return document.getElementById(id); };
+  var LOCAL = /^(127\.0\.0\.1|localhost)$/.test(location.hostname); // تجربة على الجهاز فقط
   var OK = /^https:\/\/script\.google\.com\/(a\/[^\/?#]+\/)?macros\/s\/[A-Za-z0-9_-]{20,}\/exec$/;
-  function clean(u) { u = String(u || '').trim().replace(/[?#].*$/, ''); u = u.replace(/\/a\/~\//, '/'); return OK.test(u) ? u : ''; }
-  /* رمز المدرسة → رابط برنامجها من قائمة المدارس (schools.json بجوار هذه الصفحة) */
-  var SC = null, scQ = [];
-  function scLoad(cb) {
-    if (SC) return cb(SC); scQ.push(cb); if (scQ.length > 1) return;
-    var x = new XMLHttpRequest(); x.open('GET', 'schools.json?t=' + Math.floor(Date.now() / 600000)); x.timeout = 15000;
-    x.onload = function () { try { SC = JSON.parse(x.responseText).schools || {}; } catch (e) { SC = null; } done(); };
-    x.onerror = x.ontimeout = function () { done(); };
-    function done() { var q = scQ; scQ = []; q.forEach(function (f) { f(SC); }); }
-    x.send();
+  var OKL = /^http:\/\/127\.0\.0\.1:\d+\/app\/[a-z0-9]+\/exec$/;
+  function clean(u) { u = String(u || '').trim().replace(/[?#].*$/, '').replace(/\/a\/~\//, '/'); return OK.test(u) || (LOCAL && OKL.test(u)) ? u : ''; }
+  function goodOrigin(o) { return o === 'https://script.google.com' || /^https:\/\/[a-z0-9-]+-script\.googleusercontent\.com$/.test(o) || (LOCAL && /^http:\/\/127\.0\.0\.1:\d+$/.test(o)); }
+  function norm(v) {
+    v = String(v || '').trim().toLowerCase();
+    v = v.replace(/[\u0660-\u0669]/g, function (d) { return String(d.charCodeAt(0) - 0x660); }).replace(/[\u06F0-\u06F9]/g, function (d) { return String(d.charCodeAt(0) - 0x6F0); });
+    v = v.replace(/[\u064B-\u0652\u0640\u0670]/g, '').replace(/[أإآٱ]/g, 'ا').replace(/ة/g, 'ه').replace(/ى/g, 'ي').replace(/ؤ/g, 'و').replace(/ئ/g, 'ي');
+    return v.replace(/[\s_.\-–—]+/g, '');
   }
-  function code(v) { v = String(v || '').trim().toLowerCase(); return /^[a-z0-9][a-z0-9-]{1,29}$/.test(v) ? v : ''; }
   function lsg(k) { try { return localStorage.getItem(k) || ''; } catch (e) { return ''; } }
   function lss(k, v) { try { if (v) localStorage.setItem(k, v); else localStorage.removeItem(k); } catch (e) { } }
-  var qs = location.search, qa = (qs.match(/[?&]app=([^&]+)/) || [])[1];
-  if (/[?&]reset=1/.test(qs)) { lss('qf_app', ''); lss('qf_u', ''); lss('qf_in', ''); lss('qf_sc', ''); }
-  var qsc = code((qs.match(/[?&]school=([^&]+)/) || [])[1]);
-  var APP = clean(qa ? decodeURIComponent(qa) : lsg('qf_app')), IN = lsg('qf_in') === '1' && !!APP;
-  var src = null, srcO = '', pend = null;
-  var $ = function (id) { return document.getElementById(id); };
-  // فتح شاشة معيّنة في تبويب جديد من القائمة الجانبية (?s=اسم الشاشة) — أول تحميل فقط
-  var SCR = (location.search.match(/[?&]s=([a-z0-9_]+)/) || [])[1] || '';
-  var frame = $('app'), splash = $('splash'), ready = false, timer = null, hiddenAt = 0;
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
 
-  function hideSplash() { ready = true; clearTimeout(timer); splash.classList.add('hide'); }
+  /* ---------- سجل الرموز ---------- */
+  var REG = null, regQ = [], OLD = null, enc = new TextEncoder();
+  function getJSON(u, cb) { var x = new XMLHttpRequest(); x.open('GET', u + '?t=' + Math.floor(Date.now() / 600000)); x.timeout = 15000; x.onload = function () { var j = null; try { if (x.status === 200) j = JSON.parse(x.responseText); } catch (e) { } cb(j); }; x.onerror = x.ontimeout = function () { cb(null); }; x.send(); }
+  function regLoad(cb) {
+    if (REG) return cb(REG); regQ.push(cb); if (regQ.length > 1) return;
+    getJSON('c.json', function (j) { REG = j && j.v === 2 && j.e ? j : null; getJSON('schools.json', function (o) { OLD = (o && o.schools) || {}; var q = regQ; regQ = []; q.forEach(function (f) { f(REG); }); }); });
+  }
+  function hex(b) { return Array.prototype.map.call(new Uint8Array(b), function (x) { return ('0' + x.toString(16)).slice(-2); }).join(''); }
+  function b64d(s) { var r = atob(s), u = new Uint8Array(r.length); for (var i = 0; i < r.length; i++) u[i] = r.charCodeAt(i); return u; }
+  var cache = {};
+  function lookup(raw, cb) {
+    var c = norm(raw);
+    if (c.length < 3) return cb(null);
+    if (cache[c] !== undefined) return cb(cache[c]);
+    regLoad(function (R) {
+      var done = function (v) { cache[c] = v; cb(v); };
+      var fromOld = function () { var s = OLD && OLD[c], u = s && clean(s.u); done(u ? { n: s.n || c, t: 'مدارس', u: u, m: 'frame' } : null); };
+      if (!R || !window.crypto || !crypto.subtle) return fromOld();
+      /* سجل الشركات الحي (اللوحة بتكتب فيه): الشركات الجديدة والموقوفة. لو ما ردّش بنكمّل من الملف المشفّر */
+      var fromFile = function () { crypto.subtle.digest('SHA-256', enc.encode('qfid|' + R.salt + '|' + c)).then(function (h) {
+        var blob = R.e[hex(h).slice(0, 32)]; if (!blob) return fromOld();
+        return crypto.subtle.importKey('raw', enc.encode(c), 'PBKDF2', false, ['deriveKey']).then(function (base) {
+          return crypto.subtle.deriveKey({ name: 'PBKDF2', salt: enc.encode('qfkey|' + R.salt), iterations: R.it, hash: 'SHA-256' }, base, { name: 'AES-GCM', length: 256 }, false, ['decrypt']);
+        }).then(function (k) {
+          var b = b64d(blob); return crypto.subtle.decrypt({ name: 'AES-GCM', iv: b.slice(0, 12) }, k, b.slice(12));
+        }).then(function (pt) {
+          var d = JSON.parse(new TextDecoder().decode(pt)); d.u = clean(d.u); done(d.u ? d : null);
+        });
+      }).catch(function () { done(null); }); };
+      if (!R.reg || !window.fetch) return fromFile();
+      crypto.subtle.digest('SHA-256', enc.encode('qfreg|' + R.salt + '|' + c)).then(function (h) {
+        var ac = window.AbortController ? new AbortController() : null, t = setTimeout(function () { if (ac) ac.abort(); }, 6000);
+        return fetch(R.reg + '?id=' + hex(h).slice(0, 32), ac ? { signal: ac.signal } : {}).then(function (r) { clearTimeout(t); return r.json(); });
+      }).then(function (j) {
+        var d = j && j.ok && j.d;
+        if (d && d.off) return done({ off: 1, n: String(d.n || '') });
+        if (d) { d.u = clean(d.u); if (d.u) return done({ n: d.n, t: d.t, u: d.u, m: d.m === 'open' ? 'open' : 'frame', c: d.c }); }
+        fromFile();
+      }).catch(fromFile);
+    });
+  }
+
+  /* ---------- الشركات المحفوظة على الجهاز (من غير كلمات سر) ---------- */
+  function list() { try { var a = JSON.parse(lsg('qfp_list') || '[]'); return Array.isArray(a) ? a : []; } catch (e) { return []; } }
+  function keep(it) { var a = list().filter(function (x) { return !(norm(x.c) === norm(it.c) && x.u === it.u); }); a.unshift(it); lss('qfp_list', JSON.stringify(a.slice(0, 8))); }
+  function drop(i) { var a = list(); a.splice(i, 1); lss('qfp_list', a.length ? JSON.stringify(a) : ''); chips(); }
+  function chips() {
+    var a = list(), h = '';
+    a.forEach(function (x, i) {
+      h += '<div class="chip" role="button" tabindex="0" data-i="' + i + '"><span class="dot" style="background:' + esc(/^#[0-9a-f]{3,6}$/i.test(x.k) ? x.k : '#3D4DB5') + '">' + esc((x.n || 'ق').trim().charAt(0)) + '</span>' +
+        '<span class="tx"><b>' + esc(x.n || x.c) + '</b><small>' + esc(x.t || '') + '</small></span>' +
+        '<button class="x" type="button" data-x="' + i + '" aria-label="إزالة من الجهاز">×</button></div>';
+    });
+    $('chips').innerHTML = h; $('saved').hidden = !a.length;
+  }
+  function pick(i) {
+    var x = list()[i]; if (!x) return;
+    $('co').value = x.c; $('er').textContent = ''; submit();
+  }
+  $('chips').addEventListener('click', function (e) {
+    var x = e.target.closest('[data-x]'); if (x) { e.stopPropagation(); drop(+x.getAttribute('data-x')); return; }
+    var c = e.target.closest('.chip'); if (c) pick(+c.getAttribute('data-i'));
+  });
+  $('chips').addEventListener('keydown', function (e) { var c = e.target.closest('.chip'); if (c && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); pick(+c.getAttribute('data-i')); } });
+
+  /* ---------- التعرّف على الشركة أثناء الكتابة ---------- */
+  var CUR = null, tmr = null, seq = 0;
+  /* ---------- شكل الصفحة على حسب نشاط الشركة ---------- */
+  var IC = {
+    plane: '<path fill="currentColor" stroke="none" d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z"/>',
+    cloud: '<path fill="currentColor" stroke="none" d="M7 18h10a4 4 0 0 0 .5-7.97A6 6 0 0 0 6.1 9.1 4.5 4.5 0 0 0 7 18z"/>',
+    globe: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/>',
+    ticket: '<path d="M3 8a2 2 0 0 0 0 4v4h18v-4a2 2 0 0 1 0-4V4H3z"/><path d="M14 4v12" stroke-dasharray="2 2"/>',
+    bag: '<rect x="4" y="8" width="16" height="12" rx="2"/><path d="M9 8V5h6v3M4 13h16"/>',
+    cup: '<path d="M5 8h12v6a5 5 0 0 1-5 5h-2a5 5 0 0 1-5-5z"/><path d="M17 10h2a2 2 0 0 1 0 4h-2M8 2v3M12 2v3"/>',
+    burger: '<path d="M4 11a8 6 0 0 1 16 0z"/><path d="M3 14h18M5 17h14a0 0 0 0 1 0 0 2 2 0 0 1-2 2H7a2 2 0 0 1-2-2z"/>',
+    apple: '<path d="M12 7c-1-2-4-3-6-1s-2 7 1 11c1.5 2 3 2 5 1 2 1 3.5 1 5-1 3-4 3-9 1-11s-5-1-6 1z"/><path d="M12 7c0-2 1-4 3-4"/>',
+    cart: '<path d="M3 4h2l2.5 11h11L21 7H6.5"/><circle cx="9" cy="19" r="1.5"/><circle cx="17" cy="19" r="1.5"/>',
+    book: '<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5M19 19v2H6"/>',
+    cap: '<path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5M22 9v6"/>',
+    pencil: '<path d="M15 4l5 5L9 20H4v-5z"/><path d="M13 6l5 5"/>',
+    bus: '<rect x="4" y="3" width="16" height="15" rx="3"/><path d="M4 11h16M8 21v-3M16 21v-3"/><circle cx="8" cy="14.5" r=".8"/><circle cx="16" cy="14.5" r=".8"/>',
+    passport: '<rect x="5" y="3" width="14" height="18" rx="1.5"/><circle cx="12" cy="10" r="3"/><path d="M9 17h6"/>',
+    users: '<circle cx="9" cy="7" r="4"/><path d="M2 21c0-4 3-6 7-6s7 2 7 6"/><path d="M17 11a3 3 0 1 0 0-6M22 21c0-3-2-5-5-5.5"/>',
+    doc: '<path d="M6 2h9l5 5v15H6z"/><path d="M14 2v6h6M9 13h8M9 17h6"/>',
+    drop: '<path fill="currentColor" stroke="none" d="M12 2C9 7 5 10.5 5 15a7 7 0 0 0 14 0c0-4.5-4-8-7-13z"/>',
+    pulse: '<path d="M2 12h5l2-5 4 10 2-5h7"/>',
+    heart: '<path d="M12 20s-8-5-8-11a4.5 4.5 0 0 1 8-2.5A4.5 4.5 0 0 1 20 9c0 6-8 11-8 11z"/>',
+    cross: '<path fill="currentColor" stroke="none" d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6z"/>',
+    ball: '<circle cx="12" cy="12" r="9"/><path d="M12 8l3 2-1 4h-4l-1-4zM12 3v5M15 10l5-1M14 14l2 5M10 14l-2 5M9 10l-5-1"/>',
+    trophy: '<path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M9 21h6"/>',
+    timer: '<circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M10 2h4"/>',
+    hands: '<path d="M12 21s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.6-7 10-7 10z"/><path d="M8.5 12.5l2.5 2 4-4.5"/>'
+  };
+  var TH = {
+    school:  { k: /مدرس|مدارس|تعليم/, em: '#F7C948', h: 'مدرستك كلها في <em>برنامج واحد</em>', p: 'الطلاب والرسوم والتحصيل والحسابات، من شاشة واحدة.', i: ['book', 'cap', 'pencil', 'bus', 'book', 'cap'] },
+    canteen: { k: /مقص|مقاصف/, em: '#FFE08A', h: 'مقصفك تحت <em>إيدك</em>', p: 'البيع والمخزون والكاشير والأرباح، أول بأول.', i: ['cup', 'burger', 'apple', 'cart', 'cup', 'apple'] },
+    travel:  { k: /سياح|طيران|سفر/, em: '#FFD166', h: 'رحلاتك وحساباتك في <em>مكان واحد</em>', p: 'الحجوزات والتذاكر والعملاء والخزنة، من أول الحجز لحد الإقلاع.', i: ['globe', 'ticket', 'bag', 'globe', 'ticket', 'bag'], fly: 1 },
+    labor:   { k: /عمال|استقدام|إلحاق|الحاق/, em: '#C8F2A8', h: 'ملفات العمالة <em>منظمة</em> من أول يوم', p: 'العقود والتأشيرات والعملاء والحسابات، كل ملف في مكانه.', i: ['passport', 'users', 'doc', 'globe', 'passport', 'doc'] },
+    blood:   { k: /دم/, em: '#FFD3D8', h: 'كل كيس دم <em>محسوب</em>', p: 'المتبرعين والفصائل والمخزون والحسابات، بدقة ومن غير ورق.', i: ['drop', 'heart', 'pulse', 'cross', 'drop', 'drop'] },
+    club:    { k: /ناد|نادي|رياض/, em: '#FFE08A', h: 'ناديك في <em>أحسن حالاته</em>', p: 'الاشتراكات والحصص والمدربين والتحصيل، كله متابَع.', i: ['ball', 'trophy', 'timer', 'ball', 'trophy', 'ball'] },
+    assoc:   { k: /جمعي|خيري/, em: '#FFE7A3', h: 'جمعيتك <em>منظمة وواضحة</em>', p: 'التبرعات والمستفيدين والمشاريع والحسابات، بمعايير القطاع غير الربحي.', i: ['hands', 'users', 'heart', 'doc', 'hands', 'heart'] }
+  };
+  var SPOT = [[12, 6, 92, 0, '8deg'], [62, 4, 70, -3, '-6deg'], [18, 44, 54, -6, '10deg'], [76, 40, 84, -2, '-8deg'], [8, 82, 66, -5, '6deg'], [58, 86, 100, -7, '-10deg']];
+  var DEF = { h: $('bh').innerHTML, p: $('bp').textContent }, THK = '';
+  function svg(n) { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">' + IC[n] + '</svg>'; }
+  function mix(h, f) { var n = parseInt(h.slice(1), 16), r = n >> 16, g = n >> 8 & 255, b = n & 255, t = f < 0 ? 0 : 255, a = Math.abs(f);
+    return 'rgb(' + Math.round(r + (t - r) * a) + ',' + Math.round(g + (t - g) * a) + ',' + Math.round(b + (t - b) * a) + ')'; }
+  function theme(d) {
+    var key = '', t = d && d.t ? d.t + ' ' + (d.n || '') : '';
+    if (t) for (var k in TH) if (TH[k].k.test(t)) { key = k; break; }
+    var c = d && /^#[0-9a-f]{6}$/i.test(d.c || '') ? d.c : '#3D4DB5', g = $('gate'), sc = $('scene');
+    $('cmpN').textContent = d ? d.n : ''; $('cmpT').textContent = d && d.t ? d.t : ''; $('cmpT').style.display = d && d.t ? '' : 'none';
+    if (key === THK) return; THK = key;
+    if (!key) { g.classList.remove('th'); g.style.background = ''; splash.style.background = ''; sc.classList.remove('on'); $('bh').innerHTML = DEF.h; $('bp').textContent = DEF.p; document.documentElement.style.removeProperty('--em'); return; }
+    var T = TH[key], bg = 'radial-gradient(1100px 680px at 85% -10%, ' + mix(c, .25) + ', transparent 60%), radial-gradient(900px 600px at -10% 110%, ' + mix(c, -.15) + ', transparent 60%), linear-gradient(160deg, ' + mix(c, -.45) + ', ' + mix(c, -.68) + ' 60%, ' + mix(c, -.8) + ')';
+    g.classList.add('th'); g.style.background = bg; splash.style.background = bg;
+    document.documentElement.style.setProperty('--em', T.em);
+    $('bh').innerHTML = T.h; $('bp').textContent = T.p;
+    var h = '';
+    if (T.fly) h += '<div class="cl" style="top:9%;width:150px;height:90px"> ' + svg('cloud') + '</div><div class="cl" style="top:46%;width:110px;height:66px;animation-delay:-14s;animation-duration:52s">' + svg('cloud') + '</div><div class="cl" style="top:80%;width:180px;height:108px;animation-delay:-27s;animation-duration:46s">' + svg('cloud') + '</div><div class="pl">' + svg('plane') + '</div>';
+    for (var i = 0; i < SPOT.length; i++) { var s = SPOT[i]; h += '<div class="ic" style="top:' + s[0] + '%;left:' + s[1] + '%;width:' + s[2] + 'px;height:' + s[2] + 'px;animation-delay:' + s[3] + 's;--r:' + s[4] + '">' + svg(T.i[i]) + '</div>'; }
+    sc.classList.remove('on'); sc.innerHTML = h; void sc.offsetWidth; sc.classList.add('on');
+  }
+  function show(d) {
+    CUR = d; theme(d);
+    var open = !!(d && d.m === 'open');
+    $('who').classList.toggle('on', !!d); $('whoN').textContent = d ? d.n : ''; $('whoT').textContent = d ? d.t : '';
+    document.documentElement.style.setProperty('--ac', d && /^#[0-9a-f]{3,6}$/i.test(d.c || '') ? d.c : '#3D4DB5');
+    $('whoT').style.display = d && d.t ? '' : 'none';
+    $('hint').style.display = d ? 'none' : '';
+    $('go').textContent = 'متابعة ←';
+  }
+  function check(cb) {
+    var v = $('co').value, my = ++seq, u = clean(v);
+    if (u) { var d = { n: 'رابط برنامج قيد فريد', t: '', u: u, m: 'frame', link: 1 }; show(d); return cb && cb(d); }
+    lookup(v, function (d) { if (my !== seq) return; show(d && d.off ? null : d); cb && cb(d); });
+  }
+  $('co').addEventListener('input', function () { $('er').textContent = ''; clearTimeout(tmr); show(null); tmr = setTimeout(check, 350); });
+
+  /* ---------- فتح البرنامج جوه البوابة ---------- */
+  var qs = location.search;
+  if (/[?&]reset=1/.test(qs)) ['qf_app', 'qf_u', 'qf_in', 'qf_sc', 'qf_n', 'qfp_list'].forEach(function (k) { lss(k, ''); });
+  var qa = (qs.match(/[?&]app=([^&]+)/) || [])[1], qc = (qs.match(/[?&](?:school|c)=([^&]+)/) || [])[1];
+  try { qc = qc ? decodeURIComponent(qc) : ''; } catch (e) { qc = ''; }
+  var SCR = (qs.match(/[?&]s=([a-z0-9_]+)/) || [])[1] || ''; // فتح شاشة معيّنة (من «فتح في تبويب جديد» جوه البرنامج)
+  var APP = clean(qa ? decodeURIComponent(qa) : lsg('qf_app')), IN = lsg('qf_in') === '1' && !!APP;
+  var frame = $('app'), splash = $('splash'), src = null, ready = false, timer = null, hiddenAt = 0;
+  function chg(on) { $('chg').classList.toggle('on', !!on); }
+
+  function gate() { chg(false); splash.classList.remove('on', 'hide'); $('gate').classList.add('on'); $('go').disabled = false; $('go').textContent = 'متابعة ←'; show(CUR); chips(); setTimeout(function () { var f = $('co').value ? $('go') : $('co'); try { f.focus({ preventScroll: true }); } catch (e) { } }, 60); }
+  function hideAll() { ready = true; clearTimeout(timer); $('gate').classList.remove('on'); splash.classList.add('hide'); setTimeout(function () { splash.classList.remove('on'); }, 400); }
   function fail(t) {
     if (ready) return;
-    $('spin').style.display = 'none'; $('wait').style.display = 'none';
-    $('msgt').textContent = t; $('msg').style.display = 'block';
+    $('gate').classList.remove('on'); splash.classList.add('on'); splash.classList.remove('hide');
+    $('spin').style.display = 'none'; $('wait').style.display = 'none'; $('msgt').textContent = t; $('msg').style.display = 'block';
+    $('go').disabled = false; $('go').textContent = 'متابعة ←'; chg(false);
   }
-  function load() {
-    ready = false; src = null;
-    splash.classList.remove('hide');
+  function load(withSplash) {
+    ready = false; src = null; clearTimeout(timer);
     $('spin').style.display = ''; $('wait').style.display = ''; $('msg').style.display = 'none';
-    if (!navigator.onLine) { fail('لا يوجد اتصال بالإنترنت. تحقّق من الشبكة ثم أعد المحاولة.'); return; }
-    if (!APP) { showSetup(); return; }
+    $('spN').textContent = lsg('qf_n') || 'قيد فريد';
+    chg(false); if (withSplash) { $('gate').classList.remove('on'); splash.classList.add('on'); splash.classList.remove('hide'); }
+    if (!navigator.onLine) { fail('مفيش اتصال بالإنترنت. اتأكد من الشبكة وجرّب تاني.'); return; }
+    if (!APP) { gate(); return; }
     frame.src = APP + '?ios=1' + (SCR ? '&s=' + SCR : '') + '&t=' + Date.now(); SCR = '';
     frame.dataset.app = APP;
-    clearTimeout(timer);
-    timer = setTimeout(function () { if (!src) fail('تأخّر فتح البرنامج. تحقّق من الرابط والاتصال ثم أعد المحاولة.'); }, 30000);
+    timer = setTimeout(function () { if (!src) fail('البرنامج اتأخر يفتح. ممكن الاتصال ضعيف، أو البرنامج ده محتاج يتفتح مباشرة.'); }, 30000);
   }
-  // البرنامج يرسل «جاهز» بعد ظهور شاشة الدخول أو الرئيسية؛ واحتياطًا نخفي الشاشة بعد تحميل الإطار بثوانٍ
   window.addEventListener('message', function (e) {
-    if (!/^https:\/\/[a-z0-9-]+-script\.googleusercontent\.com$/.test(e.origin) && e.origin !== 'https://script.google.com') return;
-    if (e.data && e.data.qf === 'ready') { src = e.source; srcO = e.origin; if (pend) { send(pend); pend = null; } if (IN) hideSplash(); }
-    if (e.data && e.data.qf === 'in') { IN = true; if ($('sr').checked || lsg('qf_in')) lss('qf_in', '1'); $('setup').style.display = 'none'; $('sgo').disabled = false; $('sgo').textContent = 'تسجيل الدخول ←'; $('sw').value = ''; hideSplash(); }
-    if (e.data && e.data.qf === 'out') { IN = false; lss('qf_in', ''); showSetup(); }
-    if (e.data && e.data.qf === 'bad') { $('sgo').disabled = false; $('sgo').textContent = 'تسجيل الدخول ←'; $('ser').textContent = e.data.m || 'تعذّر تسجيل الدخول.'; }
-    if (e.data && e.data.qf === 'reload') load(); // زر «تحديث» في البرنامج: إعادة التحميل داخل التطبيق
+    if (!goodOrigin(e.origin) || !e.data) return; /* الرسالة بتيجي من إطار جوه إطار جوجل، فالتحقق بالأصل */
+    var q = e.data.qf;
+    if (q === 'ready') { src = e.source; hideAll(); chg(!IN); }
+    else if (q === 'in') { IN = true; if ($('rm').checked) lss('qf_in', '1'); chg(false); hideAll(); }
+    else if (q === 'out') { IN = false; lss('qf_in', ''); chg(true); }
+    else if (q === 'reload') load(true);
   });
-  frame.addEventListener('load', function () { if (frame.src && IN) setTimeout(hideSplash, 4000); });
-  $('retry').addEventListener('click', load);
-  function showSetup() { $('su').value = lsg('qf_sc') || APP; scName(); $('sn').value = $('sn').value || lsg('qf_u'); $('ser').textContent = ''; $('setup').style.display = 'flex'; setTimeout(function () { (APP ? ($('sn').value ? $('sw') : $('sn')) : $('su')).focus(); }, 50); }
-  function send(m) { try { src.postMessage(m, srcO); } catch (e) { $('ser').textContent = 'تعذّر الاتصال بالبرنامج. أعد المحاولة.'; $('sgo').disabled = false; } }
-  function scName() {
-    var c = code($('su').value); $('sch').textContent = ''; $('ser').textContent = '';
-    if (!c) return;
-    scLoad(function (L) { if (code($('su').value) !== c) return; var s = L && L[c]; $('sch').textContent = s ? '✓ ' + (s.n || c) : ''; });
+  frame.addEventListener('load', function () { if (frame.getAttribute('src')) setTimeout(function () { if (!ready && frame.getAttribute('src')) { hideAll(); chg(!IN); } }, 6000); });
+  function leave() { clearTimeout(timer); frame.removeAttribute('src'); frame.dataset.app = ''; APP = ''; IN = false; ['qf_app', 'qf_in', 'qf_sc'].forEach(function (k) { lss(k, ''); }); gate(); }
+
+  $('retry').addEventListener('click', function () { load(true); });
+  $('direct').addEventListener('click', function () { if (APP) location.href = APP; });
+  $('back').addEventListener('click', leave);
+  $('chg').addEventListener('click', leave);
+
+  /* ---------- الدخول ---------- */
+  function submit() {
+    var v = $('co').value, r = $('rm').checked;
+    $('er').textContent = '';
+    if (!v.trim()) { $('er').textContent = 'اكتب رمز الشركة زي ما وصلك مع البرنامج.'; $('co').focus(); return; }
+    $('go').disabled = true; $('go').textContent = 'جارٍ البحث…';
+    check(function (d) {
+      $('go').disabled = false; $('go').textContent = 'متابعة ←';
+      if (d && d.off) { if (!$('gate').classList.contains('on')) gate(); $('er').textContent = 'برنامج «' + d.n + '» موقوف دلوقتي. كلّم إدارة شركتك.'; return; }
+      if (!d) { if (!$('gate').classList.contains('on')) gate(); $('er').textContent = REG || OLD ? 'مفيش شركة بالرمز ده. اتأكد من الرمز مع إدارة شركتك.' : 'تعذّر تحميل قائمة الشركات. اتأكد من الاتصال وجرّب تاني.'; return; }
+      if (r) keep({ c: d.link ? d.u : v.trim(), n: d.n, t: d.t, k: d.c || '' });
+      lss('qf_n', d.n); lss('qf_t', d.t || ''); lss('qf_k', d.c || '');
+      $('go').disabled = true; $('go').textContent = 'جارٍ الفتح…';
+      if (d.m === 'open') { lss('qf_app', ''); lss('qf_in', ''); lss('qf_sc', ''); location.replace(d.u); return; }
+      lss('qf_app', r ? d.u : ''); lss('qf_sc', r && !d.link ? v.trim() : '');
+      if (d.u !== APP) { IN = false; lss('qf_in', ''); }
+      APP = d.u; load(true);
+    });
   }
-  $('su').addEventListener('input', scName);
-  $('sf').addEventListener('submit', function () {
-    var v = $('su').value, c = code(v), u = clean(v), n = $('sn').value.trim(), w = $('sw').value, r = $('sr').checked;
-    $('ser').textContent = '';
-    if (!v.trim()) { $('ser').textContent = 'أدخل رمز المدرسة كما وصلك من إدارة المدرسة.'; return; }
-    if (!u && !c) { $('ser').textContent = 'رمز المدرسة أو الرابط غير صحيح. الرمز حروف إنجليزية وأرقام فقط، والرابط يبدأ بـ https://script.google.com وينتهي بـ /exec'; return; }
-    if (!n || !w) { $('ser').textContent = 'أدخل اسم المستخدم وكلمة السر.'; return; }
-    if (!u) {
-      $('sgo').disabled = true; $('sgo').textContent = 'جارٍ البحث عن المدرسة…';
-      scLoad(function (L) {
-        $('sgo').disabled = false; $('sgo').textContent = 'تسجيل الدخول ←';
-        if (!L) { $('ser').textContent = 'تعذّر تحميل قائمة المدارس. تحقّق من الاتصال ثم أعد المحاولة.'; return; }
-        var s = L[c], su = s && clean(s.u);
-        if (!su) { $('ser').textContent = 'لا توجد مدرسة بهذا الرمز. تأكّد من الرمز مع إدارة المدرسة.'; return; }
-        go(su, c, n, w, r);
-      });
-      return;
-    }
-    go(u, '', n, w, r);
-  });
-  function go(u, c, n, w, r) {
-    lss('qf_app', u); lss('qf_sc', c); lss('qf_u', r ? n : '');
-    $('sgo').disabled = true; $('sgo').textContent = 'جارٍ الدخول…';
-    var m = { qf: 'login', u: n, p: w, r: r };
-    if (u !== APP || frame.dataset.app !== u || !src) { APP = u; pend = m; if (frame.dataset.app !== u) load(); }
-    else send(m);
-  }
-  if (qsc && !qa) {
-    if (lsg('qf_sc') !== qsc) { APP = ''; IN = false; lss('qf_sc', qsc); }
-    if (!APP) $('su').value = qsc;
-  }
-  window.addEventListener('online', function () { if (!ready) load(); });
-  // إذا بقي التطبيق في الخلفية أكثر من 6 ساعات يُعاد تحميله عند الرجوع
+  $('sf').addEventListener('submit', function (e) { e.preventDefault(); submit(); });
+
+  window.addEventListener('online', function () { if (!ready && APP && !$('gate').classList.contains('on')) load(true); });
   document.addEventListener('visibilitychange', function () {
     if (document.hidden) hiddenAt = Date.now();
-    else if (hiddenAt && Date.now() - hiddenAt > 6 * 3600 * 1000) load();
+    else if (hiddenAt && Date.now() - hiddenAt > 6 * 3600 * 1000 && IN) load(true);
   });
 
-  // إرشاد التثبيت: يظهر فقط في Safari على الآيفون/الآيباد إذا لم يُفتح من الأيقونة
+  /* إرشاد التثبيت: في سفاري على الآيفون/الآيباد بس، لو ما اتفتحش من الأيقونة */
   var ios = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
   var standalone = window.navigator.standalone === true || (window.matchMedia && matchMedia('(display-mode: standalone)').matches);
-  var seen = false; try { seen = localStorage.getItem('qf_inst') === '1'; } catch (e) {}
-  if (ios && !standalone && !seen) $('inst').style.display = 'flex';
-  function closeInst(remember) { $('inst').style.display = 'none'; if (remember) try { localStorage.setItem('qf_inst', '1'); } catch (e) {} }
+  if (ios && !standalone && lsg('qf_inst') !== '1') $('inst').style.display = 'flex';
+  function closeInst(remember) { $('inst').style.display = 'none'; if (remember) lss('qf_inst', '1'); }
   $('instOk').addEventListener('click', function () { closeInst(false); });
   $('instNo').addEventListener('click', function () { closeInst(true); });
 
-  if (IN) load(); else { showSetup(); if (APP) load(); }
+  /* البداية */
+  chips();
+  function saved() { return { n: lsg('qf_n') || 'قيد فريد', t: lsg('qf_t'), c: lsg('qf_k'), m: 'frame', u: APP }; }
+  if (qc && !qa) { /* رابط فيه رمز الشركة: يفتح البرنامج على طول */
+    if (norm(lsg('qf_sc')) !== norm(qc)) { APP = ''; IN = false; }
+    $('co').value = qc; splash.classList.add('on'); $('spN').textContent = 'قيد فريد'; submit();
+  }
+  else if (APP) { /* آخر شركة اتفتحت على الجهاز ده */
+    $('co').value = lsg('qf_sc') || APP; show(saved()); load(true);
+    if (lsg('qf_sc')) lookup(lsg('qf_sc'), function (d) { if (d && d.off) { leave(); $('er').textContent = 'برنامج «' + d.n + '» موقوف دلوقتي. كلّم إدارة شركتك.'; } });
+  }
+  else gate();
 })();
 </script>
 </body>
