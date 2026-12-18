@@ -1,0 +1,58 @@
+== apksigner
+WARNING: A restricted method in java.lang.System has been called
+WARNING: java.lang.System::loadLibrary has been called by org.conscrypt.NativeLibraryUtil in an unnamed module (file:/usr/local/lib/android/sdk/build-tools/37.0.0/lib/apksigner.jar)
+WARNING: Use --enable-native-access=ALL-UNNAMED to avoid a warning for callers in this module
+WARNING: Restricted methods will be blocked in a future release unless native access is enabled
+
+Verifies
+Verified using v1 scheme (JAR signing): false
+Verified using v2 scheme (APK Signature Scheme v2): true
+Verified using v3 scheme (APK Signature Scheme v3): false
+Verified using v3.1 scheme (APK Signature Scheme v3.1): false
+Verified using v3.2 scheme (APK Signature Scheme v3.2): false
+Verified using v4 scheme (APK Signature Scheme v4): false
+Verified for SourceStamp: false
+Number of signers: 1
+V2 Signer: certificate DN: CN=Qayd Farid Office, O=Qayd Farid, C=SA
+V2 Signer: certificate SHA-256 digest: a5f77b46edbc7016ad289e5ce0251a881500df308438f2299f50e771837b7364
+V2 Signer: certificate SHA-1 digest: cf62299df80969840c8c68c89aa32b7d4259350d
+V2 Signer: certificate MD5 digest: 5f292810f344f182f939e2a42ad42d8d
+V2 Signer: key algorithm: RSA
+V2 Signer: key size (bits): 2048
+V2 Signer: public key SHA-256 digest: 9c5a3feb591fe1df91f1fb4b89d0e3cece1c5b807a6244e80c2bc9919330fbde
+V2 Signer: public key SHA-1 digest: b83fe58e4bab327bf6d103393b041637039ba67d
+V2 Signer: public key MD5 digest: c7df09668af3e0e1562f44dbfdf1ccfe
+exit 0
+== zipalign
+exit 0
+== badging
+package: name='com.qaydfarid.office' versionCode='1' versionName='1.0' platformBuildVersionName='14' platformBuildVersionCode='34' compileSdkVersion='34' compileSdkVersionCodename='14'
+minSdkVersion:'24'
+targetSdkVersion:'34'
+uses-permission: name='android.permission.POST_NOTIFICATIONS'
+application-label:'مكتب قيد فريد'
+application-label-af:'مكتب قيد فريد'
+application-label-am:'مكتب قيد فريد'
+application-label-ar:'مكتب قيد فريد'
+application-label-as:'مكتب قيد فريد'
+application-label-az:'مكتب قيد فريد'
+application-label-be:'مكتب قيد فريد'
+application-label-bg:'مكتب قيد فريد'
+application-label-bn:'مكتب قيد فريد'
+application-label-bs:'مكتب قيد فريد'
+application-label-ca:'مكتب قيد فريد'
+application-label-cs:'مكتب قيد فريد'
+application-label-da:'مكتب قيد فريد'
+application-label-de:'مكتب قيد فريد'
+application-label-el:'مكتب قيد فريد'
+application-label-en-AU:'مكتب قيد فريد'
+application-label-en-CA:'مكتب قيد فريد'
+application-label-en-GB:'مكتب قيد فريد'
+application-label-en-IN:'مكتب قيد فريد'
+application-label-en-XC:'مكتب قيد فريد'
+application-label-es:'مكتب قيد فريد'
+application-label-es-US:'مكتب قيد فريد'
+application-label-et:'مكتب قيد فريد'
+application-label-eu:'مكتب قيد فريد'
+application-label-fa:'مكتب قيد فريد'
+application-label-fi:'مكتب قيد فريد'
