@@ -187,6 +187,12 @@
   #inst .row { display: flex; gap: 10px; }
   #inst .row button { flex: 1; border: 0; border-radius: 14px; padding: 13px; font: inherit; font-size: 15px; font-weight: 700; }
   #inst .ok { background: var(--a); color: #fff; } #inst .later { background: #eef0f7; color: var(--a); }
+.xs{margin-top:18px;padding:14px;border-radius:16px;border:1px solid #E7E2CF;background:linear-gradient(160deg,#FFF9E8,#FFFDF6)}
+.xs p{margin:0 0 10px;font-size:13.5px;font-weight:700;line-height:1.8;color:#3A3320}.xs p b{color:#8A6510}
+.xs p a{color:#8A6510;text-decoration:underline;cursor:pointer;font-weight:800;white-space:nowrap}
+.xs .xr{display:flex;gap:6px;flex-wrap:wrap}
+.xs .xr a{flex:1;min-width:96px;display:flex;align-items:center;justify-content:center;gap:6px;padding:9px 6px;border-radius:12px;background:#fff;border:1px solid #E7E2CF;color:#3A3320;text-decoration:none;font-size:12.5px;font-weight:800;white-space:nowrap}
+.xs .xr a.wa{background:#E9F9EF;border-color:#BFE8CD;color:#11683A}.xs .xr svg{width:17px;height:17px}
 </style>
 <style id="skin">
 #gate:before{content:"";position:fixed;inset:-20%;pointer-events:none;background:conic-gradient(from 0deg at 70% 30%,transparent,rgba(168,119,230,.18),transparent 30%,rgba(61,77,181,.22),transparent 60%,rgba(247,201,72,.1),transparent);animation:rot 40s linear infinite;filter:blur(40px)}
@@ -286,6 +292,7 @@
       <label class="rm"><input type="checkbox" id="rm" checked> تذكّر شركتي على هذا الجهاز</label>
       <div class="er" id="er" role="alert"></div>
       <button class="go" id="go" type="submit">متابعة ←</button>
+      <div class="xs" id="xs"></div>
       </div>
       <div class="sec"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/></svg>تحفظ البوابة رمز شركتك فقط، أما كلمة المرور فتكتبها في شاشة برنامجك</div>
       <div class="sig"><img class="mi" src="../../av.webp" alt=""><div><b>قيد فريد</b> · إبداع – المحاسب محمود متولي<br>واتساب: <span id="sigWa"></span></div></div>
@@ -503,6 +510,13 @@
     var h = '<a class="ct" href="mailto:' + MAIL + '?subject=' + sub + '&body=' + body + '">' + svg('mail') + '<span><b>راسلني عبر البريد</b><small dir="ltr">' + MAIL + '</small></span></a>';
     WA.forEach(function (w) { if (w[1]) h += '<a class="ct wa" target="_blank" rel="noopener" href="https://wa.me/' + w[1] + '?text=' + encodeURIComponent('السلام عليكم أستاذ محمود، أرغب في الاتفاق على إدارة حسابات شركتي (عبر بوابة قيد فريد)') + '">' + svg('wa') + '<span><b>واتساب ' + w[0] + '</b><small dir="ltr">' + w[2] + '</small></span></a>'; });
     $('cts').innerHTML = h;
+    window.QFX = function (fn) {
+      var t = 'السلام عليكم أستاذ محمود، أرغب في الاتفاق على إدارة حسابات شركتي' + (fn ? ' (مجال: ' + fn + ')' : '') + ' (عبر بوابة قيد فريد)';
+      var x = '<p>هل تريد من يتولّى حسابات شركتك؟ <b>تقارير أسبوعية وشهرية ومراجعة لأعمال محاسبك.</b> <a id="xsMore">تفاصيل الاستشارات</a></p><div class="xr">' +
+        '<a href="mailto:' + MAIL + '?subject=' + encodeURIComponent('أرغب في الاتفاق على إدارة حسابات شركتي' + (fn ? ' – ' + fn : '')) + '&body=' + encodeURIComponent('السلام عليكم أستاذ محمود،\nاسم الشركة: \nمجال الشركة: ' + (fn || '') + '\nالخدمة المطلوبة: \n\n(عبر بوابة قيد فريد)') + '">' + svg('mail') + 'البريد</a>';
+      WA.forEach(function (w) { if (w[1]) x += '<a class="wa" target="_blank" rel="noopener" href="https://wa.me/' + w[1] + '?text=' + encodeURIComponent(t) + '">' + svg('wa') + 'واتساب ' + w[0] + '</a>'; });
+      $('xs').innerHTML = x + '</div>';
+    };
     $('sigWa').innerHTML = WA.filter(function (w) { return w[1]; }).map(function (w) { return '<a target="_blank" rel="noopener" href="https://wa.me/' + w[1] + '">' + w[0] + ' ' + w[2] + '</a>'; }).join(' · ');
   })();
   function fOf(k) { for (var i = 0; i < FL.length; i++) if (FL[i].k === k) return FL[i]; return null; }
@@ -516,12 +530,15 @@
     $('coL').textContent = F ? 'اسم شركتك أو رمزها' : 'رمز الشركة';
     $('co').placeholder = F ? 'اكتب بداية اسم شركتك' : 'الرمز المرسل إليك مع البرنامج';
     $('hint').textContent = F ? 'تكفي الكلمة الأولى من اسم شركتك، أو الرمز المرسل إليك.' : 'يمكنك أيضًا لصق رابط البرنامج كاملًا بدلًا من الرمز.';
+    if (window.QFX) QFX(F && !F.x ? F.n : '');
     if (!quiet) { THK = '-'; show(CUR); }
   }
   function toField(k) { if (fOf(k) && fOf(k).x) { setField(k); lss('qf_f', ''); step(3); return; } $('co').value = ''; $('er').textContent = ''; CUR = null; setField(k); step(2); setTimeout(function () { try { $('co').focus({ preventScroll: true }); } catch (e) { } }, 60); }
   $('flds').addEventListener('click', function (e) { var b = e.target.closest('[data-f]'); if (b) toField(b.getAttribute('data-f')); });
   $('eds').addEventListener('click', function (e) { var b = e.target.closest('[data-f]'); if (b) { if (!$('gate').classList.contains('on')) return; toField(b.getAttribute('data-f')); } });
   $('hasCode').addEventListener('click', function () { toField(''); });
+  $('xs').addEventListener('click', function (e) { if (e.target.id === 'xsMore') toField('consult'); });
+  if (window.QFX) QFX('');
   $('fback3').addEventListener('click', function () { setField(''); step(1); });
   $('fback').addEventListener('click', function () { $('co').value = ''; $('er').textContent = ''; CUR = null; setField(''); step(1); });
   /* الاسم: الدليل بيرد بس لو الكلام بيطابق شركة واحدة في المجال ده */
