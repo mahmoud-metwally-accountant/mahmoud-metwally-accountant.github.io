@@ -1,0 +1,21 @@
+# بيتأكد من توقيع ملف التطبيق بأداة أندرويد الرسمية، ويحط النتيجة في فرع apk-check-out
+name: apk-check
+on:
+  push:
+    branches: [apk-check]
+permissions:
+  contents: write
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: verify
+        run: |
+          BT=$(ls -d $ANDROID_HOME/build-tools/* | sort -V | tail -1)
+          { echo "== apksigner"; $BT/apksigner verify -v --print-certs app.apk 2>&1; echo "exit $?";
+            echo "== zipalign"; $BT/zipalign -c -p 4 app.apk 2>&1; echo "exit $?";
+            echo "== badging"; $BT/aapt2 dump badging app.apk 2>&1 | head -30; } > /tmp/check.log
+          mkdir -p /tmp/o && cp /tmp/check.log /tmp/o/ && cd /tmp/o && git init -q -b apk-check-out && git add -A
+          git -c user.name=qf-bot -c user.email=qf-bot@users.noreply.github.com commit -qm check
+          git push -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${GITHUB_REPOSITORY}.git" apk-check-out
