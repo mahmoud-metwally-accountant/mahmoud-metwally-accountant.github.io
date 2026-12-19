@@ -24,7 +24,7 @@ public class UpdateActivity extends Activity {
         TextView t = new TextView(this); t.setText("تحديث تطبيق مكتب قيد فريد"); t.setTextSize(22); t.setTextColor(0xFFF2D48A); t.setGravity(Gravity.CENTER);
         msg = new TextView(this); msg.setTextSize(16); msg.setTextColor(0xFFEEF1FA); msg.setGravity(Gravity.CENTER); msg.setPadding(0, 40, 0, 40);
         btn = new Button(this); btn.setTextSize(17); btn.setVisibility(View.GONE);
-        Button back = new Button(this); back.setText("رجوع للوحتك"); back.setOnClickListener(v -> { startActivity(new Intent(this, StartActivity.class).addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP)); finish(); });
+        Button back = new Button(this); back.setText("رجوع للوحتك"); back.setOnClickListener(v -> { finish(); });
         l.addView(t); l.addView(msg); l.addView(btn); l.addView(back);
         setContentView(l);
         check();
