@@ -1,0 +1,7 @@
+Starting: Intent { cmp=com.qaydfarid.office/.MainActivity }
+Status: ok
+LaunchState: COLD
+Activity: com.qaydfarid.office/.MainActivity
+TotalTime: 3686
+WaitTime: 3731
+Complete

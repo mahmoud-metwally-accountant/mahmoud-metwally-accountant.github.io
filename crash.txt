@@ -1,0 +1,200 @@
+12-19 08:22:02.712   830  2893 E BackupHelper: java.io.FileNotFoundException: /data/user_de/0/com.google.android.permissioncontroller/files/delayed_restore_permissions.xml: open failed: ENOENT (No such file or directory)
+12-19 08:22:02.712   830  2893 E BackupHelper: Caused by: android.system.ErrnoException: open failed: ENOENT (No such file or directory)
+12-19 08:22:02.761  1634  2523 W AiAiFed : java.lang.IllegalArgumentException: Unsupported response code3
+12-19 08:22:02.843   520  2414 V SplashScreenExceptionList: SplashScreen checking exception for package com.qaydfarid.office (target sdk:34) -> false
+12-19 08:22:02.848   828   863 V WindowManagerShell: Transition requested: android.os.BinderProxy@66d1655 TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=8 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=com.qaydfarid.office/.MainActivity } baseActivity=ComponentInfo{com.qaydfarid.office/com.qaydfarid.office.MainActivity} topActivity=ComponentInfo{com.qaydfarid.office/com.qaydfarid.office.MainActivity} origActivity=null realActivity=ComponentInfo{com.qaydfarid.office/com.qaydfarid.office.MainActivity} numActivities=1 lastActiveTime=36359 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{android.window.IWindowContainerToken$Stub$Proxy@3fe986a} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=null topActivityInfo=ActivityInfo{1d3615b com.qaydfarid.office.MainActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=false isVisible=false isVisibleRequested=false isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+12-19 08:22:02.859   520  2414 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=com.qaydfarid.office/.MainActivity} with LAUNCH_SINGLE_TASK from uid 2000 (BAL_ALLOW_PERMISSION) result code=0
+12-19 08:22:02.919   520   550 I ActivityManager: Start proc 2936:com.qaydfarid.office/u0a192 for next-top-activity {com.qaydfarid.office/com.qaydfarid.office.MainActivity}
+12-19 08:22:02.962  1037  1037 W Telephony: registerMmTelCapabilityCallback: registration failed, no ImsService available. Exception: code: 1
+12-19 08:22:02.962  1037  1037 W Telephony: registerImsRegistrationCallback: registration failed, no ImsService available. Exception: code: 1
+12-19 08:22:03.076   520  1757 D CoreBackPreview: Window{9d35011 u0 Splash Screen com.qaydfarid.office}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@853fe4, mPriority=0, mIsAnimationCallback=false}
+12-19 08:22:03.162  2936  2936 W ziparchive: Unable to open '/data/app/~~ARlF9eWDVPTcgQZgmuG3FQ==/com.qaydfarid.office-bpfjqtXv86nIcYnxYNHZEQ==/base.dm': No such file or directory
+12-19 08:22:03.162  2936  2936 W ziparchive: Unable to open '/data/app/~~ARlF9eWDVPTcgQZgmuG3FQ==/com.qaydfarid.office-bpfjqtXv86nIcYnxYNHZEQ==/base.dm': No such file or directory
+12-19 08:22:03.177  1037  1037 W Telephony: registerMmTelCapabilityCallback: registration failed, no ImsService available. Exception: code: 1
+12-19 08:22:03.177  1037  1037 W Telephony: registerImsRegistrationCallback: registration failed, no ImsService available. Exception: code: 1
+12-19 08:22:03.221  2936  2936 D nativeloader: Configuring clns-6 for other apk /data/app/~~ARlF9eWDVPTcgQZgmuG3FQ==/com.qaydfarid.office-bpfjqtXv86nIcYnxYNHZEQ==/base.apk. target_sdk_version=34, uses_libraries=, library_path=/data/app/~~ARlF9eWDVPTcgQZgmuG3FQ==/com.qaydfarid.office-bpfjqtXv86nIcYnxYNHZEQ==/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/com.qaydfarid.office
+12-19 08:22:03.229  2936  2936 V GraphicsEnvironment: ANGLE GameManagerService for com.qaydfarid.office: false
+12-19 08:22:03.229  2936  2936 V GraphicsEnvironment: com.qaydfarid.office is not listed in per-application setting
+12-19 08:22:03.341   520   539 V WindowManager: Sent Transition #6 createdAt=12-19 08:22:02.811 via request=TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=8 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=com.qaydfarid.office/.MainActivity } baseActivity=ComponentInfo{com.qaydfarid.office/com.qaydfarid.office.MainActivity} topActivity=ComponentInfo{com.qaydfarid.office/com.qaydfarid.office.MainActivity} origActivity=null realActivity=ComponentInfo{com.qaydfarid.office/com.qaydfarid.office.MainActivity} numActivities=1 lastActiveTime=36359 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{RemoteToken{5806ae6 Task{20a2ba0 #8 type=standard A=10192:com.qaydfarid.office}}} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=null topActivityInfo=ActivityInfo{c23c827 com.qaydfarid.office.MainActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=false isVisible=false isVisibleRequested=false isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+12-19 08:22:03.341   520   539 V WindowManager:     info={id=6 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{RemoteToken{5806ae6 Task{20a2ba0 #8 type=standard A=10192:com.qaydfarid.office}}} m=OPEN f=NONE leash=Surface(name=Task=8)/@0x6af7db9 sb=Rect(0, 0 - 320, 640) eb=Rect(0, 0 - 320, 640) d=0},{WCT{RemoteToken{7624ad4 Task{892156c #1 type=home}}} m=TO_BACK f=SHOW_WALLPAPER leash=Surface(name=Task=1)/@0x2a6757c sb=Rect(0, 0 - 320, 640) eb=Rect(0, 0 - 320, 640) d=0}]}
+12-19 08:22:03.382   520  2386 I AppsFilter: interaction: PackageSetting{8fae1b8 com.qaydfarid.office/10192} -> PackageSetting{fe85b91 com.android.cts.priv.ctsshim/10170} BLOCKED
+12-19 08:22:03.382   520  2386 I AppsFilter: interaction: PackageSetting{8fae1b8 com.qaydfarid.office/10192} -> PackageSetting{4fb5af6 com.google.android.youtube/10138} BLOCKED
+12-19 08:22:03.382   520  2386 I AppsFilter: interaction: PackageSetting{8fae1b8 com.qaydfarid.office/10192} -> PackageSetting{500def7 com.android.internal.display.cutout.emulation.corner/10025} BLOCKED
+12-19 08:22:03.382   520  2386 I AppsFilter: interaction: PackageSetting{8fae1b8 com.qaydfarid.office/10192} -> PackageSetting{f586164 com.android.internal.display.cutout.emulation.double/10048} BLOCKED
+12-19 08:22:03.382   520  2386 I AppsFilter: interaction: PackageSetting{8fae1b8 com.qaydfarid.office/10192} -> PackageSetting{da61fcd com.google.android.googlequicksearchbox/10132} BLOCKED
+12-19 08:22:03.382   520  2386 I AppsFilter: interaction: PackageSetting{8fae1b8 com.qaydfarid.office/10192} -> PackageSetting{2fa3082 com.google.android.onetimeinitializer/10126} BLOCKED
+12-19 08:22:03.382   520  2386 I AppsFilter: interaction: PackageSetting{8fae1b8 com.qaydfarid.office/10192} -> PackageSetting{5da7393 com.google.android.ext.shared/10100} BLOCKED
+12-19 08:22:03.382   520  2386 I AppsFilter: interaction: PackageSetting{8fae1b8 com.qaydfarid.office/10192} -> PackageSetting{3ec2fd0 com.android.internal.systemui.navbar.gestural_wide_back/10007} BLOCKED
+12-19 08:22:03.382   520  2386 I AppsFilter: interaction: PackageSetting{8fae1b8 com.qaydfarid.office/10192} -> PackageSetting{d01ebc9 com.android.virtualmachine.res/10189} BLOCKED
+12-19 08:22:03.382   520  2386 I AppsFilter: interaction: PackageSetting{8fae1b8 com.qaydfarid.office/10192} -> PackageSetting{61ed2ce com.google.android.federatedcompute/10190} BLOCKED
+12-19 08:22:03.383   520  2386 I AppsFilter: interaction: PackageSetting{8fae1b8 com.qaydfarid.office/10192} -> PackageSetting{8aeb5ef com.android.managedprovisioning.auto_generated_rro_product__/10024} BLOCKED
+12-19 08:22:03.383   520  2386 I AppsFilter: interaction: PackageSetting{8fae1b8 com.qaydfarid.office/10192} -> PackageSetting{3ac78fc com.android.carrierconfig.auto_generated_rro_vendor__/10078} BLOCKED
+12-19 08:22:03.383   520  2386 I AppsFilter: interaction: PackageSetting{8fae1b8 com.qaydfarid.office/10192} -> PackageSetting{c347b85 com.android.systemui.emulation.pixel_3_xl/10034} BLOCKED
+12-19 08:22:03.383   520  2386 I AppsFilter: interaction: PackageSetting{8fae1b8 com.qaydfarid.office/10192} -> PackageSetting{dd94dda com.android.systemui.emulation.pixel_4_xl/10059} BLOCKED
+12-19 08:22:03.383   520  2386 I AppsFilter: interaction: PackageSetting{8fae1b8 com.qaydfarid.office/10192} -> PackageSetting{bdac20b com.android.systemui.emulation.pixel_fold/10009} BLOCKED
+12-19 08:22:03.383   520  2386 I AppsFilter: interaction: PackageSetting{8fae1b8 com.qaydfarid.office/10192} -> PackageSetting{2c628e8 com.android.simappdialog.auto_generated_rro_product__/10030} BLOCKED
+12-19 08:22:03.383   520  2386 I AppsFilter: interaction: PackageSetting{8fae1b8 com.qaydfarid.office/10192} -> PackageSetting{a464b01 com.android.htmlviewer/10115} BLOCKED
+12-19 08:22:03.383   520  2386 I AppsFilter: interaction: PackageSetting{8fae1b8 com.qaydfarid.office/10192} -> PackageSetting{e8e6da6 com.google.android.health.connect.backuprestore/10173} BLOCKED
+12-19 08:22:03.383   520  2386 I AppsFilter: interaction: PackageSetting{8fae1b8 com.qaydfarid.office/10192} -> PackageSetting{c7173e7 com.android.systemui.auto_generated_rro_product__/10031} BLOCKED
+12-19 08:22:03.383   520  2386 I AppsFilter: interaction: PackageSetting{8fae1b8 com.qaydfarid.office/10192} -> PackageSetting{948eb94 com.google.android.apps.messaging/10131} BLOCKED
+12-19 08:22:03.383   520  2386 I AppsFilter: interaction: PackageSetting{8fae1b8 com.qaydfarid.office/10192} -> PackageSetting{44b963d com.google.android.soundpicker/10139} BLOCKED
+12-19 08:22:03.383   520  2386 I AppsFilter: interaction: PackageSetting{8fae1b8 com.qaydfarid.office/10192} -> PackageSetting{c23be32 com.google.android.marvin.talkbackoverlay/10077} BLOCKED
+12-19 08:22:03.383   520  2386 I AppsFilter: interaction: PackageSetting{8fae1b8 com.qaydfarid.office/10192} -> PackageSetting{bd76783 com.google.android.configupdater/10129} BLOCKED
+12-19 08:22:03.383   520  2386 I AppsFilter: interaction: PackageSetting{8fae1b8 com.qaydfarid.office/10192} -> PackageSetting{e932d00 com.android.internal.emulation.pixel_3a_xl/10044} BLOCKED
+12-19 08:22:03.383   520  2386 I AppsFilter: interaction: PackageSetting{8fae1b8 com.qaydfarid.office/10192} -> PackageSetting{a605939 com.android.internal.emulation.pixel_6_pro/10018} BLOCKED
+12-19 08:22:03.383   520  2386 I AppsFilter: interaction: PackageSetting{8fae1b8 com.qaydfarid.office/10192} -> PackageSetting{14b8b7e com.android.internal.emulation.pixel_7_pro/10004} BLOCKED
+12-19 08:22:03.383   520  2386 I AppsFilter: interaction: PackageSetting{8fae1b8 com.qaydfarid.office/10192} -> PackageSetting{31ef8df com.android.internal.emulation.pixel_8_pro/10058} BLOCKED
+12-19 08:22:03.384   520  2386 I AppsFilter: interaction: PackageSetting{8fae1b8 com.qaydfarid.office/10192} -> PackageSetting{f90e18a com.android.internal.emulation.pixel_3a/10053} BLOCKED
+12-19 08:22:03.384   520  2386 I AppsFilter: interaction: PackageSetting{8fae1b8 com.qaydfarid.office/10192} -> PackageSetting{2443fb com.android.internal.emulation.pixel_4a/10011} BLOCKED
+12-19 08:22:03.384   520  2386 I AppsFilter: interaction: PackageSetting{8fae1b8 com.qaydfarid.office/10192} -> PackageSetting{b499c18 com.android.internal.emulation.pixel_6a/10023} BLOCKED
+12-19 08:22:03.384   520  2386 I AppsFilter: interaction: PackageSetting{8fae1b8 com.qaydfarid.office/10192} -> PackageSetting{e76f671 com.android.internal.emulation.pixel_7a/10033} BLOCKED
+12-19 08:22:03.384   520  2386 I AppsFilter: interaction: PackageSetting{8fae1b8 com.qaydfarid.office/10192} -> PackageSetting{4238c56 com.google.android.overlay.googlewebview/10049} BLOCKED
+12-19 08:22:03.384   520  2386 I AppsFilter: interaction: PackageSetting{8fae1b8 com.qaydfarid.office/10192} -> PackageSetting{86924d7 com.google.android.hotspot2.osulogin/10184} BLOCKED
+12-19 08:22:03.384   520  2386 I AppsFilter: interaction: PackageSetting{8fae1b8 com.qaydfarid.office/10192} -> PackageSetting{34861c4 com.android.simappdialog/10112} BLOCKED
+12-19 08:22:03.384   520  2386 I AppsFilter: interaction: PackageSetting{8fae1b8 com.qaydfarid.office/10192} -> PackageSetting{53388ad com.android.internal.display.cutout.emulation.hole/10073} BLOCKED
+12-19 08:22:03.384   520  2386 I AppsFilter: interaction: PackageSetting{8fae1b8 com.qaydfarid.office/10192} -> PackageSetting{d6417e2 com.android.internal.display.cutout.emulation.tall/10065} BLOCKED
+12-19 08:22:03.384   520  2386 I AppsFilter: interaction: PackageSetting{8fae1b8 com.qaydfarid.office/10192} -> PackageSetting{db13773 com.android.internal.systemui.navbar.threebutton/10068} BLOCKED
+12-19 08:22:03.384   520  2386 I AppsFilter: interaction: PackageSetting{8fae1b8 com.qaydfarid.office/10192} -> PackageSetting{94bd630 com.android.camera2/10145} BLOCKED
+12-19 08:22:03.384   520  2386 I AppsFilter: interaction: PackageSetting{8fae1b8 com.qaydfarid.office/10192} -> PackageSetting{9ad02a9 com.android.systemui.auto_generated_rro_vendor__/10076} BLOCKED
+12-19 08:22:03.385   520  2386 I AppsFilter: interaction: PackageSetting{8fae1b8 com.qaydfarid.office/10192} -> PackageSetting{d2fd02e com.google.android.deskclock/10152} BLOCKED
+12-19 08:22:03.385   520  2386 I AppsFilter: interaction: PackageSetting{8fae1b8 com.qaydfarid.office/10192} -> PackageSetting{5dd7cf com.android.internal.systemui.navbar.twobutton/10020} BLOCKED
+12-19 08:22:03.385   520  2386 I AppsFilter: interaction: PackageSetting{8fae1b8 com.qaydfarid.office/10192} -> PackageSetting{8d0255c com.google.android.as/10125} BLOCKED
+12-19 08:22:03.385   520  2386 I AppsFilter: interaction: PackageSetting{8fae1b8 com.qaydfarid.office/10192} -> PackageSetting{d2a2065 com.google.android.gm/10143} BLOCKED
+12-19 08:22:03.385   520  2386 I AppsFilter: interaction: PackageSetting{8fae1b8 com.qaydfarid.office/10192} -> PackageSetting{3ecc13a com.android.internal.systemui.navbar.gestural_extra_wide_back/10045} BLOCKED
+12-19 08:22:03.385   520  2386 I AppsFilter: interaction: PackageSetting{8fae1b8 com.qaydfarid.office/10192} -> PackageSetting{b8a21eb com.android.systemui.emulation.pixel_3/10015} BLOCKED
+12-19 08:22:03.385   520  2386 I AppsFilter: interaction: PackageSetting{8fae1b8 com.qaydfarid.office/10192} -> PackageSetting{6e83b48 com.android.systemui.emulation.pixel_4/10037} BLOCKED
+12-19 08:22:03.385   520  2386 I AppsFilter: interaction: PackageSetting{8fae1b8 com.qaydfarid.office/10192} -> PackageSetting{4a15de1 com.android.systemui.emulation.pixel_5/10071} BLOCKED
+12-19 08:22:03.385   520  2386 I AppsFilter: interaction: PackageSetting{8fae1b8 com.qaydfarid.office/10192} -> PackageSetting{55b706 com.android.systemui.emulation.pixel_6/10074} BLOCKED
+12-19 08:22:03.385   520  2386 I AppsFilter: interaction: PackageSetting{8fae1b8 com.qaydfarid.office/10192} -> PackageSetting{6e6f1c7 com.android.systemui.emulation.pixel_7/10072} BLOCKED
+12-19 08:22:03.385   520  2386 I AppsFilter: interaction: PackageSetting{8fae1b8 com.qaydfarid.office/10192} -> PackageSetting{4e9c3f4 com.android.systemui.emulation.pixel_8/10070} BLOCKED
+12-19 08:22:03.385   520  2386 I AppsFilter: interaction: PackageSetting{8fae1b8 com.qaydfarid.office/10192} -> PackageSetting{3f4f71d com.android.nfc.auto_generated_rro_product__/10027} BLOCKED
+12-19 08:22:03.385   520  2386 I AppsFilter: interaction: PackageSetting{8fae1b8 com.qaydfarid.office/10192} -> PackageSetting{63d92 com.android.printspooler/10103} BLOCKED
+12-19 08:22:03.385   520  2386 I AppsFilter: interaction: PackageSetting{8fae1b8 com.qaydfarid.office/10192} -> PackageSetting{a56e363 com.android.emergency.auto_generated_rro_product__/10041} BLOCKED
+12-19 08:22:03.385   520  2386 I AppsFilter: interaction: PackageSetting{8fae1b8 com.qaydfarid.office/10192} -> PackageSetting{1d92b60 com.google.android.connectivity.resources.goldfish.overlay/10079} BLOCKED
+12-19 08:22:03.385   520  2386 I AppsFilter: interaction: PackageSetting{8fae1b8 com.qaydfarid.office/10192} -> PackageSetting{eee819 com.android.dreams.basic/10104} BLOCKED
+12-19 08:22:03.385   520  2386 I AppsFilter: interaction: PackageSetting{8fae1b8 com.qaydfarid.office/10192} -> PackageSetting{cc6a0de com.google.android.networkstack.tethering.emulator/10022} BLOCKED
+12-19 08:22:03.385   520  2386 I AppsFilter: interaction: PackageSetting{8fae1b8 com.qaydfarid.office/10192} -> PackageSetting{f4a52bf com.android.providers.settings.auto_generated_rro_product__/10002} BLOCKED
+12-19 08:22:03.385   520  2386 I AppsFilter: interaction: PackageSetting{8fae1b8 com.qaydfarid.office/10192} -> PackageSetting{6959d8c com.google.android.as.oss/10121} BLOCKED
+12-19 08:22:03.388   520  2386 I AppsFilter: interaction: PackageSetting{8fae1b8 com.qaydfarid.office/10192} -> PackageSetting{9fcecd5 com.android.traceur.auto_generated_rro_product__/10005} BLOCKED
+12-19 08:22:03.388   520  2386 I AppsFilter: interaction: PackageSetting{8fae1b8 com.qaydfarid.office/10192} -> PackageSetting{297ecea com.google.android.devicelockcontroller/10186} BLOCKED
+12-19 08:22:03.388   520  2386 I AppsFilter: interaction: PackageSetting{8fae1b8 com.qaydfarid.office/10192} -> PackageSetting{bdb5bdb com.google.android.dialer/10128} BLOCKED
+12-19 08:22:03.388   520  2386 I AppsFilter: interaction: PackageSetting{8fae1b8 com.qaydfarid.office/10192} -> PackageSetting{8c50678 com.android.internal.emulation.pixel_3/10046} BLOCKED
+12-19 08:22:03.388   520  2386 I AppsFilter: interaction: PackageSetting{8fae1b8 com.qaydfarid.office/10192} -> PackageSetting{cac8151 com.android.internal.emulation.pixel_4/10060} BLOCKED
+12-19 08:22:03.388   520  2386 I AppsFilter: interaction: PackageSetting{8fae1b8 com.qaydfarid.office/10192} -> PackageSetting{a7fedb6 com.android.internal.emulation.pixel_5/10012} BLOCKED
+12-19 08:22:03.388   520  2386 I AppsFilter: interaction: PackageSetting{8fae1b8 com.qaydfarid.office/10192} -> PackageSetting{3a9dab7 com.android.internal.emulation.pixel_6/10038} BLOCKED
+12-19 08:22:03.388   520  2386 I AppsFilter: interaction: PackageSetting{8fae1b8 com.qaydfarid.office/10192} -> PackageSetting{801224 com.android.internal.emulation.pixel_7/10067} BLOCKED
+12-19 08:22:03.388   520  2386 I AppsFilter: interaction: PackageSetting{8fae1b8 com.qaydfarid.office/10192} -> PackageSetting{7e6e18d com.android.internal.emulation.pixel_8/10039} BLOCKED
+12-19 08:22:03.388   520  2386 I AppsFilter: interaction: PackageSetting{8fae1b8 com.qaydfarid.office/10192} -> PackageSetting{6152f42 com.google.android.captiveportallogin/10116} BLOCKED
+12-19 08:22:03.388   520  2386 I AppsFilter: interaction: PackageSetting{8fae1b8 com.qaydfarid.office/10192} -> PackageSetting{a776b53 com.android.musicfx/10088} BLOCKED
+12-19 08:22:03.388   520  2386 I AppsFilter: interaction: PackageSetting{8fae1b8 com.qaydfarid.office/10192} -> PackageSetting{cbe2c90 com.google.android.apps.docs/10154} BLOCKED
+12-19 08:22:03.388   520  2386 I AppsFilter: interaction: PackageSetting{8fae1b8 com.qaydfarid.office/10192} -> PackageSetting{5adb45 com.google.android.apps.maps/10153} BLOCKED
+12-19 08:22:03.388   520  2386 I AppsFilter: interaction: PackageSetting{8fae1b8 com.qaydfarid.office/10192} -> PackageSetting{5ed0989 com.google.android.modulemetadata/10146} BLOCKED
+12-19 08:22:03.388   520  2386 I AppsFilter: interaction: PackageSetting{8fae1b8 com.qaydfarid.office/10192} -> PackageSetting{7cafd8e com.google.android.markup/10134} BLOCKED
+12-19 08:22:03.388   520  2386 I AppsFilter: interaction: PackageSetting{8fae1b8 com.qaydfarid.office/10192} -> PackageSetting{48369af com.android.providers.settings.auto_generated_rro_vendor__/10080} BLOCKED
+12-19 08:22:03.388   520  2386 I AppsFilter: interaction: PackageSetting{8fae1b8 com.qaydfarid.office/10192} -> PackageSetting{28181bc com.google.android.rkpdapp/10181} BLOCKED
+12-19 08:22:03.388   520  2386 I AppsFilter: interaction: PackageSetting{8fae1b8 com.qaydfarid.office/10192} -> PackageSetting{a13b545 com.google.android.contacts/10155} BLOCKED
+12-19 08:22:03.388   520  2386 I AppsFilter: interaction: PackageSetting{8fae1b8 com.qaydfarid.office/10192} -> PackageSetting{3fd649a com.android.server.telecom.auto_generated_rro_product__/10032} BLOCKED
+12-19 08:22:03.388   520  2386 I AppsFilter: interaction: PackageSetting{8fae1b8 com.qaydfarid.office/10192} -> PackageSetting{a6f1cb com.google.android.overlay.googleconfig/10055} BLOCKED
+12-19 08:22:03.388   520  2386 I AppsFilter: interaction: PackageSetting{8fae1b8 com.qaydfarid.office/10192} -> PackageSetting{2c2fda8 com.android.chrome/10149} BLOCKED
+12-19 08:22:03.388   520  2386 I AppsFilter: interaction: PackageSetting{8fae1b8 com.qaydfarid.office/10192} -> PackageSetting{e3f60c1 com.android.bips.auto_generated_rro_product__/10035} BLOCKED
+12-19 08:22:03.388   520  2386 I AppsFilter: interaction: PackageSetting{8fae1b8 com.qaydfarid.office/10192} -> PackageSetting{6bd3066 com.google.android.apps.customization.pixel/10144} BLOCKED
+12-19 08:22:03.388   520  2386 I AppsFilter: interaction: PackageSetting{8fae1b8 com.qaydfarid.office/10192} -> PackageSetting{830dfa7 com.google.android.tag/10082} BLOCKED
+12-19 08:22:03.388   520  2386 I AppsFilter: interaction: PackageSetting{8fae1b8 com.qaydfarid.office/10192} -> PackageSetting{31e4c54 com.google.android.overlay.permissioncontroller/10003} BLOCKED
+12-19 08:22:03.388   520  2386 I AppsFilter: interaction: PackageSetting{8fae1b8 com.qaydfarid.office/10192} -> PackageSetting{c2047fd com.google.android.partnersetup/10124} BLOCKED
+12-19 08:22:03.388   520  2386 I AppsFilter: interaction: PackageSetting{8fae1b8 com.qaydfarid.office/10192} -> PackageSetting{a5becf2 com.google.android.apps.wallpaper.nexus/10142} BLOCKED
+12-19 08:22:03.388   520  2386 I AppsFilter: interaction: PackageSetting{8fae1b8 com.qaydfarid.office/10192} -> PackageSetting{81cf43 com.google.android.apps.nexuslauncher/10169} BLOCKED
+12-19 08:22:03.388   520  2386 I AppsFilter: interaction: PackageSetting{8fae1b8 com.qaydfarid.office/10192} -> PackageSetting{53dd9c0 com.google.android.nearby.halfsheet/10177} BLOCKED
+12-19 08:22:03.388   520  2386 I AppsFilter: interaction: PackageSetting{8fae1b8 com.qaydfarid.office/10192} -> PackageSetting{e2e66f9 com.android.theme.font.notoserifsource/10066} BLOCKED
+12-19 08:22:03.388   520  2386 I AppsFilter: interaction: PackageSetting{8fae1b8 com.qaydfarid.office/10192} -> PackageSetting{ab7e63e com.google.android.safetycenter.resources/10178} BLOCKED
+12-19 08:22:03.388   520  2386 I AppsFilter: interaction: PackageSetting{8fae1b8 com.qaydfarid.office/10192} -> PackageSetting{a681c9f com.android.internal.display.cutout.emulation.waterfall/10040} BLOCKED
+12-19 08:22:03.388   520  2386 I AppsFilter: interaction: PackageSetting{8fae1b8 com.qaydfarid.office/10192} -> PackageSetting{906d1ec com.android.internal.systemui.navbar.transparent/10029} BLOCKED
+12-19 08:22:03.388   520  2386 I AppsFilter: interaction: PackageSetting{8fae1b8 com.qaydfarid.office/10192} -> PackageSetting{46579b5 com.google.android.connectivity.resources/10176} BLOCKED
+12-19 08:22:03.388   520  2386 I AppsFilter: interaction: PackageSetting{8fae1b8 com.qaydfarid.office/10192} -> PackageSetting{148284a com.android.providers.contacts.auto_generated_rro_product__/10019} BLOCKED
+12-19 08:22:03.388   520  2386 I AppsFilter: interaction: PackageSetting{8fae1b8 com.qaydfarid.office/10192} -> PackageSetting{b3be3bb com.google.android.feedback/10162} BLOCKED
+12-19 08:22:03.388   520  2386 I AppsFilter: interaction: PackageSetting{8fae1b8 com.qaydfarid.office/10192} -> PackageSetting{58520d8 com.google.android.printservice.recommendation/10109} BLOCKED
+12-19 08:22:03.388   520  2386 I AppsFilter: interaction: PackageSetting{8fae1b8 com.qaydfarid.office/10192} -> PackageSetting{8c0fc31 com.google.android.apps.photos/10150} BLOCKED
+12-19 08:22:03.388   520  2386 I AppsFilter: interaction: PackageSetting{8fae1b8 com.qaydfarid.office/10192} -> PackageSetting{5edcf89 com.google.android.calendar/10140} BLOCKED
+12-19 08:22:03.388   520  2386 I AppsFilter: interaction: PackageSetting{8fae1b8 com.qaydfarid.office/10192} -> PackageSetting{5e87f16 com.google.android.documentsui/10098} BLOCKED
+12-19 08:22:03.389   520  2386 I AppsFilter: interaction: PackageSetting{8fae1b8 com.qaydfarid.office/10192} -> PackageSetting{bbb0097 com.android.systemui.emulation.pixel_3a_xl/10021} BLOCKED
+12-19 08:22:03.389   520  2386 I AppsFilter: interaction: PackageSetting{8fae1b8 com.qaydfarid.office/10192} -> PackageSetting{4977284 com.android.systemui.emulation.pixel_6_pro/10063} BLOCKED
+12-19 08:22:03.389   520  2386 I AppsFilter: interaction: PackageSetting{8fae1b8 com.qaydfarid.office/10192} -> PackageSetting{f782a6d com.android.systemui.emulation.pixel_7_pro/10054} BLOCKED
+12-19 08:22:03.389   520  2386 I AppsFilter: interaction: PackageSetting{8fae1b8 com.qaydfarid.office/10192} -> PackageSetting{6576a2 com.android.systemui.emulation.pixel_8_pro/10001} BLOCKED
+12-19 08:22:03.389   520  2386 I AppsFilter: interaction: PackageSetting{8fae1b8 com.qaydfarid.office/10192} -> PackageSetting{8a50f33 com.google.mainline.telemetry/10151} BLOCKED
+12-19 08:22:03.389   520  2386 I AppsFilter: interaction: PackageSetting{8fae1b8 com.qaydfarid.office/10192} -> PackageSetting{d5b32f0 com.android.carrierconfig.auto_generated_rro_product__/10064} BLOCKED
+12-19 08:22:03.389   520  2386 I AppsFilter: interaction: PackageSetting{8fae1b8 com.qaydfarid.office/10192} -> PackageSetting{efa0069 com.android.providers.partnerbookmarks/10101} BLOCKED
+12-19 08:22:03.389   520  2386 I AppsFilter: interaction: PackageSetting{8fae1b8 com.qaydfarid.office/10192} -> PackageSetting{6c85aee com.android.wallpaper.livepicker/10090} BLOCKED
+12-19 08:22:03.389   520  2386 I AppsFilter: interaction: PackageSetting{8fae1b8 com.qaydfarid.office/10192} -> PackageSetting{1176b8f com.android.providers.telephony.auto_generated_rro_product__/10062} BLOCKED
+12-19 08:22:03.389   520  2386 I AppsFilter: interaction: PackageSetting{8fae1b8 com.qaydfarid.office/10192} -> PackageSetting{9588e1c com.android.phone.auto_generated_rro_vendor__/10081} BLOCKED
+12-19 08:22:03.389   520  2386 I AppsFilter: interaction: PackageSetting{8fae1b8 com.qaydfarid.office/10192} -> PackageSetting{ba93a25 com.google.mainline.adservices/10136} BLOCKED
+12-19 08:22:03.389   520  2386 I AppsFilter: interaction: PackageSetting{8fae1b8 com.qaydfarid.office/10192} -> PackageSetting{46337fa com.android.imsserviceentitlement/10117} BLOCKED
+12-19 08:22:03.389   520  2386 I AppsFilter: interaction: PackageSetting{8fae1b8 com.qaydfarid.office/10192} -> PackageSetting{ea931ab com.google.android.healthconnect.controller/10172} BLOCKED
+12-19 08:22:03.389   520  2386 I AppsFilter: interaction: PackageSetting{8fae1b8 com.qaydfarid.office/10192} -> PackageSetting{6e7008 com.android.internal.emulation.pixel_2_xl/10016} BLOCKED
+12-19 08:22:03.389   520  2386 I AppsFilter: interaction: PackageSetting{8fae1b8 com.qaydfarid.office/10192} -> PackageSetting{35853a1 com.android.internal.emulation.pixel_3_xl/10056} BLOCKED
+12-19 08:22:03.389   520  2386 I AppsFilter: interaction: PackageSetting{8fae1b8 com.qaydfarid.office/10192} -> PackageSetting{59cd9c6 com.android.internal.emulation.pixel_4_xl/10047} BLOCKED
+12-19 08:22:03.389   520  2386 I AppsFilter: interaction: PackageSetting{8fae1b8 com.qaydfarid.office/10192} -> PackageSetting{3473d87 com.android.internal.emulation.pixel_fold/10006} BLOCKED
+12-19 08:22:03.389   520  2386 I AppsFilter: interaction: PackageSetting{8fae1b8 com.qaydfarid.office/10192} -> PackageSetting{77e84b4 com.android.bookmarkprovider/10113} BLOCKED
+12-19 08:22:03.389   520  2386 I AppsFilter: interaction: PackageSetting{8fae1b8 com.qaydfarid.office/10192} -> PackageSetting{48588dd com.google.android.overlay.pixelconfigcommon/10014} BLOCKED
+12-19 08:22:03.389   520  2386 I AppsFilter: interaction: PackageSetting{8fae1b8 com.qaydfarid.office/10192} -> PackageSetting{47ccc52 com.android.systemui.accessibility.accessibilitymenu.auto_generated_rro_product__/10050} BLOCKED
+12-19 08:22:03.389   520  2386 I AppsFilter: interaction: PackageSetting{8fae1b8 com.qaydfarid.office/10192} -> PackageSetting{8d02b23 com.android.systemui.emulation.pixel_3a/10013} BLOCKED
+12-19 08:22:03.397   520  2386 I AppsFilter: interaction: PackageSetting{8fae1b8 com.qaydfarid.office/10192} -> PackageSetting{569b64c com.android.systemui.emulation.pixel_4a/10000} BLOCKED
+12-19 08:22:03.397   520  2386 I AppsFilter: interaction: PackageSetting{8fae1b8 com.qaydfarid.office/10192} -> PackageSetting{e55f695 com.android.systemui.emulation.pixel_6a/10042} BLOCKED
+12-19 08:22:03.397   520  2386 I AppsFilter: interaction: PackageSetting{8fae1b8 com.qaydfarid.office/10192} -> PackageSetting{fbddb9b com.android.systemui.emulation.pixel_7a/10017} BLOCKED
+12-19 08:22:03.397   520  2386 I AppsFilter: interaction: PackageSetting{8fae1b8 com.qaydfarid.office/10192} -> PackageSetting{cec6711 com.google.android.settings.intelligence/10118} BLOCKED
+12-19 08:22:03.397   520  2386 I AppsFilter: interaction: PackageSetting{8fae1b8 com.qaydfarid.office/10192} -> PackageSetting{7d250f0 com.google.android.projection.gearhead/10123} BLOCKED
+12-19 08:22:03.397   520  2386 I AppsFilter: interaction: PackageSetting{8fae1b8 com.qaydfarid.office/10192} -> PackageSetting{354076 com.google.android.uwb.resources/10174} BLOCKED
+12-19 08:22:03.397   520  2386 I AppsFilter: interaction: PackageSetting{8fae1b8 com.qaydfarid.office/10192} -> PackageSetting{2d5c669 com.android.cts.ctsshim/10171} BLOCKED
+12-19 08:22:03.397   520  2386 I AppsFilter: interaction: PackageSetting{8fae1b8 com.qaydfarid.office/10192} -> PackageSetting{1949677 com.google.android.wifi.resources/10182} BLOCKED
+12-19 08:22:03.397   520  2386 I AppsFilter: interaction: PackageSetting{8fae1b8 com.qaydfarid.office/10192} -> PackageSetting{bacee02 com.google.android.wifi.dialog/10183} BLOCKED
+12-19 08:22:03.399   520  2386 I AppsFilter: interaction: PackageSetting{8fae1b8 com.qaydfarid.office/10192} -> PackageSetting{b22313 com.google.android.apps.wallpaper/10160} BLOCKED
+12-19 08:22:03.399   520  2386 I AppsFilter: interaction: PackageSetting{8fae1b8 com.qaydfarid.office/10192} -> PackageSetting{f042f0a com.google.android.odad/10122} BLOCKED
+12-19 08:22:03.423   520  2386 I AppsFilter: interaction: PackageSetting{8fae1b8 com.qaydfarid.office/10192} -> PackageSetting{148c2d com.android.settings.auto_generated_rro_product__/10028} BLOCKED
+12-19 08:22:03.423   520  2386 I AppsFilter: interaction: PackageSetting{8fae1b8 com.qaydfarid.office/10192} -> PackageSetting{3439562 com.android.internal.systemui.navbar.gestural/10051} BLOCKED
+12-19 08:22:03.424   520  2386 I AppsFilter: interaction: PackageSetting{8fae1b8 com.qaydfarid.office/10192} -> PackageSetting{e754fb0 com.google.android.apps.youtube.music/10156} BLOCKED
+12-19 08:22:03.425   520  2386 I AppsFilter: interaction: PackageSetting{8fae1b8 com.qaydfarid.office/10192} -> PackageSetting{f6abf4f com.android.bluetoothmidiservice/10107} BLOCKED
+12-19 08:22:03.425   520  2386 I AppsFilter: interaction: PackageSetting{8fae1b8 com.qaydfarid.office/10192} -> PackageSetting{cd7b6dc com.android.storagemanager.auto_generated_rro_product__/10026} BLOCKED
+12-19 08:22:03.426   520  2386 I AppsFilter: interaction: PackageSetting{8fae1b8 com.qaydfarid.office/10192} -> PackageSetting{bb813e5 com.google.android.cellbroadcastreceiver/10185} BLOCKED
+12-19 08:22:03.426   520  2386 I AppsFilter: interaction: PackageSetting{8fae1b8 com.qaydfarid.office/10192} -> PackageSetting{f3e016b com.android.phone.auto_generated_rro_product__/10061} BLOCKED
+12-19 08:22:03.438   520  2386 I AppsFilter: interaction: PackageSetting{8fae1b8 com.qaydfarid.office/10192} -> PackageSetting{59764c8 android.auto_generated_rro_product__/10069} BLOCKED
+12-19 08:22:03.438   520  2386 I AppsFilter: interaction: PackageSetting{8fae1b8 com.qaydfarid.office/10192} -> PackageSetting{a061b5b com.android.internal.systemui.navbar.gestural_narrow_back/10052} BLOCKED
+12-19 08:22:03.438   520  2386 I AppsFilter: interaction: PackageSetting{8fae1b8 com.qaydfarid.office/10192} -> PackageSetting{4518ff8 com.google.android.inputmethod.latin/10141} BLOCKED
+12-19 08:22:03.438   520  2386 I AppsFilter: interaction: PackageSetting{8fae1b8 com.qaydfarid.office/10192} -> PackageSetting{2680cd1 android.auto_generated_rro_vendor__/10075} BLOCKED
+12-19 08:22:03.438   520  2386 I AppsFilter: interaction: PackageSetting{8fae1b8 com.qaydfarid.office/10192} -> PackageSetting{4db5336 com.google.android.apps.restore/10119} BLOCKED
+12-19 08:22:03.590   977  1016 E SystemServiceRegistry: android.os.ServiceManager$ServiceNotFoundException: No service published for: ethernet
+12-19 08:22:03.631   520   799 I SdkSandboxManager: No SDKs used. Skipping SDK data reconcilation for CallingInfo{mUid=10192, mPackageName='com.qaydfarid.office, mAppProcessToken='null'}
+12-19 08:22:03.870  2936  3116 I cr_VariationsUtils: Failed reading seed file "/data/user/0/com.qaydfarid.office/app_webview/variations_seed_new"
+12-19 08:22:03.870  2936  3116 I cr_VariationsUtils: Failed reading seed file "/data/user/0/com.qaydfarid.office/app_webview/variations_seed"
+12-19 08:22:04.299  1037  1037 W Telephony: registerMmTelCapabilityCallback: registration failed, no ImsService available. Exception: code: 1
+12-19 08:22:04.315   520   550 I ActivityManager: Start proc 3191:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0ai9000 for  {com.qaydfarid.office/org.chromium.content.app.SandboxedProcessService0:0}
+12-19 08:22:04.489  1413  2083 W AsyncOperation: OperationException[Status{statusCode=unknown status code: 29503, resolution=null}]
+12-19 08:22:04.501  1413  1481 W Conscrypt: Could not set socket write timeout: java.net.SocketException: Socket closed
+12-19 08:22:04.532  1413  1481 W Conscrypt: Could not set socket write timeout: java.net.SocketException: Socket closed
+12-19 08:22:04.775  3046  3166 I VoiceDataManager: Caused by: java.util.concurrent.CancellationException: Task was cancelled.
+12-19 08:22:04.776  3046  3166 I VoiceDataManager: Caused by: java.util.concurrent.CancellationException: Task was cancelled.
+12-19 08:22:04.805  1037  1037 W Telephony: registerMmTelCapabilityCallback: registration failed, no ImsService available. Exception: code: 1
+12-19 08:22:05.031   830   830 I SafetyLabelChangedBroadcastReceiver: received broadcast packageName: com.qaydfarid.office, current user: UserHandle{0}, packageChangeEvent: NEW_INSTALL, intent user: UserHandle{0}
+12-19 08:22:05.315   520  2730 D ConnectivityService: requestNetwork for uid/pid:10192/2936 activeRequest: null callbackRequest: 81 [NetworkRequest [ REQUEST id=82, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: com.qaydfarid.office UnderlyingNetworks: Null] ]] callback flags: 0 order: 2147483647
+12-19 08:22:05.316   520   753 D WifiNetworkFactory: got request NetworkRequest [ REQUEST id=82, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: com.qaydfarid.office UnderlyingNetworks: Null] ]
+12-19 08:22:05.316   520   753 D UntrustedWifiNetworkFactory: got request NetworkRequest [ REQUEST id=82, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: com.qaydfarid.office UnderlyingNetworks: Null] ]
+12-19 08:22:05.316   520   753 D OemPaidWifiNetworkFactory: got request NetworkRequest [ REQUEST id=82, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: com.qaydfarid.office UnderlyingNetworks: Null] ]
+12-19 08:22:05.316   520   753 D MultiInternetWifiNetworkFactory: got request NetworkRequest [ REQUEST id=82, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10192 RequestorUid: 10192 RequestorPkg: com.qaydfarid.office UnderlyingNetworks: Null] ]
+12-19 08:22:05.595  1037  1037 D CarrierSvcBindHelper: onPackageAdded: com.qaydfarid.office
+12-19 08:22:05.616  1037  1368 D ImsResolver: maybeAddedImsService, packageName: com.qaydfarid.office
+12-19 08:22:05.651  1037  1037 D CarrierSvcBindHelper: onPackageModified: com.qaydfarid.office
+12-19 08:22:05.694  1037  1368 D ImsResolver: maybeAddedImsService, packageName: com.qaydfarid.office
+12-19 08:22:05.716  1634  2522 W AiAiFed : java.lang.IllegalArgumentException: Unsupported response code3
+12-19 08:22:05.718  1634  2522 W AiAiFed : java.lang.IllegalArgumentException: Unsupported response code3
+12-19 08:22:05.763   520  1404 D CoreBackPreview: Window{93c7d3e u0 com.qaydfarid.office/com.qaydfarid.office.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@93729e, mPriority=0, mIsAnimationCallback=false}
+12-19 08:22:06.027  1413  2083 W AsyncOperation: OperationException[Status{statusCode=unknown status code: 29503, resolution=null}]
+12-19 08:22:06.046  1413  1413 E GmsCoreLogger: java.util.concurrent.ExecutionException: java.util.concurrent.TimeoutException
+12-19 08:22:06.046  1413  1413 E GmsCoreLogger: Caused by: java.util.concurrent.TimeoutException
+12-19 08:22:06.064  1786  2385 W A       : Exception while fetching versionCode for package[com.google.android.apps.tv.dreamx].
+12-19 08:22:06.064  1786  2385 W A       : android.content.pm.PackageManager$NameNotFoundException: com.google.android.apps.tv.dreamx
+12-19 08:22:06.098   520   573 I AppsFilter: interaction: PackageSetting{1231b96 com.qaydfarid.office/10192} -> PackageSetting{a5ea317 com.google.android.youtube/10138} BLOCKED
+12-19 08:22:06.099   520   573 I AppsFilter: interaction: PackageSetting{1231b96 com.qaydfarid.office/10192} -> PackageSetting{ac6a304 com.google.android.googlequicksearchbox/10132} BLOCKED
+12-19 08:22:06.099   520   573 I AppsFilter: interaction: PackageSetting{1231b96 com.qaydfarid.office/10192} -> PackageSetting{556d0ed com.google.android.as/10125} BLOCKED
+12-19 08:22:06.099   520   573 I AppsFilter: interaction: PackageSetting{1231b96 com.qaydfarid.office/10192} -> PackageSetting{ded5b22 com.google.android.gm/10143} BLOCKED
+12-19 08:22:06.099   520   573 I AppsFilter: interaction: PackageSetting{1231b96 com.qaydfarid.office/10192} -> PackageSetting{e2059b3 com.google.android.devicelockcontroller/10186} BLOCKED
+12-19 08:22:06.107   520   573 I AppsFilter: interaction: PackageSetting{1231b96 com.qaydfarid.office/10192} -> PackageSetting{28ceb70 com.google.android.dialer/10128} BLOCKED
+12-19 08:22:06.107   520   573 I AppsFilter: interaction: PackageSetting{1231b96 com.qaydfarid.office/10192} -> PackageSetting{e5c8ee9 com.google.android.contacts/10155} BLOCKED
+12-19 08:22:06.108   520   573 I AppsFilter: interaction: PackageSetting{1231b96 com.qaydfarid.office/10192} -> PackageSetting{22a076e com.google.android.partnersetup/10124} BLOCKED
+12-19 08:22:06.108   520   573 I AppsFilter: interaction: PackageSetting{1231b96 com.qaydfarid.office/10192} -> PackageSetting{73cde0f com.google.android.apps.youtube.music/10156} BLOCKED

@@ -1,0 +1,2 @@
+    topResumedActivity=ActivityRecord{79f4034 u0 com.qaydfarid.office/.MainActivity t8}
+  ResumedActivity: ActivityRecord{79f4034 u0 com.qaydfarid.office/.MainActivity t8}
