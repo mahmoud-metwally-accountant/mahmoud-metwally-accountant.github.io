@@ -541,6 +541,9 @@
   })();
   /* الرمز يفتح بس تحت مجال شركته (بنقارن بنشاط الشركة المسجّل، مش باسمها) */
   var FR = { school: /مدرس|مدارس|تعليم/, canteen: /مقص|مقاصف/, travel: /سياح|طيران|سفر/, labor: /عمال|استقدام|إلحاق|الحاق/, blood: /دم/, club: /ناد|رياض/, assoc: /جمعي|خيري/ };
+  var FWD = { school: 'schools', canteen: 'canteen', travel: 'travel', labor: 'labor', blood: 'blood', club: 'club', assoc: 'assoc' };
+  /* رابط الشركة الجديد: qf/<المجال>/<رمزها> — أي رابط قديم بيتحوّل له في شريط العنوان */
+  function newPath(t, c) { for (var k in FR) if (FR[k].test(String(t || ''))) return '/qf/' + FWD[k] + '/' + encodeURIComponent(c); return ''; }
   function fits(k, t) { return !k || !!(FR[k] && FR[k].test(String(t || ''))); }
   function fOf(k) { for (var i = 0; i < FL.length; i++) if (FL[i].k === k) return FL[i]; return null; }
   $('flds').innerHTML = FL.map(function (f) { return '<button type="button" class="fd" data-f="' + f.k + '" style="--fc:' + f.c + '"><i>' + svg(f.i) + '</i><b>' + f.n + '</b><small>' + f.s + '</small></button>'; }).join('');
@@ -689,6 +692,7 @@
       /* كل البرامج بتفتح جوه البوابة، والعنوان يفضل على موقعك */
       lss('qf_app', r ? d.u : ''); lss('qf_sc', r && !d.link ? sc : ''); lss('qf_f', r && d.byName ? FLD : '');
       if (d.u !== APP) { IN = false; lss('qf_in', ''); }
+      if (!d.link && !d.byName && history.replaceState) { var np = newPath(d.t, v.trim()); if (np && location.pathname !== np) try { history.replaceState(null, '', np); } catch (e) { } }
       APP = d.u; load(true);
     });
   }
@@ -723,6 +727,7 @@
   else if (APP && /[?&](gate|change)=1/.test(qs)) gate(); /* رابط يفتح شاشة البوابة نفسها حتى لو فيه شركة محفوظة */
   else if (APP) { /* آخر شركة اتفتحت على الجهاز ده */
     setField(lsg('qf_f'), 1); $('co').value = lsg('qf_sc') || APP; show(saved()); load(true);
+    if (lsg('qf_sc') && history.replaceState) { var np0 = newPath(lsg('qf_t'), lsg('qf_sc')); if (np0) try { history.replaceState(null, '', np0); } catch (e) { } }
     if (lsg('qf_sc')) find(lsg('qf_sc'), lsg('qf_f'), function (d) { if (d && d.off) { leave(); $('er').textContent = 'برنامج «' + d.n + '» موقوف حاليًا. يُرجى التواصل مع إدارة شركتك.'; } });
   }
   else gate();
