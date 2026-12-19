@@ -53,13 +53,17 @@ var APP=/^android-app:\/\/com\.qaydfarid\.office/.test(document.referrer);try{if
 var UPD='intent://update#Intent;scheme=qfoffice;package=com.qaydfarid.office;S.browser_fallback_url='+encodeURIComponent(location.origin+'/qf/me/app.apk')+';end';
 document.getElementById('puY').onclick=function(){document.getElementById('pu').classList.remove('on');location.href=UPD};
 document.getElementById('puN').onclick=function(){document.getElementById('pu').classList.remove('on')};
+/* التطبيق المستقل: الإشعارات والتحديث من التطبيق نفسه */
+var NAT=!!(window.QFApp&&typeof QFApp.info==='function');if(NAT)APP=true;
+function natInfo(){try{return JSON.parse(QFApp.info())}catch(x){return{}}}
+window.qfNative=function(k,v){if(k==='perm'){if(v==='granted')toF({qf:'appOn',nm:'تطبيق أندرويد'});else toF({qf:'pushErr',m:'الإذن اترفض. افتح إعدادات التطبيق وخلّي الإشعارات «سماح».'})}};
 var PUSH='serviceWorker' in navigator&&'PushManager' in window&&'Notification' in window;
-if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(function(){});
+if('serviceWorker' in navigator&&!NAT){navigator.serviceWorker.register('sw.js').catch(function(){});
  navigator.serviceWorker.addEventListener('message',function(e){if((e.data||{}).qf==='openNotes'){OPEN=true;sendSt()}})}
 function dev(){var u=navigator.userAgent,d=/iPad/.test(u)?'آيباد':/iPhone/.test(u)?'آيفون':/Android/.test(u)?'أندرويد':/Windows/.test(u)?'لابتوب ويندوز':/Mac/.test(u)?'ماك':'جهاز';
  return d+(/^android-app:/.test(document.referrer)?' (التطبيق)':SA?' (من الشاشة الرئيسية)':/Edg\//.test(u)?' – إيدج':/Chrome\//.test(u)?' – كروم':/Safari\//.test(u)?' – سفاري':'')}
 function toF(m){if(IFW&&IFO)try{IFW.postMessage(m,IFO)}catch(x){}}
-function sendSt(){var o={app:APP?1:0,ok:PUSH,perm:window.Notification?Notification.permission:'denied',ios:IOS,sa:SA,nm:dev(),open:OPEN?1:0};OPEN=false;
+function sendSt(){if(NAT){var ni=natInfo();toF({qf:'push',st:{native:1,app:1,ok:true,perm:ni.perm||'default',sub:!!ni.push,nm:'تطبيق أندرويد',ios:false,sa:true,open:OPEN?1:0}});OPEN=false;return}var o={app:APP?1:0,ok:PUSH,perm:window.Notification?Notification.permission:'denied',ios:IOS,sa:SA,nm:dev(),open:OPEN?1:0};OPEN=false;
  if(!PUSH)return toF({qf:'push',st:o});
  navigator.serviceWorker.ready.then(function(r){return r.pushManager.getSubscription()}).then(function(s){o.sub=!!s;toF({qf:'push',st:o})}).catch(function(){toF({qf:'push',st:o})})}
 function u8(b){b=b.replace(/-/g,'+').replace(/_/g,'/');while(b.length%4)b+='=';var r=atob(b),a=new Uint8Array(r.length);for(var i=0;i<r.length;i++)a[i]=r.charCodeAt(i);return a}
@@ -73,8 +77,10 @@ document.getElementById('pkY').onclick=function(){var b=this,E=document.getEleme
  .catch(function(e){b.disabled=false;E.textContent=e&&e.message==='perm'?'الإذن اترفض. افتح إعدادات الموقع وخلّي الإشعارات «سماح».':'ما قدرناش نشغّل الإشعارات على الجهاز ده.'})};
 window.addEventListener('message',function(e){if(!/^https:\/\/[a-z0-9-]+-script\.googleusercontent\.com$/.test(e.origin))return;var d=e.data||{};IFO=e.origin;IFW=e.source;
  if(d.qf==='push?')sendSt();
+ else if(d.qf==='pushOn'&&NAT){QFApp.enablePush()}
+ else if(d.qf==='appTok'&&NAT&&/^[a-f0-9]{64}$/.test(d.t||'')&&typeof d.u==='string'){QFApp.setToken(d.t,d.u);sendSt()}
  else if(d.qf==='pushOn'&&typeof d.key==='string'&&/^[A-Za-z0-9_-]{80,100}$/.test(d.key)){if(!PUSH)return sendSt();KEY=d.key;document.getElementById('pk').classList.add('on')}
- else if(d.qf==='upd'){if(APP)document.getElementById('pu').classList.add('on')}
+ else if(d.qf==='upd'){if(NAT)QFApp.update();else if(APP)document.getElementById('pu').classList.add('on')}
  else if(d.qf==='badge'&&navigator.setAppBadge){try{d.n>0?navigator.setAppBadge(d.n):navigator.clearAppBadge()}catch(x){}}
  else 
  if(d.qf==='rm?'){var v='';try{v=localStorage.getItem('qfRm')||''}catch(x){}try{e.source.postMessage({qf:'rm',v:v},e.origin)}catch(x){}}
