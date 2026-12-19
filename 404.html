@@ -8,6 +8,10 @@
 <script>
 /* تصحيح العناوين المكتوبة غلط (مثل لصق الرابط مرتين) وتحويلها للصفحة الصحيحة */
 (function () {
+  /* رابط شركة: qf/<المجال>/<رمز الشركة> ← البوابة على الشركة دي تحت مجالها */
+  var F = { schools: 'school', school: 'school', canteen: 'canteen', travel: 'travel', labor: 'labor', blood: 'blood', club: 'club', assoc: 'assoc' };
+  var x = /^\/qf\/([a-z]+)\/([^\/?#]+)\/?$/i.exec(location.pathname);
+  if (x && F[x[1].toLowerCase()] && x[2].toLowerCase() !== 'index.html') { var c = x[2]; try { c = decodeURIComponent(c); } catch (e) { } location.replace('/qf/go/?f=' + F[x[1].toLowerCase()] + '&c=' + encodeURIComponent(c)); return; }
   var p = '';
   try { p = decodeURIComponent(location.pathname + location.search).toLowerCase(); } catch (e) { p = (location.pathname + location.search).toLowerCase(); }
   var rules = [[/\/qf\/md(?=[\/?#]|$)/g, '/qf/md/'], [/\/qf\/sy(?=[\/?#]|$)/g, '/qf/sy/'], [/\/qf\/(m|canteen)(?=[\/?#]|$)/g, '/qf/m/'], [/\/qf\/go(?=[\/?#]|$)/g, '/qf/go/'], [/\/qf(?=[\/?#]|$)/g, '/qf/']];
