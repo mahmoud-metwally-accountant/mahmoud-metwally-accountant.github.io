@@ -621,8 +621,15 @@
     function ok() { if ($('supT').value.trim().length < 3) { $('supE').textContent = 'اكتب طلبك أولًا.'; $('supT').focus(); return false; } $('supE').textContent = ''; return true; }
     function upd() { $('supW').href = 'https://wa.me/' + WA[0][1] + '?text=' + encodeURIComponent(body()); $('supM').href = 'mailto:' + MAIL + '?subject=' + encodeURIComponent('طلب دعم فني – ' + (lsg('qf_n') || 'قيد فريد')) + '&body=' + encodeURIComponent(body()); }
     $('supT').addEventListener('input', upd); $('supP').addEventListener('input', upd);
-    $('supW').addEventListener('click', function (e) { if (!ok()) { e.preventDefault(); return; } upd(); });
-    $('supM').addEventListener('click', function (e) { if (!ok()) { e.preventDefault(); return; } upd(); });
+    /* نسخة من الطلب بتوصل لمكتب المحاسب كإشعار على موبايله (عن طريق دليل الشركات)، مرة واحدة لكل طلب */
+    var lastSup = '';
+    function note(w) {
+      var t = $('supT').value.trim(); if (t === lastSup) return; lastSup = t;
+      try { regLoad(function (R) { if (!R || !R.reg || !window.fetch) return;
+        fetch(R.reg + '?sup=1&w=' + w + '&n=' + encodeURIComponent((lsg('qf_n') || '').slice(0, 60)) + '&c=' + encodeURIComponent((lsg('qf_sc') || '').slice(0, 30)) + '&p=' + encodeURIComponent($('supP').value.trim().slice(0, 20)) + '&t=' + encodeURIComponent(t.slice(0, 400)), { mode: 'no-cors', keepalive: true }).catch(function () { }); }); } catch (e) { }
+    }
+    $('supW').addEventListener('click', function (e) { if (!ok()) { e.preventDefault(); return; } upd(); note('wa'); });
+    $('supM').addEventListener('click', function (e) { if (!ok()) { e.preventDefault(); return; } upd(); note('mail'); });
     $('sup').addEventListener('click', function () { $('supE').textContent = ''; upd(); $('supm').classList.add('on'); setTimeout(function () { try { $('supT').focus(); } catch (e) { } }, 60); });
     $('supX').addEventListener('click', function () { $('supm').classList.remove('on'); });
     $('supm').addEventListener('click', function (e) { if (e.target.id === 'supm') $('supm').classList.remove('on'); });
