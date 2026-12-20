@@ -1,0 +1,35 @@
+            shortLabel=Subscriptions, resId=2132020287[subscriptions]
+            shortLabel=Shorts, resId=2132020017[shorts]
+            shortLabel=Search, resId=2132019955[search]
+            shortLabel=Explore, resId=2132018210[explore]
+            shortLabel=Voice search, resId=0[null]
+            shortLabel=Search, resId=0[null]
+            shortLabel=New conversation, resId=2132085733[shortcut_new_message_text]
+            shortLabel=Compose, resId=2132083771[compose_title]
+            shortLabel=New contact, resId=2132083510[dialer_shortcut_add_contact_short]
+            shortLabel=Scan, resId=2131953287[launcher_scan_short]
+            shortLabel=Upload, resId=2131953289[launcher_upload_short]
+            shortLabel=Search, resId=2131953288[launcher_search_short]
+            shortLabel=Work, resId=2132025303[WORK_LOCATION]
+            shortLabel=Home, resId=2132020130[HOME_LOCATION]
+            shortLabel=Add contact, resId=2132084064[shortcut_add_contact]
+            shortLabel=New tab, resId=2132018829[0_resource_name_obfuscated]
+            shortLabel=New reminder, resId=2132018065[launcher_shortcut_reminder]
+            shortLabel=New event, resId=2132018063[launcher_shortcut_event]
+            shortLabel=Images, resId=2131755119[images_shortcut_label]
+            shortLabel=Data usage, resId=2130970472[data_usage_summary_title]
+            shortLabel=Battery, resId=2130972527[power_usage_summary_title]
+            shortLabel=Wi‑Fi, resId=2130974497[wifi_settings]
+      Package: com.qaydfarid.office  UID: 10192
+            packageName=com.qaydfarid.office
+            activity=ComponentInfo{com.qaydfarid.office/com.qaydfarid.office.MainActivity}
+            shortLabel=الإشعارات, resId=2131623986[scN]
+            intents=[Intent { act=android.intent.action.VIEW dat=https://mahmoud-metwally-accountant.github.io/... flg=0x1000c000 cmp=com.qaydfarid.office/.MainActivity }/null]
+            packageName=com.qaydfarid.office
+            activity=ComponentInfo{com.qaydfarid.office/com.qaydfarid.office.MainActivity}
+            shortLabel=طلبات الدعم, resId=2131623987[scS]
+            intents=[Intent { act=android.intent.action.VIEW dat=https://mahmoud-metwally-accountant.github.io/... flg=0x1000c000 cmp=com.qaydfarid.office/.MainActivity }/null]
+            packageName=com.qaydfarid.office
+            activity=ComponentInfo{com.qaydfarid.office/com.qaydfarid.office.MainActivity}
+            shortLabel=شركة جديدة, resId=2131623985[scC]
+            intents=[Intent { act=android.intent.action.VIEW dat=https://mahmoud-metwally-accountant.github.io/... flg=0x1000c000 cmp=com.qaydfarid.office/.MainActivity }/null]
