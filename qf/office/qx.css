@@ -475,3 +475,8 @@ html.qxPres #list:before{content:"برامج قيد فريد — جرّبها ب
 html.qxPres #gw,html.qxPres #me{display:none!important}
 html.qxPres #list .co{cursor:pointer}
 html.qxPres #list .co:after{content:"اضغط وجرّبها ←";display:block;margin-top:10px;text-align:center;padding:9px;border-radius:12px;background:var(--c,#6c5ce7);color:#fff;font:800 13px Cairo,sans-serif}
+/* الشاشة على قد الموبايل: ما فيش أي حاجة توسّع الصفحة عن عرض الشاشة */
+html,body{max-width:100%;overflow-x:hidden!important}
+@supports(overflow-x:clip){html,body{overflow-x:clip!important}}
+@media(max-width:700px){.cover,.wrap,#qxTop,#qxMorn,.top2,.main,#list,.sheet{max-width:100%!important;min-width:0!important;box-sizing:border-box}
+ #qxTop>*{min-width:0}#qxCmd{min-width:0}.cover h1{font-size:clamp(20px,6vw,28px)!important;overflow-wrap:anywhere}}
