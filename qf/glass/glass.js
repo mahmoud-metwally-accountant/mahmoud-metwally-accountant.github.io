@@ -3,3 +3,16 @@
    QFG_OFF = 1  → يقفل الشكل الزجاجي في كل البرامج (للرجوع للشكل القديم) */
 window.QFG_ALL = 0;
 window.QFG_OFF = 0;
+
+/* إضافات واجهة المدارس (زرار الرجوع، شريط الموبايل، شريط القيادة، ترتيب الرئيسية، الإشعارات الجانبية)
+   بتشتغل بس لما الشكل الزجاجي يبقى شغال في البرنامج */
+(function () {
+  if (window.QFG_OFF === 1 || window.QFG_MODS) return;
+  var B = 'https://mahmoud-metwally-accountant.github.io/qf/glass/', T = Math.floor(Date.now() / 9e5), done = false;
+  function load() {
+    if (done || !document.body || !document.body.classList.contains('qfg')) return; done = true; window.QFG_MODS = 1;
+    ['qfnav.js', 'qfplus.js'].forEach(function (f, i) { setTimeout(function () { var s = document.createElement('script'); s.src = B + f + '?t=' + T; document.body.appendChild(s); }, i * 150); });
+  }
+  function watch() { load(); if (!done) new MutationObserver(function (m, o) { load(); if (done) o.disconnect(); }).observe(document.body, { attributes: true, attributeFilter: ['class'] }); }
+  if (document.body) watch(); else document.addEventListener('DOMContentLoaded', watch);
+})();
