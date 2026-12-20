@@ -351,7 +351,8 @@ function dayBuild(){var cs=cos(),td=today(),now=new Date(),n={A:cs.length,O:0,F:
 function dayOpen(){dayBuild();dov.classList.add('on')}
 $q('qxDayP').onclick=function(){document.documentElement.classList.add('qxPrt');setTimeout(function(){try{window.print()}catch(e){tst('الطباعة مش متاحة هنا')}setTimeout(function(){document.documentElement.classList.remove('qxPrt')},800)},60)};
 $q('qxDayS').onclick=function(){var s=dayBuild(),t='ملخص يوم '+s.dt+' – قيد فريد\n'+s.n.A+' حساب شركة: '+s.n.O+' شغالة، '+s.n.F+' موقوفة، اتفتح منها النهارده '+s.n.T+'.\nمهام النهارده والمتأخرة: '+s.tk+'\nطلبات دعم مفتوحة: '+s.sp+'\nاشتراكات قربت تخلص: '+s.sb;
- if(navigator.share)navigator.share({title:'ملخص اليوم',text:t}).catch(function(){});else if(navigator.clipboard)navigator.clipboard.writeText(t).then(function(){tst('اتنسخ الملخص، الصقه في أي مكان')}).catch(function(){tst('المشاركة مش متاحة هنا')});else tst('المشاركة مش متاحة هنا')};
+ function cp(){if(navigator.clipboard)navigator.clipboard.writeText(t).then(function(){tst('اتنسخ الملخص، الصقه في أي مكان')}).catch(function(){tst('المشاركة مش متاحة هنا')});else tst('المشاركة مش متاحة هنا')}
+ if(navigator.share)navigator.share({title:'ملخص اليوم',text:t}).catch(function(er){if(!er||er.name!='AbortError')cp()});else cp()};
 var hb3=document.querySelector('.hb');if(hb3&&!$q('qxDayBt')){var db=document.createElement('button');db.className='btn';db.id='qxDayBt';db.innerHTML='📄 ملخص اليوم';db.onclick=dayOpen;var cbt=$q('qxCmpBt');hb3.insertBefore(db,cbt?cbt.nextSibling:null)}
 CMD.splice(6,0,['📄','ملخص اليوم','ملخص يومي تقرير طباعة','qxDayBt'],['🎬','وضع العرض للعميل','عرض عميل','qxPresGo']);
 var pg=document.createElement('button');pg.id='qxPresGo';pg.hidden=true;pg.onclick=function(){pres(1)};B.appendChild(pg);
