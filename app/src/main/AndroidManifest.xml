@@ -13,6 +13,7 @@
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
+            <meta-data android:name="android.app.shortcuts" android:resource="@xml/shortcuts" />
         </activity>
         <activity android:name=".UpdateActivity" android:exported="false" android:label="تحديث" />
         <provider android:name="androidx.core.content.FileProvider" android:authorities="@string/providerAuthority"

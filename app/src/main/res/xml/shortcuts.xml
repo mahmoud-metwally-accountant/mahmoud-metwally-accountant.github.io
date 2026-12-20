@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut android:shortcutId="notes" android:enabled="true" android:icon="@mipmap/ic_launcher" android:shortcutShortLabel="@string/scN">
+        <intent android:action="android.intent.action.VIEW" android:targetPackage="com.qaydfarid.office" android:targetClass="com.qaydfarid.office.MainActivity" android:data="https://mahmoud-metwally-accountant.github.io/qf/me/?go=notes" />
+    </shortcut>
+    <shortcut android:shortcutId="sup" android:enabled="true" android:icon="@mipmap/ic_launcher" android:shortcutShortLabel="@string/scS">
+        <intent android:action="android.intent.action.VIEW" android:targetPackage="com.qaydfarid.office" android:targetClass="com.qaydfarid.office.MainActivity" android:data="https://mahmoud-metwally-accountant.github.io/qf/me/?go=sup" />
+    </shortcut>
+    <shortcut android:shortcutId="new" android:enabled="true" android:icon="@mipmap/ic_launcher" android:shortcutShortLabel="@string/scC">
+        <intent android:action="android.intent.action.VIEW" android:targetPackage="com.qaydfarid.office" android:targetClass="com.qaydfarid.office.MainActivity" android:data="https://mahmoud-metwally-accountant.github.io/qf/me/?go=new" />
+    </shortcut>
+</shortcuts>

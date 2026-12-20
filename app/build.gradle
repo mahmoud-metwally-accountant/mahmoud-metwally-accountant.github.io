@@ -6,8 +6,8 @@ android {
         applicationId 'com.qaydfarid.office'
         minSdk 24
         targetSdk 34
-        versionCode 4
-        versionName '2.1'
+        versionCode 5
+        versionName '2.2'
     }
     buildTypes { release { minifyEnabled false } }
     compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
@@ -16,4 +16,6 @@ android {
 dependencies {
     implementation 'androidx.core:core:1.13.1'
     implementation 'androidx.work:work-runtime:2.9.1'
+    implementation 'androidx.biometric:biometric:1.1.0'
+    implementation 'androidx.fragment:fragment:1.6.2'
 }

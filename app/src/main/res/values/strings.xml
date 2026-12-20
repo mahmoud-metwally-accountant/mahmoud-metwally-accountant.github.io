@@ -2,4 +2,7 @@
 <resources>
     <string name="appName">مكتب قيد فريد</string>
     <string name="providerAuthority">com.qaydfarid.office.fileprovider</string>
+    <string name="scN">الإشعارات</string>
+    <string name="scS">طلبات الدعم</string>
+    <string name="scC">شركة جديدة</string>
 </resources>

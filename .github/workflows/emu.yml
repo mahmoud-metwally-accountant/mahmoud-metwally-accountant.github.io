@@ -43,6 +43,19 @@ jobs:
             sleep 25
             adb exec-out screencap -p > /tmp/o/field.png || true
             adb shell dumpsys activity activities | grep -E "ResumedActivity" > /tmp/o/top-field.txt 2>&1 || true
+            adb shell dumpsys shortcut > /tmp/o/shortcuts-all.txt 2>&1 || true
+            grep -E "qaydfarid|shortLabel|go=" /tmp/o/shortcuts-all.txt | head -40 > /tmp/o/shortcuts.txt || true
+            adb shell svc wifi disable || true
+            adb shell svc data disable || true
+            adb shell am force-stop com.qaydfarid.office
+            sleep 3
+            adb shell am start -W -n com.qaydfarid.office/.MainActivity > /tmp/o/off.txt 2>&1 || true
+            sleep 15
+            adb exec-out screencap -p > /tmp/o/offline.png || true
+            adb shell svc wifi enable || true
+            adb shell svc data enable || true
+            sleep 12
+            adb exec-out screencap -p > /tmp/o/online-back.png || true
             adb shell am start -W -n com.qaydfarid.office/.UpdateActivity > /tmp/o/start2.txt 2>&1 || true
             sleep 12
             adb exec-out screencap -p > /tmp/o/update.png || true

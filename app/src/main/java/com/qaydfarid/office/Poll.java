@@ -50,20 +50,21 @@ public class Poll extends Worker {
             JSONArray L = j.optJSONArray("list");
             if (L != null) for (int i = 0; i < L.length() && i < 10; i++) {
                 JSONObject o = L.getJSONObject(i);
-                notify(c, o.optString("t", "قيد فريد"), o.optString("b", ""), (int) (System.currentTimeMillis() % 100000) + i);
+                notify(c, o.optString("t", "قيد فريد"), o.optString("b", ""), (int) (System.currentTimeMillis() % 100000) + i, j.optInt("n", 0));
             }
             return Result.success();
         } catch (Exception e) { return Result.retry(); }
     }
-    static void notify(Context c, String title, String body, int id) {
+    static void notify(Context c, String title, String body, int id) { notify(c, title, body, id, 0); }
+    static void notify(Context c, String title, String body, int id, int num) {
         NotificationManager m = (NotificationManager) c.getSystemService(Context.NOTIFICATION_SERVICE);
         if (Build.VERSION.SDK_INT >= 26 && m.getNotificationChannel("qf") == null)
             m.createNotificationChannel(new NotificationChannel("qf", "حركة الشركات", NotificationManager.IMPORTANCE_HIGH));
-        Intent i = new Intent(c, MainActivity.class).putExtra("notes", true).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_SINGLE_TOP);
+        Intent i = new Intent(c, MainActivity.class).putExtra("notes", true).putExtra("go", title.startsWith("دعم فني") ? "sup" : "notes").addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_SINGLE_TOP);
         PendingIntent pi = PendingIntent.getActivity(c, id, i, PendingIntent.FLAG_IMMUTABLE | PendingIntent.FLAG_UPDATE_CURRENT);
         NotificationCompat.Builder n = new NotificationCompat.Builder(c, "qf").setSmallIcon(R.drawable.ic_stat).setColor(0xFF7B5CE0)
             .setContentTitle(title).setContentText(body).setStyle(new NotificationCompat.BigTextStyle().bigText(body))
-            .setPriority(NotificationCompat.PRIORITY_HIGH).setAutoCancel(true).setContentIntent(pi);
+            .setPriority(NotificationCompat.PRIORITY_HIGH).setAutoCancel(true).setContentIntent(pi).setNumber(Math.max(num, 0));
         try { NotificationManagerCompat.from(c).notify(id, n.build()); } catch (SecurityException e) { }
     }
 }
