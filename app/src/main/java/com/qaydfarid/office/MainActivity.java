@@ -79,9 +79,11 @@ public class MainActivity extends Activity {
     }
     private void load(Intent i) {
         boolean notes = i != null && i.getBooleanExtra("notes", false);
+        Uri d = i == null ? null : i.getData();
+        if (!notes && d != null && inside(d)) { w.loadUrl(d.toString()); return; }
         w.loadUrl(HOME + (notes ? "?n=1" : ""));
     }
-    @Override protected void onNewIntent(Intent i) { super.onNewIntent(i); setIntent(i); if (i.getBooleanExtra("notes", false)) load(i); }
+    @Override protected void onNewIntent(Intent i) { super.onNewIntent(i); setIntent(i); if (i.getBooleanExtra("notes", false) || (i.getData() != null && inside(i.getData()))) load(i); }
     @Override protected void onResume() { super.onResume(); Poll.now(this); }
     private boolean route(Uri u) {
         if (inside(u)) return false;

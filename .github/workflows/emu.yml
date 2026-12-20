@@ -35,6 +35,15 @@ jobs:
             adb shell dumpsys activity activities | grep -E "mResumedActivity|topResumedActivity|ResumedActivity" > /tmp/o/top.txt 2>&1 || true
             adb exec-out screencap -p > /tmp/o/screen.png || true
             adb shell pm list packages | grep -iE "chrome|webview|browser" > /tmp/o/browsers.txt || true
+            S=https://mahmoud-metwally-accountant.github.io/qf
+            adb shell am start -W -n com.qaydfarid.office/.MainActivity -a android.intent.action.VIEW -d "$S/go/" > /tmp/o/go.txt 2>&1 || true
+            sleep 25
+            adb exec-out screencap -p > /tmp/o/go.png || true
+            adb shell dumpsys activity activities | grep -E "ResumedActivity" > /tmp/o/top-go.txt 2>&1 || true
+            adb shell am start -W -n com.qaydfarid.office/.MainActivity -a android.intent.action.VIEW -d "$S/canteen/" > /tmp/o/fld.txt 2>&1 || true
+            sleep 25
+            adb exec-out screencap -p > /tmp/o/field.png || true
+            adb shell dumpsys activity activities | grep -E "ResumedActivity" > /tmp/o/top-field.txt 2>&1 || true
             adb shell am start -W -n com.qaydfarid.office/.UpdateActivity > /tmp/o/start2.txt 2>&1 || true
             sleep 12
             adb exec-out screencap -p > /tmp/o/update.png || true
