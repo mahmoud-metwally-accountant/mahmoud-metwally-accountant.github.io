@@ -210,7 +210,9 @@
   }
 
   function on(cb) { /* مفتوح للكل لما QFN_ALL=1، أو لنسخة معيّنة بـ ‎?net=1‎ (‎?net=0‎ يقفله) */
-    if (window.QFN_ALL === 1) return cb(); if (window.QFN_DEMO === 1 && isDemo()) { DEMO = 1; return cb(); } var v = ''; try { v = LS.getItem('qfn') || ''; } catch (e) { }
+    if (window.QFN_ALL === 1) return cb();
+    if (window.QFN_DEMO === 1) { var n = 0, iv = setInterval(function () { if (window.QFN_ON) return clearInterval(iv); if (isDemo()) { clearInterval(iv); DEMO = 1; cb(); } else if (++n > 40) clearInterval(iv); }, 500); if (isDemo()) { clearInterval(iv); DEMO = 1; return cb(); } }
+    var v = ''; try { v = LS.getItem('qfn') || ''; } catch (e) { }
     try { google.script.url.getLocation(function (l) { var p = l && l.parameter && l.parameter.net; if (p === '1' || p === '0' || p === 'sim') { try { LS.setItem('qfn', p); } catch (e) { } v = p; } if (v === 'sim') SIM = 1; if (v === '1' || v === 'sim') cb(); }); } catch (e) { if (v === 'sim') SIM = 1; if (v === '1' || v === 'sim') cb(); }
   }
   function start() { on(start2); }
