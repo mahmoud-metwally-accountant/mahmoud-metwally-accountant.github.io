@@ -37,7 +37,7 @@ iframe{position:fixed;inset:0;width:100%;height:100%;border:0;background:#0b1020
 <div id="ld"><i></i>بيفتح لوحتك…</div>
 <div id="pk"><div><b>🔔 إشعارات مكتبك</b>هيوصلك على الجهاز ده إشعار بأي دخول أو حركة أو طلب دعم في شركاتك.<div id="pkE"></div><button id="pkY">سماح بالإشعارات</button><button id="pkN">مش دلوقتي</button></div></div>
 <div id="pu" class="pk2"><div><b>🔄 تحديث التطبيق</b>هيفتحلك شاشة التحديث في التطبيق: لو فيه نسخة جديدة بتتنزّل وتتثبّت فوق القديمة، وبياناتك زي ما هي.<button id="puY">دوّر على تحديث</button><button id="puN">إلغاء</button></div></div>
-<iframe id="f" title="لوحة صاحب البرنامج" allow="clipboard-write" referrerpolicy="no-referrer"></iframe>
+<iframe id="f" title="لوحة صاحب البرنامج" allow="clipboard-write; microphone; web-share" referrerpolicy="no-referrer"></iframe>
 <script>
 /* الصفحة دي باب بس: الحماية جوه اللوحة نفسها باليوزر والباسورد */
 var f=document.getElementById('f');
@@ -86,6 +86,15 @@ window.addEventListener('message',function(e){if(!/^https:\/\/[a-z0-9-]+-script\
  if(d.qf==='rm?'){var v='';try{v=localStorage.getItem('qfRm')||''}catch(x){}try{e.source.postMessage({qf:'rm',v:v},e.origin)}catch(x){}}
  else if(d.qf==='rmSet'){try{/^[a-f0-9]{64}$/.test(d.v||'')?localStorage.setItem('qfRm',d.v):localStorage.removeItem('qfRm')}catch(x){}}});
 f.src='https://script.google.com/macros/s/AKfycbysEN3ofuLpHtnyUCN65IJzp_2yvcfHuI-MJox-_xx-zXaDKCrKQa0QnfgxfjeCG35a/exec';
+</script>
+<script>/* البحث بالصوت في مكتبي: الإطار بيطلب، والصفحة دي هي اللي بتسمع وترجّع الكلام */
+window.addEventListener('message',function(e){if(!/^https:\/\/[a-z0-9-]+-script\.googleusercontent\.com$/.test(e.origin))return;var d=e.data||{};if(d.qf!=='voice'&&d.qf!=='voiceX')return;var src=e.source,o=e.origin;function to(m){try{src.postMessage(m,o)}catch(x){}}
+if(d.qf==='voiceX'){if(window.__qfR)try{window.__qfR.stop()}catch(x){}return}
+var S=window.SpeechRecognition||window.webkitSpeechRecognition;to({qf:'voiceA',ok:!!S});if(!S)return;if(window.__qfR)try{window.__qfR.abort()}catch(x){}
+var r=new S();window.__qfR=r;r.lang='ar-EG';r.interimResults=true;
+r.onresult=function(ev){var t='';for(var i=0;i<ev.results.length;i++)t+=ev.results[i][0].transcript;to({qf:'voiceT',t:t})};
+r.onerror=function(ev){to({qf:'voiceE',e:ev.error})};r.onend=function(){if(window.__qfR===r)window.__qfR=null;to({qf:'voiceEnd'})};
+try{r.start()}catch(x){to({qf:'voiceE',e:'start'})}});
 </script>
 </body>
 </html>

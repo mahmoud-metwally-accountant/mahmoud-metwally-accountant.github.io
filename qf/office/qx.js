@@ -260,5 +260,105 @@ CMD.splice(5,0,['📊','مقارنة الشركات','تقرير مقارنة أ
 var d1=window.draw;window.draw=function(){var r=d1.apply(this,arguments);try{deco();morn();swc();allChip();emp();lgPaint();tkPaint();counts()}catch(e){}return r};window.draw.qx=1;
 loadMeta();loadLogos();loadTasks();setTimeout(counts,300);
 
+/* ===== ٧–١٢: البحث بالصوت، وضع العرض للعميل، ترتيبي بالسحب، المفضلة، صوت الإشعار، ملخص اليوم ===== */
+function tst(t){if(window.toast)toast(t)}
+/* المفضلة والترتيب: محفوظين على الجهاز وفي المكتب عشان يبانوا على الموبايل واللابتوب */
+var PF={fav:[],ord:[]};try{var pf0=JSON.parse(g('qxPf')||'null');if(pf0&&Array.isArray(pf0.fav))PF={fav:pf0.fav,ord:Array.isArray(pf0.ord)?pf0.ord:[]}}catch(e){}
+function pfSave(){s_('qxPf',JSON.stringify(PF));CALL('qxPrefSet',JSON.stringify(PF)).catch(function(){})}
+function loadPf(){CALL('qxPref').then(function(r){if(r&&Array.isArray(r.fav)){PF={fav:r.fav,ord:Array.isArray(r.ord)?r.ord:[]};s_('qxPf',JSON.stringify(PF));if(window.draw)draw()}}).catch(function(){})}
+function isFav(cd){return PF.fav.indexOf(cd)>-1}
+var FVO=g('qxFvO')=='1';
+function fvPaint(){var L=$q('list');if(!L)return;var cards=[].slice.call(L.querySelectorAll('.co'));
+ cards.forEach(function(el){var cd=el.dataset.code,b=el.querySelector('.qxFv');if(!b){b=document.createElement('button');b.type='button';b.className='qxFv';b.title='المفضلة';b.onclick=function(e){e.stopPropagation();var i=PF.fav.indexOf(cd);if(i>-1)PF.fav.splice(i,1);else PF.fav.push(cd);pfSave();tst(i>-1?'اتشالت من المفضلة':'اتضافت للمفضلة ⭐');if(window.draw)draw()};el.appendChild(b)}
+  var on=isFav(cd);b.classList.toggle('on',on);b.textContent=on?'★':'☆';el.classList.toggle('qxIsFv',on);
+  var h=el.querySelector('.qxDr');if(!h){h=document.createElement('span');h.className='qxDr';h.title='اسحب عشان ترتّب';h.textContent='⠿';el.appendChild(h);drag(h,el)}});
+ /* ترتيبي */
+ if(soV()=='my'){var ord=PF.ord.slice();cards.sort(function(a,b){var x=ord.indexOf(a.dataset.code),y=ord.indexOf(b.dataset.code);return(x<0?1e4:x)-(y<0?1e4:y)})}
+ /* المفضلة فوق */
+ var f=cards.filter(function(e){return e.classList.contains('qxIsFv')}).concat(cards.filter(function(e){return!e.classList.contains('qxIsFv')}));
+ var fr=document.createDocumentFragment();f.forEach(function(e){e.style.display=FVO&&!e.classList.contains('qxIsFv')?'none':'';fr.appendChild(e)});L.appendChild(fr);
+ L.classList.toggle('qxMy',soV()=='my');cards.forEach(function(e){e.draggable=soV()=='my'});fvChip()}
+function fvChip(){var ds=document.querySelector('.dist');if(!ds)return;var o=ds.querySelector('.qxFvC');if(!o){o=document.createElement('button');o.type='button';o.className='qxAll qxFvC';o.onclick=function(){FVO=!FVO;s_('qxFvO',FVO?'1':'0');if(window.draw)draw()};var a=ds.querySelector('.qxAll');ds.insertBefore(o,a?a.nextSibling:ds.firstChild)}
+ o.innerHTML='⭐ المفضلة <b>'+PF.fav.filter(function(c){return window.byCode&&byCode(c)}).length+'</b>';o.classList.toggle('on',FVO)}
+/* ترتيبي بالسحب */
+var so=$q('so');function soV(){return so?so.value:''}
+if(so&&!so.querySelector('[value="my"]')){so.insertAdjacentHTML('beforeend','<option value="my">ترتيبي (اسحب الكروت)</option>');if(g('qxSo')=='my')so.value='my';so.addEventListener('change',function(){s_('qxSo',so.value);if(so.value=='my'){if(!PF.ord.length){PF.ord=[].map.call(document.querySelectorAll('#list .co'),function(e){return e.dataset.code});pfSave()}tst('اسحب أي كارت من علامة ⠿ وحطه مكان ما تحب')}})}
+function drag(h,el){h.addEventListener('pointerdown',function(e){if(soV()!='my'||e.pointerType=='mouse')return;e.preventDefault();e.stopPropagation();var L=$q('list');el.classList.add('qxDrg');
+ function mv(ev){var t=document.elementFromPoint(ev.clientX,ev.clientY);t=t&&t.closest&&t.closest('#list .co');if(!t||t==el)return;var r=t.getBoundingClientRect(),aft=(ev.clientY-r.top)>r.height/2||((ev.clientX-r.left)<r.width/2&&Math.abs(ev.clientY-r.top-r.height/2)<r.height/3);L.insertBefore(el,aft?t.nextSibling:t)}
+ function up(){document.removeEventListener('pointermove',mv);document.removeEventListener('pointerup',up);document.removeEventListener('pointercancel',up);el.classList.remove('qxDrg');
+  var cur=[].map.call(L.querySelectorAll('.co'),function(x){return x.dataset.code});PF.ord=cur.concat(PF.ord.filter(function(c){return cur.indexOf(c)<0}));pfSave()}
+ document.addEventListener('pointermove',mv);document.addEventListener('pointerup',up);document.addEventListener('pointercancel',up)});
+ h.addEventListener('click',function(e){e.stopPropagation();if(soV()!='my'){if(so){so.value='my';so.dispatchEvent(new Event('change'))}if(window.draw)draw()}})}
+/* السحب بالماوس على الكمبيوتر */
+var DG=null,LS=$q('list');if(LS){LS.addEventListener('dragstart',function(e){var c=e.target.closest&&e.target.closest('.co');if(!c||soV()!='my')return;DG=c;c.classList.add('qxDrg');try{e.dataTransfer.effectAllowed='move';e.dataTransfer.setData('text/plain',c.dataset.code)}catch(x){}});
+ LS.addEventListener('dragover',function(e){if(!DG)return;e.preventDefault();var t=e.target.closest&&e.target.closest('.co');if(!t||t==DG)return;var r=t.getBoundingClientRect(),aft=(e.clientY-r.top)>r.height/2;LS.insertBefore(DG,aft?t.nextSibling:t)});
+ LS.addEventListener('drop',function(e){if(DG)e.preventDefault()});
+ LS.addEventListener('dragend',function(){if(!DG)return;DG.classList.remove('qxDrg');DG=null;var cur=[].map.call(LS.querySelectorAll('.co'),function(x){return x.dataset.code});PF.ord=cur.concat(PF.ord.filter(function(c){return cur.indexOf(c)<0}));pfSave()})}
+/* البحث بالصوت: الصفحة اللي فوق (مكتبي على موقعك) هي اللي بتسمع، لأن المتصفح ما بيسمحش بالميكروفون جوه إطار جوجل */
+var cmdB=$q('qxCmd');if(cmdB&&!$q('qxMic')){var mic=document.createElement('button');mic.type='button';mic.id='qxMic';mic.title='دوّر بصوتك';mic.textContent='🎤';cmdB.insertBefore(mic,cmdB.querySelector('kbd'));
+ var SRc=window.SpeechRecognition||window.webkitSpeechRecognition,rec=null,VON=0,VT=null,PH0=Q.placeholder,GH0=window.GH||'https://mahmoud-metwally-accountant.github.io';
+ function vOn(){VON=1;mic.classList.add('on');Q.placeholder='بسمعك… قول مثلاً «افتح المقصف»'}
+ function vOff(){VON=0;mic.classList.remove('on');Q.placeholder=PH0}
+ function vText(t){Q.value=String(t||'').trim();Q.dispatchEvent(new Event('input'));Q.focus()}
+ function vErr(e){vOff();tst(e=='not-allowed'||e=='service-not-allowed'?'اسمح للميكروفون من إعدادات المتصفح وجرب تاني':e=='no-speech'?'ما سمعتش حاجة، جرب تاني':e=='none'?'البحث بالصوت مش متاح في المتصفح ده':'البحث بالصوت وقف، جرب تاني')}
+ function local(){if(!SRc)return vErr('none');rec=new SRc();rec.lang='ar-EG';rec.interimResults=true;vOn();
+  rec.onresult=function(ev){var t='';for(var i=0;i<ev.results.length;i++)t+=ev.results[i][0].transcript;vText(t)};rec.onerror=function(ev){rec=null;vErr(ev.error)};rec.onend=function(){rec=null;if(VON)vOff()};
+  try{rec.start()}catch(x){rec=null;vErr('start')}}
+ window.addEventListener('message',function(e){if(e.origin!==GH0)return;var d=e.data||{};
+  if(d.qf=='voiceA'){clearTimeout(VT);if(!d.ok)vErr('none');else vOn()}else if(d.qf=='voiceT')vText(d.t);else if(d.qf=='voiceE')vErr(d.e);else if(d.qf=='voiceEnd'){if(VON)vOff()}});
+ mic.onclick=function(e){e.stopPropagation();if(rec){rec.stop();return}
+  if(VON){try{window.top.postMessage({qf:'voiceX'},GH0)}catch(x){}vOff();return}
+  if(window.top!==window){try{window.top.postMessage({qf:'voice'},GH0)}catch(x){}VT=setTimeout(local,1200);return}local()}}
+/* صوت الإشعار */
+var SND=g('qxSnd')!='0',AX=null,BN=-1;
+function unlock(){if(AX)return;try{AX=new(window.AudioContext||window.webkitAudioContext)()}catch(e){}}
+document.addEventListener('pointerdown',unlock,{once:true});
+function chime(){if(!SND)return;unlock();if(!AX)return;try{if(AX.state=='suspended')AX.resume();var t=AX.currentTime;[[880,0],[1318.5,.13]].forEach(function(n){var o=AX.createOscillator(),v=AX.createGain();o.type='sine';o.frequency.value=n[0];v.gain.setValueAtTime(0,t+n[1]);v.gain.linearRampToValueAtTime(.22,t+n[1]+.02);v.gain.exponentialRampToValueAtTime(.001,t+n[1]+.45);o.connect(v);v.connect(AX.destination);o.start(t+n[1]);o.stop(t+n[1]+.5)})}catch(e){}}
+function bellWatch(){var e=$q('bellN');if(!e)return setTimeout(bellWatch,1500);BN=parseInt(e.textContent)||0;new MutationObserver(function(){var n=parseInt(e.textContent)||0;if(n>BN)chime();BN=n}).observe(e,{childList:true,characterData:true,subtree:true})}
+bellWatch();
+var thp2=$q('qxTh');if(thp2&&!$q('qxSndB')){var sb=document.createElement('button');sb.id='qxSndB';sb.className='qxOpt';function sbT(){sb.innerHTML='<i>'+(SND?'🔔':'🔕')+'</i>صوت الإشعار: '+(SND?'شغال':'مقفول')}sbT();
+ sb.onclick=function(e){e.stopPropagation();SND=!SND;s_('qxSnd',SND?'1':'0');sbT();if(SND){unlock();chime()}};
+ var pb=document.createElement('button');pb.className='qxOpt';pb.innerHTML='<i>🎬</i>وضع العرض للعميل';pb.onclick=function(e){e.stopPropagation();thp2.classList.remove('on');pres(1)};
+ thp2.appendChild(document.createElement('hr'));thp2.appendChild(sb);thp2.appendChild(pb)}
+/* وضع العرض للعميل: نسخ العرض بس، ومن غير أي بيانات عملاء أو أزرار إدارة */
+var pbar=document.createElement('div');pbar.id='qxPresB';pbar.innerHTML='<span>🎬 وضع العرض للعميل</span><small>بيظهر نسخ العرض بس، ومن غير بيانات عملائك</small><button type="button">رجوع لمكتبي</button>';B.appendChild(pbar);
+pbar.querySelector('button').onclick=function(){pres(0)};
+function pres(on){document.documentElement.classList.toggle('qxPres',!!on);s_('qxPres',on?'1':'0');if(on)window.scrollTo(0,0);presPaint();if(on)tst('اتفتح وضع العرض')}
+function presPaint(){var on=document.documentElement.classList.contains('qxPres'),L=$q('list');if(!L)return;var cards=[].slice.call(L.querySelectorAll('.co')),any=cards.some(function(el){var c=window.byCode&&byCode(el.dataset.code);return c&&isDemo(c)});
+ cards.forEach(function(el){var c=window.byCode&&byCode(el.dataset.code);el.classList.toggle('qxPh',on&&any&&!(c&&isDemo(c)))})}
+if(g('qxPres')=='1')document.documentElement.classList.add('qxPres');
+/* في وضع العرض: الضغط على الكارت يفتح نسخة العرض من البوابة (بشاشة دخول العرض)، مش كأدمن ولا صفحة الإدارة */
+var LP=$q('list');if(LP)LP.addEventListener('click',function(e){if(!document.documentElement.classList.contains('qxPres'))return;var c=e.target.closest('.co');if(!c)return;e.stopPropagation();e.preventDefault();window.open('https://mahmoud-metwally-accountant.github.io/qf/go/?c='+encodeURIComponent(c.dataset.code),'_blank')},true);
+/* ملخص اليوم */
+var dov=document.createElement('div');dov.className='ov';dov.id='qxDayOv';dov.innerHTML='<div class="dl"><h2>📄 ملخص اليوم <button class="x" data-close>×</button></h2><div id="qxDay"></div><div class="qxDayA"><button class="btn pr" id="qxDayP">🖨️ اطبعه أو احفظه ملف</button><button class="btn" id="qxDayS">📤 شاركه</button></div></div>';B.appendChild(dov);
+dov.addEventListener('click',function(e){if(e.target==dov||e.target.closest('[data-close]'))dov.classList.remove('on')});
+function dayTxt(n){return n<0?'خلص من '+(-n)+' يوم':n==0?'بيخلص النهارده':'باقي '+n+' يوم'}
+function dayBuild(){var cs=cos(),td=today(),now=new Date(),n={A:cs.length,O:0,F:0,W:0,L:0,T:0},rows=[],dn=now.toDateString();
+ cs.forEach(function(c){var k=KS(c);if(k=='ON')n.O++;else if(k=='OFF')n.F++;else n.W++;if(window.live&&live(c))n.L++;var a=window.ac&&ac(c)||{};if(a.lg&&new Date(a.lg).toDateString()==dn)n.T++;
+  rows.push('<tr><td>'+E(c.name)+(isDemo(c)?' <small>(نسخة عرض)</small>':'')+'</td><td class="k'+k+'">'+(k=='ON'?'شغالة':k=='OFF'?'موقوفة':'مستنية')+'</td><td>'+(a.lg?E(window.rel?rel(a.lg):''):'—')+'</td><td>'+(a.dt?E(window.rel?rel(a.dt):'')+(a.op?' · '+E(a.op):''):'—')+'</td></tr>')});
+ var tk=TASKS.filter(function(t){return!t.done&&t.due&&t.due<=td}).sort(function(a,b){return a.due<b.due?-1:1}).map(function(t){var c=window.byCode&&byCode(t.code);return'<li><b>'+E(c?c.name:t.code)+':</b> '+E(t.t)+' <small>'+(t.due<td?'متأخرة من '+dShort(t.due):'النهارده')+'</small></li>'});
+ var sp=SUP.filter(function(s){return!s.done}).map(function(s){return'<li><b>'+E(s.co)+':</b> '+E(s.t)+' <small>'+E(s.at)+'</small></li>'});
+ var sb=cs.map(function(c){return{c:c,d:dLeft(c)}}).filter(function(x){return x.d!=null&&x.d<=30}).sort(function(a,b){return a.d-b.d}).map(function(x){return'<li><b>'+E(x.c.name)+':</b> '+dayTxt(x.d)+'</li>'});
+ var dt=now.toLocaleDateString('ar-EG',{weekday:'long',day:'numeric',month:'long',year:'numeric',timeZone:'Asia/Riyadh'});
+ $q('qxDay').innerHTML='<div id="qxDaySh"><div class="qxDH"><div><b>قيد فريد</b><span>مكتب المحاسب محمود متولي</span></div><div><h3>ملخص يوم</h3><span>'+E(dt)+'</span></div></div>'+
+  '<div class="qxDK"><div><b>'+n.A+'</b>حساب شركة</div><div><b>'+n.O+'</b>شغالة</div><div><b>'+n.F+'</b>موقوفة</div><div><b>'+n.T+'</b>اتفتحت النهارده</div><div><b>'+n.L+'</b>شغالة دلوقتي</div></div>'+
+  '<h4>📝 مهام النهارده والمتأخرة</h4>'+(tk.length?'<ul>'+tk.join('')+'</ul>':'<p class="qxNil">مفيش مهام مستنية النهارده.</p>')+
+  '<h4>🛟 طلبات الدعم المفتوحة</h4>'+(sp.length?'<ul>'+sp.join('')+'</ul>':'<p class="qxNil">مفيش طلبات دعم مفتوحة.</p>')+
+  '<h4>📅 اشتراكات قربت تخلص</h4>'+(sb.length?'<ul>'+sb.join('')+'</ul>':'<p class="qxNil">مفيش اشتراك بيخلص خلال ٣٠ يوم.</p>')+
+  '<h4>🏢 حركة الشركات</h4><table><thead><tr><th>الشركة</th><th>الحالة</th><th>آخر دخول</th><th>آخر بيانات</th></tr></thead><tbody>'+rows.join('')+'</tbody></table>'+
+  '<p class="qxDF">إبداع – المحاسب محمود متولي · 0539336110</p></div>';
+ return{dt:dt,n:n,tk:tk.length,sp:sp.length,sb:sb.length}}
+function dayOpen(){dayBuild();dov.classList.add('on')}
+$q('qxDayP').onclick=function(){document.documentElement.classList.add('qxPrt');setTimeout(function(){try{window.print()}catch(e){tst('الطباعة مش متاحة هنا')}setTimeout(function(){document.documentElement.classList.remove('qxPrt')},800)},60)};
+$q('qxDayS').onclick=function(){var s=dayBuild(),t='ملخص يوم '+s.dt+' – قيد فريد\n'+s.n.A+' حساب شركة: '+s.n.O+' شغالة، '+s.n.F+' موقوفة، اتفتح منها النهارده '+s.n.T+'.\nمهام النهارده والمتأخرة: '+s.tk+'\nطلبات دعم مفتوحة: '+s.sp+'\nاشتراكات قربت تخلص: '+s.sb;
+ if(navigator.share)navigator.share({title:'ملخص اليوم',text:t}).catch(function(){});else if(navigator.clipboard)navigator.clipboard.writeText(t).then(function(){tst('اتنسخ الملخص، الصقه في أي مكان')}).catch(function(){tst('المشاركة مش متاحة هنا')});else tst('المشاركة مش متاحة هنا')};
+var hb3=document.querySelector('.hb');if(hb3&&!$q('qxDayBt')){var db=document.createElement('button');db.className='btn';db.id='qxDayBt';db.innerHTML='📄 ملخص اليوم';db.onclick=dayOpen;var cbt=$q('qxCmpBt');hb3.insertBefore(db,cbt?cbt.nextSibling:null)}
+CMD.splice(6,0,['📄','ملخص اليوم','ملخص يومي تقرير طباعة','qxDayBt'],['🎬','وضع العرض للعميل','عرض عميل','qxPresGo']);
+var pg=document.createElement('button');pg.id='qxPresGo';pg.hidden=true;pg.onclick=function(){pres(1)};B.appendChild(pg);
+var d2=window.draw;window.draw=function(){var r=d2.apply(this,arguments);try{fvPaint();presPaint()}catch(e){}return r};window.draw.qx=1;
+loadPf();setTimeout(function(){try{fvPaint();presPaint()}catch(e){}},400);
+/* أي رسم للكروت من أدوات اللوحة نفسها (البحث، الفلتر، الترتيب) يرجّع كل إضافات الشكل */
+var LL=$q('list'),LB=0;function allPaint(){[enh,deco,morn,swc,allChip,emp,lgPaint,tkPaint,fvPaint,presPaint].forEach(function(f){try{f()}catch(e){}})}
+if(LL&&window.MutationObserver){var mo=new MutationObserver(function(){if(LB)return;LB=1;requestAnimationFrame(function(){mo.disconnect();allPaint();mo.observe(LL,{childList:true});LB=0})});mo.observe(LL,{childList:true})}
 enh();try{deco();morn();allChip()}catch(e){}
 })();
