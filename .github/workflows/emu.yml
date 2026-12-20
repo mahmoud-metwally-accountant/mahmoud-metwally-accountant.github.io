@@ -43,6 +43,9 @@ jobs:
             sleep 25
             adb exec-out screencap -p > /tmp/o/field.png || true
             adb shell dumpsys activity activities | grep -E "ResumedActivity" > /tmp/o/top-field.txt 2>&1 || true
+            adb shell am start -W -n com.qaydfarid.office/.MainActivity -a android.intent.action.VIEW -d "https://mahmoud-metwally-accountant.github.io/qf/me/?go=notes" > /tmp/o/gonotes.txt 2>&1 || true
+            sleep 25
+            adb exec-out screencap -p > /tmp/o/gonotes.png || true
             adb shell dumpsys shortcut > /tmp/o/shortcuts-all.txt 2>&1 || true
             grep -E "qaydfarid|shortLabel|go=" /tmp/o/shortcuts-all.txt | head -40 > /tmp/o/shortcuts.txt || true
             adb shell svc wifi disable || true
@@ -65,6 +68,7 @@ jobs:
         if: always()
         run: |
           mkdir -p /tmp/o && cd /tmp/o && grep -E "FATAL|AndroidRuntime|Exception|qaydfarid|browserhelper" logcat.txt | head -200 > crash.txt || true
+          grep -E "Uncaught|chromium.*(Error|error)|CONSOLE" logcat.txt | head -80 > console.txt || true
           git init -q -b apk-emu-out && git add -A
           git -c user.name=qf-bot -c user.email=qf-bot@users.noreply.github.com commit -qm emu
           git push -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${GITHUB_REPOSITORY}.git" apk-emu-out
