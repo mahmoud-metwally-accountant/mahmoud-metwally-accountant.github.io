@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>مكتب قيد فريد – لوحتي</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="مكتب قيد فريد">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#0b1020">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<style>
+html,body{margin:0;height:100%;background:#0b1020;overflow:hidden}
+iframe{position:fixed;inset:0;width:100%;height:100%;border:0;background:#0b1020}
+/* على الآيفون: المكتب يبدأ تحت الساعة والشبكة مش وراهم */
+iframe{top:env(safe-area-inset-top,0px);height:calc(100% - env(safe-area-inset-top,0px))}
+/* على الآيفون: الإطار ما يكبرش عن عرض الشاشة */
+iframe{width:1px;min-width:100%;max-width:100%}
+#ld{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:14px;color:#cbd2e6;font:15px system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;transition:opacity .4s}
+#ld.off{opacity:0;pointer-events:none}
+#ld i{width:34px;height:34px;border-radius:50%;border:3px solid #2a3250;border-top-color:#d9a94a;animation:r 1s linear infinite}
+@keyframes r{to{transform:rotate(360deg)}}
+#pk{position:fixed;inset:0;z-index:9;background:rgba(5,8,16,.72);display:none;align-items:center;justify-content:center;padding:18px}
+#pk.on,#pu.on{display:flex}
+#pu{position:fixed;inset:0;z-index:9;background:rgba(5,8,16,.72);display:none;align-items:center;justify-content:center;padding:18px}
+#pu>div{background:#141b33;color:#eef1fa;border:1px solid #2a3250;border-radius:20px;max-width:380px;width:100%;padding:22px 20px;text-align:center;font:15px/1.8 system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif}
+#pu b{display:block;font-size:18px;margin-bottom:6px}
+#pu button{font:700 16px system-ui,-apple-system,Tahoma,sans-serif;border:0;border-radius:14px;padding:13px 18px;width:100%;margin-top:12px;cursor:pointer}
+#puY{background:linear-gradient(160deg,#F2D48A,#B98A2E);color:#24180A}#puN{background:#232b47;color:#cbd2e6}
+#pk>div{background:#141b33;color:#eef1fa;border:1px solid #2a3250;border-radius:20px;max-width:380px;width:100%;padding:22px 20px;text-align:center;font:15px/1.8 system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif}
+#pk b{display:block;font-size:18px;margin-bottom:6px}
+#pk button{font:700 16px system-ui,-apple-system,Tahoma,sans-serif;border:0;border-radius:14px;padding:13px 18px;width:100%;margin-top:12px;cursor:pointer}
+#pkY{background:linear-gradient(160deg,#F2D48A,#B98A2E);color:#24180A}#pkN{background:#232b47;color:#cbd2e6}
+#pkE{color:#ff9b8a;font-size:13px;min-height:1em}
+
+/* تسهيلات ٢٫٢: قفل البصمة، مفيش نت، تثبيت الآيفون */
+.qs{position:fixed;inset:0;z-index:12;display:none;align-items:center;justify-content:center;padding:18px;background:rgba(5,8,16,.72)}
+.qs.on{display:flex}
+.qs>div{background:#141b33;color:#eef1fa;border:1px solid #2a3250;border-radius:22px;max-width:380px;width:100%;padding:24px 20px;text-align:center;font:15px/1.8 system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif}
+.qs b{display:block;font-size:19px;margin-bottom:6px}
+.qs button{font:700 16px system-ui,-apple-system,Tahoma,sans-serif;border:0;border-radius:14px;padding:13px 18px;width:100%;margin-top:12px;cursor:pointer;background:#232b47;color:#cbd2e6}
+.qs button.y{background:linear-gradient(160deg,#a78bfa,#7c3aed);color:#fff}
+.qs small{display:block;color:#9aa3c0;font-size:13px}
+#lk{z-index:14;background:linear-gradient(160deg,#1b1640,#0b1020 70%)}
+#lk>div{background:transparent;border:0}
+#lkI{width:118px;height:118px;border-radius:50%;margin:10px auto 16px;display:grid;place-items:center;font-size:58px;background:radial-gradient(circle,#2a2160,#141b33);border:2px solid #7c5cff;box-shadow:0 0 0 12px rgba(124,92,255,.15);cursor:pointer;animation:qp 2s ease-in-out infinite}
+@keyframes qp{50%{box-shadow:0 0 0 20px rgba(124,92,255,.06)}}
+#lkA{width:74px;height:74px;border-radius:22px;margin:0 auto 10px;background:linear-gradient(135deg,#8b5cf6,#ec4899);display:grid;place-items:center;color:#fff;font:800 34px system-ui,Tahoma,sans-serif}
+#lkE{color:#ff9b8a;font-size:13px;min-height:1.3em}
+#lkP{background:transparent!important;color:#a78bfa!important;text-decoration:underline;font-weight:400!important;font-size:14px!important}
+#ig ol{text-align:right;margin:10px 0 0;padding:0 22px 0 0}
+#ig li{margin:10px 0;display:flex;gap:10px;align-items:center}
+#ig li svg{flex:none;width:34px;height:34px;background:#232b47;border-radius:10px;padding:6px}
+#ofI{font-size:46px;margin-bottom:4px}
+</style>
+</head>
+<body>
+<div id="ld" class="off"><i></i>بيفتح لوحتك…</div>
+<div id="pk"><div><b>🔔 إشعارات مكتبك</b>هيوصلك على الجهاز ده إشعار بأي دخول أو حركة أو طلب دعم في شركاتك.<div id="pkE"></div><button id="pkY">سماح بالإشعارات</button><button id="pkN">مش دلوقتي</button></div></div>
+<div id="pu" class="pk2"><div><b>🔄 تحديث التطبيق</b>هيفتحلك شاشة التحديث في التطبيق: لو فيه نسخة جديدة بتتنزّل وتتثبّت فوق القديمة، وبياناتك زي ما هي.<button id="puY">دوّر على تحديث</button><button id="puN">إلغاء</button></div></div>
+<div id="lk" class="qs on"><div><div id="lkA">ق</div><b>أهلاً يا أستاذ محمود</b><small>مكتب قيد فريد</small><div id="lkI" title="افتح">👆</div><div style="font-weight:700">المس البصمة أو بص للموبايل</div><small>وتدخل على مكتبك على طول</small><div id="lkE"></div><button id="lkT" class="y">افتح بالبصمة</button><button id="lkP">ادخل باليوزر وكلمة السر بدلها</button></div></div>
+<div id="lq" class="qs"><div><b>👆 الدخول بالبصمة أو الوش</b><span id="lqT">بدل ما تكتب اليوزر وكلمة السر كل مرة، تفتح مكتبك على الجهاز ده بالبصمة أو بوشك.</span><div id="lqE" style="color:#ff9b8a;font-size:13px;min-height:1em"></div><button id="lqY" class="y">شغّل الدخول بالبصمة</button><button id="lqN">مش دلوقتي</button></div></div>
+<div id="of" class="qs"><div><div id="ofI">📡</div><b>مفيش اتصال بالنت</b>مكتبك محتاج نت عشان يجيب آخر الأرقام. أول ما النت يرجع هيفتح لوحده.<button id="ofR" class="y">حاول تاني</button></div></div>
+<div id="ig" class="qs"><div><b>📲 حط مكتبك على الشاشة الرئيسية</b><small>يفتح زي التطبيق بالظبط، وتوصلك الإشعارات.</small><ol>
+<li><svg viewBox="0 0 24 24" fill="none" stroke="#a78bfa" stroke-width="2"><path d="M12 3v12M8 7l4-4 4 4"/><path d="M5 11v9h14v-9"/></svg><span>دوس زرار المشاركة تحت في سفاري</span></li>
+<li><svg viewBox="0 0 24 24" fill="none" stroke="#a78bfa" stroke-width="2"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M12 8v8M8 12h8"/></svg><span>اختار «إضافة إلى الشاشة الرئيسية»</span></li>
+<li><svg viewBox="0 0 24 24" fill="none" stroke="#a78bfa" stroke-width="2"><path d="M5 12l5 5 9-10"/></svg><span>دوس «إضافة» فوق على الشمال</span></li></ol><button id="igY" class="y">فهمت</button><button id="igN">مش دلوقتي</button></div></div>
+<iframe id="f" style="display:none" title="لوحة صاحب البرنامج" allow="clipboard-write; microphone; web-share" referrerpolicy="no-referrer"></iframe>
+
+
+
+</body>
+</html>
