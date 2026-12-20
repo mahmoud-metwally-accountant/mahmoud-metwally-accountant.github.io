@@ -1868,7 +1868,7 @@ function mkNav(){if($q('qaNav'))return;var n=document.createElement('nav');n.id=
  var m=document.createElement('div');m.id='qaMore';m.innerHTML='<div><h4>كل الأدوات</h4><div class="g" id="qaMg"></div><button class="x" id="qaMx">إغلاق</button></div>';document.body.appendChild(m);
  m.addEventListener('click',function(e){if(e.target===m||e.target.id=='qaMx')closeMore()});
  /* العدد على زرار الإشعارات بيمشي مع العدد الأصلي */
- var bn=$q('bellN');if(bn&&window.MutationObserver){var up=function(){$q('qaBn').textContent=bn.textContent||''};up();new MutationObserver(up).observe(bn,{childList:true,characterData:true,subtree:true})}}
+ var bn=$q('bellN');if(bn&&window.MutationObserver){var up=function(){var t=(bn.textContent||'').trim();$q('qaBn').textContent=/^\d+\+?$/.test(t)&&t!=='0'?t:''};up();new MutationObserver(up).observe(bn,{childList:true,characterData:true,subtree:true})}}
 function openMore(){var g=$q('qaMg'),hb=document.querySelector('.hb');if(!g||!hb)return;var bs=[].filter.call(hb.querySelectorAll('button'),function(b){return b.id!=='bell'&&b.style.display!=='none'});
  g.innerHTML=bs.map(function(b,i){return'<button data-i="'+i+'">'+E((b.textContent||'').replace(/\s+/g,' ').trim())+'</button>'}).join('')+'<button data-x="lock">👆 الدخول بالبصمة</button><button data-x="rl">↻ حدّث الصفحة</button>';
  g.onclick=function(e){var t=e.target.closest('button');if(!t)return;closeMore();if(t.getAttribute('data-x')=='lock')return top_({qf:'lock'});if(t.getAttribute('data-x')=='rl')return refresh();var b=bs[+t.getAttribute('data-i')];if(b)b.click()};
@@ -1882,14 +1882,15 @@ function wa(t){var m=String(t||'').match(/جوال\s*([+0-9٠-٩\s-]{8,18})/);if
  if(/^05\d{8}$/.test(p))p='966'+p.slice(1);else if(/^5\d{8}$/.test(p))p='966'+p;else if(/^01\d{9}$/.test(p))p='20'+p.slice(1);return p.length>=10?p:''}
 function enh(){var u=nl();if(!u)return;var o=$q('ovP');var f=$q('qaNf');if(!f){f=document.createElement('div');f.id='qaNf';u.parentNode.insertBefore(f,u);
   f.onclick=function(e){var b=e.target.closest('button');if(b)nf(b.getAttribute('data-f'))}}
- var li=[].slice.call(u.children).filter(function(x){return x.querySelector('b')});
+ var li=[].slice.call(u.querySelectorAll('li')).filter(function(x){return x.querySelector(':scope>span.k')});
  var cnt={all:li.length,s:0,t:0,m:0};li.forEach(function(x){var k=x.querySelector('.k');var c=k&&k.classList.contains('s')?'s':k&&k.classList.contains('t')?'t':'m';x.setAttribute('data-c',c);cnt[c]++});
  f.innerHTML=[['all','الكل'],['s','الدعم'],['m','الحركات'],['t','التنبيهات']].map(function(x){return'<button data-f="'+x[0]+'"'+(NF==x[0]?' class="on"':'')+'>'+x[1]+' '+cnt[x[0]]+'</button>'}).join('');
  li.forEach(function(x){x.style.display=NF=='all'||x.getAttribute('data-c')==NF?'':'none';if(x.querySelector('.qaNa'))return;
-  var co=byNm((x.querySelector('b')||{}).textContent),p=x.querySelector('p'),w=wa(p&&p.textContent),h='';
+  var gh=x.closest('li.qxNg'),co=byNm((x.querySelector(':scope>b')||{}).textContent)||(gh&&byNm(((gh.querySelector('h5 b')||{}).textContent||'').replace(/\d+\s*جديد/,'').trim())),p=x.querySelector('p'),w=wa(p&&p.textContent),h='';
   if(w)h+='<a class="wa" href="https://wa.me/'+w+'" target="_blank" rel="noopener">رد واتساب</a>';
   if(co)h+='<button data-co="'+E(co.code)+'">افتح الشركة</button>';
-  if(h){var d=document.createElement('div');d.className='qaNa';d.innerHTML=h;x.appendChild(d)}})}
+  if(h){var d=document.createElement('div');d.className='qaNa';d.innerHTML=h;x.appendChild(d)}});
+ [].forEach.call(u.querySelectorAll('li.qxNg'),function(g){var any=[].some.call(g.querySelectorAll('li'),function(x){return x.style.display!=='none'&&x.querySelector(':scope>span.k')});g.style.display=any?'':'none'})}
 document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.qaNa [data-co]');if(b){e.preventDefault();openCo(window.byCode(b.getAttribute('data-co')))}},true);
 function watchN(){var u=nl();if(!u||u.__qa||!window.MutationObserver)return;u.__qa=1;new MutationObserver(function(){setTimeout(enh,0)}).observe(u,{childList:true});enh()}
 /* ---- اسحب لتحت عشان تحدّث ---- */
