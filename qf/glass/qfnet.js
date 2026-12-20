@@ -215,7 +215,7 @@
     var v = ''; try { v = LS.getItem('qfn') || ''; } catch (e) { }
     try { google.script.url.getLocation(function (l) { var p = l && l.parameter && l.parameter.net; if (p === '1' || p === '0' || p === 'sim') { try { LS.setItem('qfn', p); } catch (e) { } v = p; } if (v === 'sim') SIM = 1; if (v === '1' || v === 'sim') cb(); }); } catch (e) { if (v === 'sim') SIM = 1; if (v === '1' || v === 'sim') cb(); }
   }
-  function tell(k, x) { try { window.parent.postMessage({ qfn: k, x: x }, '*'); } catch (e) { } }
+  function tell(k, x) { try { window.top.postMessage({ qfn: k, x: x }, '*'); } catch (e) { } }
   function start() { tell('loaded', isDemo()); on(start2); }
   function start2() {
     if (window.QFN_ON) return; window.QFN_ON = 1;
