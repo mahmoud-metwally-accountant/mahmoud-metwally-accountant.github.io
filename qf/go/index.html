@@ -763,6 +763,18 @@
   var ios = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
   var standalone = window.navigator.standalone === true || (window.matchMedia && matchMedia('(display-mode: standalone)').matches);
   if (ios && !standalone && lsg('qf_inst') !== '1') $('inst').style.display = 'flex';
+  /* الآيفون (من أيقونة الشاشة الرئيسية): iOS أحيانًا يحسب ارتفاع الصفحة أقصر من الشاشة بمقدار شريط الساعة، فيبقى شريط فاضي تحت البرنامج.
+     نمد الصفحة لطول الشاشة الحقيقي، ونبلغ البرنامج بمقدار منطقة شريط الرجوع للرئيسية تحت، عشان يحط قائمته فوقها مباشرة */
+  function sab() { var d = document.createElement('div'); d.style.cssText = 'position:fixed;left:0;bottom:0;height:0;padding-bottom:env(safe-area-inset-bottom,0px);visibility:hidden'; document.body.appendChild(d); var v = d.offsetHeight || 0; d.remove(); return v; }
+  function fit() {
+    if (!(ios && standalone)) return;
+    var por = !window.matchMedia || matchMedia('(orientation: portrait)').matches, H = por ? Math.max(screen.width, screen.height) : Math.min(screen.width, screen.height), h = window.innerHeight;
+    var el = [document.documentElement, document.body];
+    if (H - h > 20 && H - h < 140) el.forEach(function (x) { x.style.height = H + 'px'; }); else el.forEach(function (x) { x.style.height = ''; });
+    if (src) try { src.postMessage({ qf: 'sab', v: sab() }, '*'); } catch (x) { }
+  }
+  fit(); window.addEventListener('resize', function () { setTimeout(fit, 120); }); window.addEventListener('orientationchange', function () { setTimeout(fit, 350); });
+  window.addEventListener('message', function (e) { if (goodOrigin(e.origin) && e.data && e.data.qf === 'ready') setTimeout(fit, 50); });
   function closeInst(remember) { $('inst').style.display = 'none'; if (remember) lss('qf_inst', '1'); }
   $('instOk').addEventListener('click', function () { closeInst(false); });
   $('instNo').addEventListener('click', function () { closeInst(true); });
