@@ -5,8 +5,10 @@
 (function () {
   if (window.QFN) return;
   var QFN_ALL_DEFAULT = 0; if (window.QFN_ALL == null) window.QFN_ALL = QFN_ALL_DEFAULT;
+  if (window.QFN_DEMO == null) window.QFN_DEMO = 1; /* شغال في نسخ العرض بس، ومعاه زرار «جرّب من غير نت» */
+  function isDemo() { try { return !!document.getElementById('qfDmBox') || /نسخة (عرض|تجريبية)/.test((document.body.innerText || '').slice(0, 20000)); } catch (e) { return false; } }
   var LS = window.localStorage, KQ = 'qfnQ', KC = 'qfnC', KL = 'qfnL';
-  var SIM = 0, MAN = 0, Q = [], OFF = !navigator.onLine, SYNC = 0, FAM = '', ORIG = null, NOTE = 0;
+  var SIM = 0, MAN = 0, DEMO = 0, Q = [], OFF = !navigator.onLine, SYNC = 0, FAM = '', ORIG = null, NOTE = 0;
   /* الحركات اللي تتحفظ من غير نت (حركات مالية وتشغيلية بس، من غير إعدادات أو مستخدمين أو مسح) */
   var LB = {
     vSave: 'سند', jSave: 'قيد يومية', famPay: 'سداد إخوة', stuAdd: 'تسجيل طالب', nxPay: 'دفعة مقدمة', advPay: 'سلفة موظف',
@@ -175,6 +177,7 @@
   function paint() {
     var w = Q.filter(function (x) { return x.st === 'w'; }).length, bad = Q.length - w;
     var b = document.getElementById('qfnBar'); if (b) b.className = OFF ? 'on' : '';
+    var k = document.getElementById('qfnSim'); if (k) { k.className = DEMO ? 'on' + (SIM ? ' off' : '') : ''; k.textContent = SIM ? '📶 رجّع النت' : '🧪 جرّب من غير نت'; }
     var p = document.getElementById('qfnPill'); if (!p) return;
     p.className = Q.length ? 'on' + (bad ? ' bad' : '') + (SYNC ? ' sy' : '') : '';
     p.innerHTML = '<i>' + (SYNC ? '⟳' : bad ? '!' : '⏳') + '</i>' + (SYNC ? 'بيترفع…' : (w ? w.toLocaleString('ar-EG') + ' ' + (w === 1 ? 'حركة مستنية' : 'حركات مستنية') + ' النت' : '') + (bad ? (w ? ' · ' : '') + bad.toLocaleString('ar-EG') + ' محتاجة مراجعة' : ''));
@@ -193,19 +196,21 @@
   function ui() {
     var st = document.createElement('style'); st.id = 'qfnCss';
     st.textContent = '#qfnBar{position:fixed;top:0;left:0;right:0;z-index:99990;transform:translateY(-110%);transition:transform .3s;background:linear-gradient(90deg,#b45309,#d97706);color:#fff;font:600 13px/1.6 inherit;text-align:center;padding:6px 12px;box-shadow:0 2px 12px #0003}#qfnBar.on{transform:none}' +
-      '#qfnPill{position:fixed;left:14px;bottom:14px;z-index:99991;display:none;align-items:center;gap:8px;padding:9px 15px 9px 12px;border-radius:999px;cursor:pointer;font:600 13px/1.2 inherit;color:#1e293b;background:rgba(255,255,255,.72);backdrop-filter:blur(14px) saturate(160%);-webkit-backdrop-filter:blur(14px) saturate(160%);border:1px solid rgba(255,255,255,.6);box-shadow:0 8px 28px rgba(15,23,42,.18)}#qfnPill.on{display:flex}#qfnPill i{font-style:normal;display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:#f59e0b;color:#fff;font-size:12px}#qfnPill.bad i{background:#dc2626}#qfnPill.sy i{background:#16a34a;animation:qfnSp 1s linear infinite}@keyframes qfnSp{to{transform:rotate(360deg)}}' +
+      '#qfnPill{position:fixed;left:14px;bottom:64px;z-index:99991;display:none;align-items:center;gap:8px;padding:9px 15px 9px 12px;border-radius:999px;cursor:pointer;font:600 13px/1.2 inherit;color:#1e293b;background:rgba(255,255,255,.72);backdrop-filter:blur(14px) saturate(160%);-webkit-backdrop-filter:blur(14px) saturate(160%);border:1px solid rgba(255,255,255,.6);box-shadow:0 8px 28px rgba(15,23,42,.18)}#qfnPill.on{display:flex}#qfnPill i{font-style:normal;display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:#f59e0b;color:#fff;font-size:12px}#qfnPill.bad i{background:#dc2626}#qfnPill.sy i{background:#16a34a;animation:qfnSp 1s linear infinite}@keyframes qfnSp{to{transform:rotate(360deg)}}' +
       'body.dark #qfnPill,body.qfdark #qfnPill{color:#e2e8f0;background:rgba(15,23,42,.7);border-color:rgba(255,255,255,.12)}' +
       '.qfnM{position:fixed;inset:0;z-index:99995;background:rgba(15,23,42,.45);display:grid;place-items:center;padding:16px}.qfnD{direction:rtl;width:min(520px,100%);max-height:85vh;overflow:auto;background:rgba(255,255,255,.92);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-radius:20px;padding:20px;color:#0f172a;box-shadow:0 20px 60px rgba(0,0,0,.3);font:14px/1.8 inherit}.qfnD p{margin:8px 0}.qfnS{color:#64748b;font-size:13px}' +
       '.qfnL{margin:10px 0;display:flex;flex-direction:column;gap:8px}.qfnI{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 12px;border-radius:14px;background:rgba(245,158,11,.1);border:1px solid rgba(245,158,11,.3)}.qfnI.bad{background:rgba(220,38,38,.08);border-color:rgba(220,38,38,.3)}.qfnI small{display:block;color:#64748b;font-size:12px}.qfnI span{display:flex;gap:6px;flex-shrink:0}' +
       '.qfnR{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.qfnB{border:0;border-radius:12px;padding:8px 14px;font:600 13px inherit;cursor:pointer;background:#2563eb;color:#fff}.qfnB.s{background:rgba(100,116,139,.15);color:#334155}' +
+      '#qfnSim{position:fixed;left:14px;bottom:112px;z-index:99991;display:none;border:1px dashed rgba(37,99,235,.5);border-radius:999px;padding:7px 13px;font:600 12px inherit;cursor:pointer;color:#1d4ed8;background:rgba(255,255,255,.75);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}#qfnSim.on{display:block}#qfnSim.off{color:#fff;background:#16a34a;border-color:#16a34a}' +
       '#qfnT{position:fixed;bottom:70px;left:50%;transform:translateX(-50%);z-index:99996;background:#0f172a;color:#fff;padding:10px 16px;border-radius:12px;opacity:0;transition:opacity .3s;pointer-events:none}#qfnT.on{opacity:1}#qfnT.e{background:#b91c1c}';
     document.head.appendChild(st);
     var b = document.createElement('div'); b.id = 'qfnBar'; b.textContent = '📴 مفيش نت دلوقتي. أي حركة هتسجّلها هتتحفظ على الجهاز وتترفع لوحدها أول ما النت يرجع'; document.body.appendChild(b);
+    var k = document.createElement('button'); k.id = 'qfnSim'; k.type = 'button'; k.onclick = function () { if (SIM) { SIM = 0; OFF = false; paint(); toast2('📶 النت رجع (تجربة): الحركات المستنية بتترفع دلوقتي'); LS.setItem(KL, 0); MAN = 1; later(300); } else { SIM = 1; OFF = true; paint(); toast2('📴 فصلنا النت (تجربة): سجّل أي حركة وشوف هتتحفظ إزاي'); } }; document.body.appendChild(k);
     var p = document.createElement('div'); p.id = 'qfnPill'; p.title = 'الحركات المتحفظة على الجهاز'; p.onclick = list; document.body.appendChild(p);
   }
 
   function on(cb) { /* مفتوح للكل لما QFN_ALL=1، أو لنسخة معيّنة بـ ‎?net=1‎ (‎?net=0‎ يقفله) */
-    if (window.QFN_ALL === 1) return cb(); var v = ''; try { v = LS.getItem('qfn') || ''; } catch (e) { }
+    if (window.QFN_ALL === 1) return cb(); if (window.QFN_DEMO === 1 && isDemo()) { DEMO = 1; return cb(); } var v = ''; try { v = LS.getItem('qfn') || ''; } catch (e) { }
     try { google.script.url.getLocation(function (l) { var p = l && l.parameter && l.parameter.net; if (p === '1' || p === '0' || p === 'sim') { try { LS.setItem('qfn', p); } catch (e) { } v = p; } if (v === 'sim') SIM = 1; if (v === '1' || v === 'sim') cb(); }); } catch (e) { if (v === 'sim') SIM = 1; if (v === '1' || v === 'sim') cb(); }
   }
   function start() { on(start2); }
