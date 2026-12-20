@@ -1,10 +1,10 @@
 /* قيد فريد – زرار «دعم فني» جوه كل البرامج
    الطلب بيوصل مكتب قيد فريد (إشعار على التطبيق ونسخة على الإيميل)، وجنبه زرار واتساب مباشر.
-   QFSUP_ALL = 1 → الزرار ظاهر في كل البرامج. 0 → بيظهر بس في نسخ العرض أو مع ‎?sup=1‎ (للتجربة).
+   QFSUP_ALL = 1 → الزرار ظاهر في كل البرامج. 0 → بيظهر بس في نسخ العرض أو مع ‎?sup=1‎ (للتجربة). اتفتح للكل ٢٠ ديسمبر ٢٠٢٦.
    إبداع – المحاسب محمود متولي · 0539336110 */
 (function () {
   if (window.QFSUP) return; window.QFSUP = 1;
-  var ALL = 0;
+  var ALL = 1;
   var REG = 'https://script.google.com/macros/s/AKfycbwSZxS4p-MPSsP04J3RWpGEgFkhi3IpEv22iZPbUmaDapqlfP1uOIfsdff2QnIOYUAO8g/exec';
   var WA = '966539336110', WAS = '0539336110', SITE = 'https://mahmoud-metwally-accountant.github.io';
   var d = document, on = false, last = 0;
@@ -110,6 +110,5 @@
     /* فترة التجربة: بيظهر في نسخ العرض بس (اللي فيها صندوق «نسخة عرض للتجربة») */
     var n = 0, iv = setInterval(function () { if (on || ++n > 60) { clearInterval(iv); return; } if ($('qfDmBox') || /نسخة تجريبية|نسخة عرض للتجربة|نسخة العرض/.test(d.body.innerText || '')) { clearInterval(iv); try { sessionStorage.setItem('qfsup', '1'); } catch (e) { } start(); } }, 1500);
   }
-  try { window.top.postMessage({ qf: 'supLd' }, SITE);  } catch (e) { }
   if (d.body) boot(); else d.addEventListener('DOMContentLoaded', boot);
 })();
