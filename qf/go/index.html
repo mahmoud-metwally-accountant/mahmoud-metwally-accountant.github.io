@@ -717,11 +717,11 @@
   /* تسخين الدليل أول ما الصفحة تفتح، عشان لما العميل يكتب رمزه اسم شركته يظهر على طول */
   regLoad(function (R) { if (R && R.reg && window.fetch) try { fetch(R.reg + '?f=school&p=qfwarm').catch(function () { }); } catch (e) { } });
   function saved() { return { n: lsg('qf_n') || 'قيد فريد', t: lsg('qf_t'), c: lsg('qf_k'), m: 'frame', u: APP }; }
-  if (qc && !qa) { /* رابط فيه رمز الشركة: يفتح البرنامج على طول */
+  if (qc && !qa) { /* رابط فيه رمز الشركة: شاشة البوابة بتظهر الأول والشركة مكتوبة جاهزة، والعميل يدوس «متابعة» (عشان يشوف الدعم الفني والاستشارات) */
     if (norm(lsg('qf_sc')) !== norm(qc)) { APP = ''; IN = false; }
     var FW = { school: 'schools', canteen: 'canteen', travel: 'travel', labor: 'labor', blood: 'blood', club: 'club', assoc: 'assoc' };
     var qk = QF && fOf(QF) && !fOf(QF).x ? QF : '';
-    setField(qk, 1); $('co').value = qc; splash.classList.add('on'); $('spN').textContent = 'قيد فريد'; submit();
+    setField(qk, 1); $('co').value = qc; gate(true); check();
     /* الرابط الظاهر: qf/<المجال>/<رمز الشركة> */
     if (qk && FW[qk] && history.replaceState) try { history.replaceState(null, '', '/qf/' + FW[qk] + '/' + encodeURIComponent(qc)); } catch (e) { }
   }
