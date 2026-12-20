@@ -16,3 +16,10 @@ window.QFG_OFF = 0;
   function watch() { load(); if (!done) new MutationObserver(function (m, o) { load(); if (done) o.disconnect(); }).observe(document.body, { attributes: true, attributeFilter: ['class'] }); }
   if (document.body) watch(); else document.addEventListener('DOMContentLoaded', watch);
 })();
+
+/* زرار «دعم فني»: بيتحمّل في كل البرامج سواء الشكل الزجاجي شغال أو لأ (qfsup.js) */
+(function () {
+  if (window.QFSUP_L) return; window.QFSUP_L = 1;
+  function ld() { var s = document.createElement('script'); s.src = 'https://mahmoud-metwally-accountant.github.io/qf/glass/qfsup.js?t=' + Math.floor(Date.now() / 9e5); document.body.appendChild(s); }
+  if (document.body) ld(); else document.addEventListener('DOMContentLoaded', ld);
+})();
