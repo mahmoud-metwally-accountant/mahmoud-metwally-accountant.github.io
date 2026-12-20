@@ -363,3 +363,77 @@ var LL=$q('list'),LB=0;function allPaint(){[enh,deco,morn,swc,allChip,emp,lgPain
 if(LL&&window.MutationObserver){var mo=new MutationObserver(function(){if(LB)return;LB=1;requestAnimationFrame(function(){mo.disconnect();allPaint();mo.observe(LL,{childList:true});LB=0})});mo.observe(LL,{childList:true})}
 enh();try{deco();morn();allChip()}catch(e){}
 })();
+
+/* ===== تسهيلات الموبايل ٢٫٢: شريط تحت بخمس زراير، آخر الشركات، فلاتر وزراير الإشعارات، اسحب للتحديث، الفتح على حاجة معيّنة ===== */
+(function(){
+if(window.QA2)return;window.QA2=1;
+var GH='https://mahmoud-metwally-accountant.github.io';
+function $q(i){return document.getElementById(i)}
+function E(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return'&#'+c.charCodeAt(0)+';'})}
+function gl(k){try{return localStorage.getItem(k)}catch(e){return null}}function sl(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+function top_(m){try{window.top.postMessage(m,GH)}catch(e){}}
+function cos(){try{return(window.D&&D.companies)||[]}catch(e){return[]}}
+function byNm(n){n=String(n||'').trim();return cos().filter(function(c){return c.name===n||c.code===n})[0]||null}
+function openCo(c){if(!c||typeof window.detail!='function')return;var o=$q('ovP');if(o)o.classList.remove('on');closeMore();window.detail(c)}
+function bell(){var b=$q('bell');if(b)b.click()}
+/* ---- آخر الشركات اللي فتحتها ---- */
+var RC=[];try{RC=JSON.parse(gl('qaRc')||'[]')||[]}catch(e){RC=[]}
+function rec(cd){if(!cd)return;RC=[cd].concat(RC.filter(function(x){return x!==cd})).slice(0,8);sl('qaRc',JSON.stringify(RC));drawRc()}
+function drawRc(){var l=$q('list');if(!l)return;var w=$q('qaRc');if(!w){w=document.createElement('div');w.id='qaRc';l.parentNode.insertBefore(w,l)}
+ var cs=RC.map(function(cd){return typeof window.byCode=='function'?window.byCode(cd):null}).filter(Boolean).slice(0,6);
+ w.innerHTML=cs.length?'<span class="qaRt">آخر اللي فتحته</span>'+cs.map(function(c){return'<button data-qa="'+E(c.code)+'"><i style="background:'+E(c.color||'#7c3aed')+'"></i>'+E(c.name||c.code)+'</button>'}).join(''):''}
+document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('#qaRc [data-qa]');if(b){e.preventDefault();openCo(window.byCode(b.getAttribute('data-qa')))}},true);
+function hook(){if(typeof window.detail=='function'&&!window.detail.__qa){var od=window.detail;window.detail=function(c){try{rec(c&&c.code)}catch(x){}return od.apply(this,arguments)};window.detail.__qa=1}
+ if(typeof window.draw=='function'&&!window.draw.__qa){var dr=window.draw;window.draw=function(){var r=dr.apply(this,arguments);try{drawRc()}catch(x){}return r};window.draw.__qa=1}}
+/* ---- الشريط اللي تحت ---- */
+var NAV=[['h','🏠','الرئيسية'],['c','🏢','الشركات'],['n','🔔','الإشعارات'],['s','🛟','الدعم'],['m','☰','المزيد']];
+function mkNav(){if($q('qaNav'))return;var n=document.createElement('nav');n.id='qaNav';n.innerHTML=NAV.map(function(x){return'<button data-n="'+x[0]+'"'+(x[0]=='h'?' class="on"':'')+'><i>'+x[1]+'</i>'+x[2]+(x[0]=='n'?'<b id="qaBn"></b>':'')+'</button>'}).join('');document.body.appendChild(n);
+ n.onclick=function(e){var b=e.target.closest('button');if(!b)return;var k=b.getAttribute('data-n');[].forEach.call(n.children,function(x){x.classList.toggle('on',x===b&&(k=='h'||k=='c'))});
+  if(k=='h'){closeMore();window.scrollTo({top:0,behavior:'smooth'})}
+  else if(k=='c'){closeMore();if(typeof window.goL=='function')window.goL();else{var l=$q('list');if(l)l.scrollIntoView({behavior:'smooth'})}}
+  else if(k=='n'){closeMore();bell();setTimeout(function(){nf('all')},50)}
+  else if(k=='s'){closeMore();bell();setTimeout(function(){nf('s')},50)}
+  else if(k=='m')openMore()};
+ var m=document.createElement('div');m.id='qaMore';m.innerHTML='<div><h4>كل الأدوات</h4><div class="g" id="qaMg"></div><button class="x" id="qaMx">إغلاق</button></div>';document.body.appendChild(m);
+ m.addEventListener('click',function(e){if(e.target===m||e.target.id=='qaMx')closeMore()});
+ /* العدد على زرار الإشعارات بيمشي مع العدد الأصلي */
+ var bn=$q('bellN');if(bn&&window.MutationObserver){var up=function(){var t=(bn.textContent||'').trim();$q('qaBn').textContent=/^\d+\+?$/.test(t)&&t!=='0'?t:''};up();new MutationObserver(up).observe(bn,{childList:true,characterData:true,subtree:true})}}
+function openMore(){var g=$q('qaMg'),hb=document.querySelector('.hb');if(!g||!hb)return;var bs=[].filter.call(hb.querySelectorAll('button'),function(b){return b.id!=='bell'&&b.style.display!=='none'});
+ g.innerHTML=bs.map(function(b,i){return'<button data-i="'+i+'">'+E((b.textContent||'').replace(/\s+/g,' ').trim())+'</button>'}).join('')+'<button data-x="lock">👆 الدخول بالبصمة</button><button data-x="rl">↻ حدّث الصفحة</button>';
+ g.onclick=function(e){var t=e.target.closest('button');if(!t)return;closeMore();if(t.getAttribute('data-x')=='lock')return top_({qf:'lock'});if(t.getAttribute('data-x')=='rl')return refresh();var b=bs[+t.getAttribute('data-i')];if(b)b.click()};
+ $q('qaMore').classList.add('on')}
+function closeMore(){var m=$q('qaMore');if(m)m.classList.remove('on')}
+/* ---- الإشعارات: فلتر وزراير ---- */
+var NF='all';
+function nf(k){NF=k;enh()}
+function nl(){var o=$q('ovP');return o&&o.querySelector('ul.nl')}
+function wa(t){var m=String(t||'').match(/جوال\s*([+0-9٠-٩\s-]{8,18})/);if(!m)return'';var p=m[1].replace(/[٠-٩]/g,function(d){return'٠١٢٣٤٥٦٧٨٩'.indexOf(d)}).replace(/[^0-9]/g,'');
+ if(/^05\d{8}$/.test(p))p='966'+p.slice(1);else if(/^5\d{8}$/.test(p))p='966'+p;else if(/^01\d{9}$/.test(p))p='20'+p.slice(1);return p.length>=10?p:''}
+function enh(){var u=nl();if(!u)return;var o=$q('ovP');var f=$q('qaNf');if(!f){f=document.createElement('div');f.id='qaNf';u.parentNode.insertBefore(f,u);
+  f.onclick=function(e){var b=e.target.closest('button');if(b)nf(b.getAttribute('data-f'))}}
+ var li=[].slice.call(u.querySelectorAll('li')).filter(function(x){return x.querySelector(':scope>span.k')});
+ var cnt={all:li.length,s:0,t:0,m:0};li.forEach(function(x){var k=x.querySelector('.k');var c=k&&k.classList.contains('s')?'s':k&&k.classList.contains('t')?'t':'m';x.setAttribute('data-c',c);cnt[c]++});
+ f.innerHTML=[['all','الكل'],['s','الدعم'],['m','الحركات'],['t','التنبيهات']].map(function(x){return'<button data-f="'+x[0]+'"'+(NF==x[0]?' class="on"':'')+'>'+x[1]+' '+cnt[x[0]]+'</button>'}).join('');
+ li.forEach(function(x){x.style.display=NF=='all'||x.getAttribute('data-c')==NF?'':'none';if(x.querySelector('.qaNa'))return;
+  var gh=x.closest('li.qxNg'),co=byNm((x.querySelector(':scope>b')||{}).textContent)||(gh&&byNm(((gh.querySelector('h5 b')||{}).textContent||'').replace(/\d+\s*جديد/,'').trim())),p=x.querySelector('p'),w=wa(p&&p.textContent),h='';
+  if(w)h+='<a class="wa" href="https://wa.me/'+w+'" target="_blank" rel="noopener">رد واتساب</a>';
+  if(co)h+='<button data-co="'+E(co.code)+'">افتح الشركة</button>';
+  if(h){var d=document.createElement('div');d.className='qaNa';d.innerHTML=h;x.appendChild(d)}});
+ [].forEach.call(u.querySelectorAll('li.qxNg'),function(g){var any=[].some.call(g.querySelectorAll('li'),function(x){return x.style.display!=='none'&&x.querySelector(':scope>span.k')});g.style.display=any?'':'none'})}
+document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.qaNa [data-co]');if(b){e.preventDefault();openCo(window.byCode(b.getAttribute('data-co')))}},true);
+function watchN(){var u=nl();if(!u||u.__qa||!window.MutationObserver)return;u.__qa=1;new MutationObserver(function(){setTimeout(enh,0)}).observe(u,{childList:true});enh()}
+/* ---- اسحب لتحت عشان تحدّث ---- */
+function refresh(){var p=$q('qaPr');if(p){p.classList.add('go');p.style.transform='translateY(18px)'}
+ var r=null;try{r=typeof window.load=='function'?window.load():null}catch(x){}
+ var end=function(){if(p){p.classList.remove('go');p.style.transform=''}};if(r&&r.then)r.then(end,end);else setTimeout(end,1200)}
+(function(){var y0=null,dy=0,p=null;function busy(){return !!document.querySelector('.ov.on,#qaMore.on')||($q('auth')&&$q('auth').style.display!=='none'&&$q('auth').offsetParent!==null)}
+ document.addEventListener('touchstart',function(e){if(window.scrollY>2||busy()||e.touches.length!==1){y0=null;return}y0=e.touches[0].clientY;dy=0;if(!$q('qaPr')){p=document.createElement('div');p.id='qaPr';p.textContent='↻';document.body.appendChild(p)}},{passive:true});
+ document.addEventListener('touchmove',function(e){if(y0==null)return;dy=e.touches[0].clientY-y0;if(dy<=0){$q('qaPr').style.transform='';return}$q('qaPr').style.transform='translateY('+Math.min(dy*0.5,70)+'px) rotate('+dy*2+'deg)'},{passive:true});
+ document.addEventListener('touchend',function(){if(y0==null)return;y0=null;if(dy>110)refresh();else $q('qaPr').style.transform=''},{passive:true})})();
+/* ---- الصفحة اللي فوق بتقول إحنا جوه التطبيق ولا لأ، وفيه حاجة نفتحها ---- */
+window.addEventListener('message',function(e){if(e.origin!==GH)return;var d=e.data||{};if(d.qf!=='qa')return;
+ if(d.app||d.sa){var r=$q('aR');if(r&&!r.checked&&!gl('qaRmOff')){r.checked=true;try{r.dispatchEvent(new Event('change',{bubbles:true}))}catch(x){}}}
+ var go=String(d.go||'');if(go=='notes')setTimeout(function(){bell();nf('all')},600);else if(go=='sup')setTimeout(function(){bell();nf('s')},600);else if(go=='new')setTimeout(function(){var a=$q('add');if(a)a.click()},600);else if(go=='lock')top_({qf:'lock'})});
+function boot(){hook();mkNav();watchN();drawRc();top_({qf:'qa?'})}
+var tries=0;(function w(){if(document.body&&(document.querySelector('.hb')||tries>40)){boot();var i=setInterval(function(){hook();watchN()},1500);setTimeout(function(){clearInterval(i)},30000)}else{tries++;setTimeout(w,250)}})();
+})();

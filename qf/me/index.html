@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <title>مكتب قيد فريد – لوحتي</title>
 <meta name="robots" content="noindex, nofollow">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="مكتب قيد فريد">
@@ -35,12 +35,39 @@ iframe{width:1px;min-width:100%;max-width:100%}
 #pk button{font:700 16px system-ui,-apple-system,Tahoma,sans-serif;border:0;border-radius:14px;padding:13px 18px;width:100%;margin-top:12px;cursor:pointer}
 #pkY{background:linear-gradient(160deg,#F2D48A,#B98A2E);color:#24180A}#pkN{background:#232b47;color:#cbd2e6}
 #pkE{color:#ff9b8a;font-size:13px;min-height:1em}
+
+/* تسهيلات ٢٫٢: قفل البصمة، مفيش نت، تثبيت الآيفون */
+.qs{position:fixed;inset:0;z-index:12;display:none;align-items:center;justify-content:center;padding:18px;background:rgba(5,8,16,.72)}
+.qs.on{display:flex}
+.qs>div{background:#141b33;color:#eef1fa;border:1px solid #2a3250;border-radius:22px;max-width:380px;width:100%;padding:24px 20px;text-align:center;font:15px/1.8 system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif}
+.qs b{display:block;font-size:19px;margin-bottom:6px}
+.qs button{font:700 16px system-ui,-apple-system,Tahoma,sans-serif;border:0;border-radius:14px;padding:13px 18px;width:100%;margin-top:12px;cursor:pointer;background:#232b47;color:#cbd2e6}
+.qs button.y{background:linear-gradient(160deg,#a78bfa,#7c3aed);color:#fff}
+.qs small{display:block;color:#9aa3c0;font-size:13px}
+#lk{z-index:14;background:linear-gradient(160deg,#1b1640,#0b1020 70%)}
+#lk>div{background:transparent;border:0}
+#lkI{width:118px;height:118px;border-radius:50%;margin:10px auto 16px;display:grid;place-items:center;font-size:58px;background:radial-gradient(circle,#2a2160,#141b33);border:2px solid #7c5cff;box-shadow:0 0 0 12px rgba(124,92,255,.15);cursor:pointer;animation:qp 2s ease-in-out infinite}
+@keyframes qp{50%{box-shadow:0 0 0 20px rgba(124,92,255,.06)}}
+#lkA{width:74px;height:74px;border-radius:22px;margin:0 auto 10px;background:linear-gradient(135deg,#8b5cf6,#ec4899);display:grid;place-items:center;color:#fff;font:800 34px system-ui,Tahoma,sans-serif}
+#lkE{color:#ff9b8a;font-size:13px;min-height:1.3em}
+#lkP{background:transparent!important;color:#a78bfa!important;text-decoration:underline;font-weight:400!important;font-size:14px!important}
+#ig ol{text-align:right;margin:10px 0 0;padding:0 22px 0 0}
+#ig li{margin:10px 0;display:flex;gap:10px;align-items:center}
+#ig li svg{flex:none;width:34px;height:34px;background:#232b47;border-radius:10px;padding:6px}
+#ofI{font-size:46px;margin-bottom:4px}
 </style>
 </head>
 <body>
 <div id="ld"><i></i>بيفتح لوحتك…</div>
 <div id="pk"><div><b>🔔 إشعارات مكتبك</b>هيوصلك على الجهاز ده إشعار بأي دخول أو حركة أو طلب دعم في شركاتك.<div id="pkE"></div><button id="pkY">سماح بالإشعارات</button><button id="pkN">مش دلوقتي</button></div></div>
 <div id="pu" class="pk2"><div><b>🔄 تحديث التطبيق</b>هيفتحلك شاشة التحديث في التطبيق: لو فيه نسخة جديدة بتتنزّل وتتثبّت فوق القديمة، وبياناتك زي ما هي.<button id="puY">دوّر على تحديث</button><button id="puN">إلغاء</button></div></div>
+<div id="lk" class="qs"><div><div id="lkA">ق</div><b>أهلاً يا أستاذ محمود</b><small>مكتب قيد فريد</small><div id="lkI" title="افتح">👆</div><div style="font-weight:700">المس البصمة أو بص للموبايل</div><small>وتدخل على مكتبك على طول</small><div id="lkE"></div><button id="lkT" class="y">افتح بالبصمة</button><button id="lkP">ادخل باليوزر وكلمة السر بدلها</button></div></div>
+<div id="lq" class="qs"><div><b>👆 الدخول بالبصمة أو الوش</b><span id="lqT">بدل ما تكتب اليوزر وكلمة السر كل مرة، تفتح مكتبك على الجهاز ده بالبصمة أو بوشك.</span><div id="lqE" style="color:#ff9b8a;font-size:13px;min-height:1em"></div><button id="lqY" class="y">شغّل الدخول بالبصمة</button><button id="lqN">مش دلوقتي</button></div></div>
+<div id="of" class="qs"><div><div id="ofI">📡</div><b>مفيش اتصال بالنت</b>مكتبك محتاج نت عشان يجيب آخر الأرقام. أول ما النت يرجع هيفتح لوحده.<button id="ofR" class="y">حاول تاني</button></div></div>
+<div id="ig" class="qs"><div><b>📲 حط مكتبك على الشاشة الرئيسية</b><small>يفتح زي التطبيق بالظبط، وتوصلك الإشعارات.</small><ol>
+<li><svg viewBox="0 0 24 24" fill="none" stroke="#a78bfa" stroke-width="2"><path d="M12 3v12M8 7l4-4 4 4"/><path d="M5 11v9h14v-9"/></svg><span>دوس زرار المشاركة تحت في سفاري</span></li>
+<li><svg viewBox="0 0 24 24" fill="none" stroke="#a78bfa" stroke-width="2"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M12 8v8M8 12h8"/></svg><span>اختار «إضافة إلى الشاشة الرئيسية»</span></li>
+<li><svg viewBox="0 0 24 24" fill="none" stroke="#a78bfa" stroke-width="2"><path d="M5 12l5 5 9-10"/></svg><span>دوس «إضافة» فوق على الشمال</span></li></ol><button id="igY" class="y">فهمت</button><button id="igN">مش دلوقتي</button></div></div>
 <iframe id="f" title="لوحة صاحب البرنامج" allow="clipboard-write; microphone; web-share" referrerpolicy="no-referrer"></iframe>
 <script>
 /* الصفحة دي باب بس: الحماية جوه اللوحة نفسها باليوزر والباسورد */
@@ -88,8 +115,54 @@ window.addEventListener('message',function(e){if(!/^https:\/\/[a-z0-9-]+-script\
  else if(d.qf==='badge'&&navigator.setAppBadge){try{d.n>0?navigator.setAppBadge(d.n):navigator.clearAppBadge()}catch(x){}}
  else 
  if(d.qf==='rm?'){var v='';try{v=localStorage.getItem('qfRm')||''}catch(x){}try{e.source.postMessage({qf:'rm',v:v},e.origin)}catch(x){}}
- else if(d.qf==='rmSet'){try{/^[a-f0-9]{64}$/.test(d.v||'')?localStorage.setItem('qfRm',d.v):localStorage.removeItem('qfRm')}catch(x){}}});
-f.src='https://script.google.com/macros/s/AKfycbysEN3ofuLpHtnyUCN65IJzp_2yvcfHuI-MJox-_xx-zXaDKCrKQa0QnfgxfjeCG35a/exec';
+ else if(d.qf==='rmSet'){try{/^[a-f0-9]{64}$/.test(d.v||'')?localStorage.setItem('qfRm',d.v):localStorage.removeItem('qfRm')}catch(x){}if(/^[a-f0-9]{64}$/.test(d.v||''))QA.offer()}
+ else if(d.qf==='qa?')QA.ctx(e.source,e.origin);
+ else if(d.qf==='lock')QA.sheet();
+ else if(d.qf==='reload')location.reload()});
+var FSRC='https://script.google.com/macros/s/AKfycbysEN3ofuLpHtnyUCN65IJzp_2yvcfHuI-MJox-_xx-zXaDKCrKQa0QnfgxfjeCG35a/exec';
+</script>
+<script>/* تسهيلات ٢٫٢: قفل بالبصمة أو الوش، شاشة مفيش نت، شرح تثبيت الآيفون، الفتح على حاجة معيّنة */
+var QA=(function(){
+function $i(i){return document.getElementById(i)}function on(i,v){$i(i).classList[v?'add':'remove']('on')}
+function gl(k){try{return localStorage.getItem(k)}catch(x){return null}}function sl(k,v){try{v==null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(x){}}
+var LK=null;try{LK=JSON.parse(gl('qfLk')||'null')}catch(x){}
+var P=new URLSearchParams(location.search),GO=(P.get('go')||'').replace(/[^a-z]/g,'').slice(0,10);
+var started=false,hid=0;
+function b64(a){a=new Uint8Array(a);var s='';for(var i=0;i<a.length;i++)s+=String.fromCharCode(a[i]);return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
+function unb(t){t=t.replace(/-/g,'+').replace(/_/g,'/');while(t.length%4)t+='=';var r=atob(t),a=new Uint8Array(r.length);for(var i=0;i<r.length;i++)a[i]=r.charCodeAt(i);return a}
+function rnd(n){var a=new Uint8Array(n);crypto.getRandomValues(a);return a}
+function hasRm(){return /^[a-f0-9]{64}$/.test(gl('qfRm')||'')}
+function webCan(){return window.PublicKeyCredential&&PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable?PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable().catch(function(){return false}):Promise.resolve(false)}
+function can(){if(NAT){try{return Promise.resolve(QFApp.bioCan()==='1')}catch(x){return Promise.resolve(false)}}return webCan()}
+var cbBio=null;var _qn=window.qfNative;window.qfNative=function(k,v){if(k==='bio'){var c=cbBio;cbBio=null;if(c)c(v==='ok');return}if(_qn)_qn(k,v)};
+function bio(){if(NAT)return new Promise(function(ok){cbBio=ok;try{QFApp.bio()}catch(x){cbBio=null;ok(false)}});
+ if(!LK||!LK.id)return Promise.resolve(false);
+ return navigator.credentials.get({publicKey:{challenge:rnd(32),allowCredentials:[{type:'public-key',id:unb(LK.id)}],userVerification:'required',timeout:60000}}).then(function(){return true},function(){return false})}
+function start(){if(started)return;started=true;if(!navigator.onLine)on('of',1);f.src=FSRC;
+ setTimeout(function(){if(IOS&&!SA&&!NAT&&!gl('qfIg'))on('ig',1)},2500)}
+function unlock(){$i('lkE').textContent='';bio().then(function(ok){if(ok){on('lk',0);start()}else $i('lkE').textContent='ما اتفتحش. جرّب تاني، أو ادخل باليوزر وكلمة السر.'})}
+$i('lkI').onclick=$i('lkT').onclick=unlock;
+$i('lkP').onclick=function(){sl('qfRm',null);on('lk',0);start()};
+/* أول ما «تذكرني» تشتغل بنعرض البصمة مرة واحدة */
+function offer(){if(LK||gl('qfLkAsk'))return;can().then(function(c){if(c){sl('qfLkAsk','1');sheet()}})}
+function sheet(){$i('lqE').textContent='';if(LK){$i('lqT').textContent='الدخول بالبصمة شغّال على الجهاز ده. لو وقّفته هتدخل باليوزر وكلمة السر أو بـ«تذكرني».';$i('lqY').textContent='وقّف الدخول بالبصمة'}
+ else{$i('lqT').textContent='بدل ما تكتب اليوزر وكلمة السر كل مرة، تفتح مكتبك على الجهاز ده بالبصمة أو بوشك. لازم تكون مختار «تذكرني» وإنت داخل.';$i('lqY').textContent='شغّل الدخول بالبصمة'}on('lq',1)}
+$i('lqN').onclick=function(){on('lq',0)};
+$i('lqY').onclick=function(){var E=$i('lqE');if(LK){LK=null;sl('qfLk',null);on('lq',0);return}
+ can().then(function(c){if(!c){E.textContent='الجهاز ده مفيهوش بصمة أو وش متسجّلين. سجّلهم من إعدادات الموبايل الأول.';return}
+  if(NAT)return bio().then(function(ok){if(!ok){E.textContent='ما اتأكدناش من البصمة، جرّب تاني.';return}LK={m:'app'};sl('qfLk',JSON.stringify(LK));on('lq',0)});
+  return navigator.credentials.create({publicKey:{rp:{name:'مكتب قيد فريد'},user:{id:rnd(16),name:'صاحب المكتب',displayName:'صاحب المكتب'},challenge:rnd(32),pubKeyCredParams:[{type:'public-key',alg:-7},{type:'public-key',alg:-257}],authenticatorSelection:{authenticatorAttachment:'platform',userVerification:'required',residentKey:'discouraged'},timeout:60000,attestation:'none'}})
+   .then(function(cr){LK={m:'web',id:b64(cr.rawId)};sl('qfLk',JSON.stringify(LK));on('lq',0)},function(){E.textContent='ما اتسجّلتش البصمة. جرّب تاني.'})})};
+/* لو قفلت التطبيق وسبته أكتر من ٥ دقايق، يتقفل تاني */
+document.addEventListener('visibilitychange',function(){if(document.hidden){hid=Date.now();return}if(LK&&hasRm()&&started&&hid&&Date.now()-hid>3e5){on('lk',1);setTimeout(unlock,300)}});
+/* النت */
+window.addEventListener('offline',function(){on('of',1)});window.addEventListener('online',function(){if($i('of').classList.contains('on')){on('of',0);if(started)f.src=FSRC}});
+$i('ofR').onclick=function(){if(navigator.onLine){on('of',0);if(started)f.src=FSRC;else start()}};
+$i('igY').onclick=function(){sl('qfIg','1');on('ig',0)};$i('igN').onclick=function(){on('ig',0)};
+/* اللوحة بتسأل: إحنا فين؟ وفيه حاجة نفتحها؟ */
+function ctx(w,o){can().then(function(c){try{w.postMessage({qf:'qa',app:(NAT||APP)?1:0,sa:SA?1:0,ios:IOS?1:0,lock:LK?1:0,lockCan:c?1:0,go:GO},o)}catch(x){}GO=''})}
+if(LK&&hasRm()){on('lk',1);setTimeout(unlock,400)}else start();
+return{offer:offer,sheet:sheet,ctx:ctx}})();
 </script>
 <script>/* البحث بالصوت في مكتبي: الإطار بيطلب، والصفحة دي هي اللي بتسمع وترجّع الكلام */
 window.addEventListener('message',function(e){if(!/^https:\/\/[a-z0-9-]+-script\.googleusercontent\.com$/.test(e.origin))return;var d=e.data||{};if(d.qf!=='voice'&&d.qf!=='voiceX')return;var src=e.source,o=e.origin;function to(m){try{src.postMessage(m,o)}catch(x){}}

@@ -1,5 +1,5 @@
 /* قيد فريد – مكتبك: بيخلي لوحتك تتثبّت كتطبيق، وبيستقبل إشعارات حركة الشركات. إبداع – المحاسب محمود متولي · 0539336110 */
-const V = 'qf-me-v2', SHELL = ['./', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png'];
+const V = 'qf-me-v3', SHELL = ['./', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(V).then(c => c.addAll(SHELL)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(k => Promise.all(k.filter(x => x !== V).map(x => caches.delete(x)))).then(() => self.clients.claim())); });
 self.addEventListener('fetch', e => {
