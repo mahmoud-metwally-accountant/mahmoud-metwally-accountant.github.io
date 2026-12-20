@@ -6,7 +6,7 @@
   if (window.QFN) return;
   var QFN_ALL_DEFAULT = 0; if (window.QFN_ALL == null) window.QFN_ALL = QFN_ALL_DEFAULT;
   var LS = window.localStorage, KQ = 'qfnQ', KC = 'qfnC', KL = 'qfnL';
-  var Q = [], OFF = !navigator.onLine, SYNC = 0, FAM = '', ORIG = null, NOTE = 0;
+  var SIM = 0, MAN = 0, Q = [], OFF = !navigator.onLine, SYNC = 0, FAM = '', ORIG = null, NOTE = 0;
   /* الحركات اللي تتحفظ من غير نت (حركات مالية وتشغيلية بس، من غير إعدادات أو مستخدمين أو مسح) */
   var LB = {
     vSave: 'سند', jSave: 'قيد يومية', famPay: 'سداد إخوة', stuAdd: 'تسجيل طالب', nxPay: 'دفعة مقدمة', advPay: 'سلفة موظف',
@@ -67,7 +67,7 @@
     d.querySelector('#qfnUy').onclick = function () { d.remove(); put(fn, a, 'u'); if (done) done(); };
     d.querySelector('#qfnUn').onclick = function () { d.remove(); };
   }
-  function goOff(v) { if (OFF === v) return; OFF = v; paint(); if (!v) later(800); }
+  function goOff(v) { if (SIM && !v) return; if (OFF === v) return; OFF = v; paint(); if (!v) later(800); }
 
   /* ===== التركيب على كل عيلة ===== */
   function hook() {
@@ -80,7 +80,7 @@
   var LW = null;
   function cWrap(fn, args, ok, rty) {
     var a = [tok()].concat(args || []), w = isW(fn, args || []);
-    if (OFF) { if (w) { put(fn, a); return; } var c = cget(fn, a); if (c !== undefined) { note(); if (ok) ok(c); return; } toast2('📴 مفيش نت دلوقتي، والشاشة دي محتاجة نت', 1); return; }
+    if (OFF && (w || !SIM)) { if (w) { put(fn, a); return; } var c = cget(fn, a); if (c !== undefined) { note(); if (ok) ok(c); return; } toast2('📴 مفيش نت دلوقتي، والشاشة دي محتاجة نت', 1); return; }
     if (w) LW = { f: fn, a: a, t: Date.now() };
     return ORIG.call(this, fn, args, function (x) { if (w) LW = null; else cput(fn, a, x); if (OFF) goOff(false); if (ok) ok(x); }, rty);
   }
@@ -88,7 +88,7 @@
     var a = Array.prototype.slice.call(arguments, 1), self = this;
     var ka = FAM === 'g' ? [fn, a[0] || {}] : [fn].concat(a), fk = FAM === 'g' ? 'api' : fn;
     var w = FAM === 'g' ? isW(fn, []) : isW(fn, a);
-    if (OFF) {
+    if (OFF && (w || !SIM)) {
       if (w) { put(fk, FAM === 'g' ? [fn, tok(), a[0] || {}] : a); return new Promise(function () { }); }
       var c = cget(fk, ka); if (c !== undefined) { note(); return Promise.resolve(c); }
       toast2('📴 مفيش نت دلوقتي، والشاشة دي محتاجة نت', 1); return Promise.reject(new Error('📴 مفيش نت'));
@@ -106,6 +106,7 @@
   function mine() { var l = +(LS.getItem(KL) || 0); if (Date.now() - l < 25000) return false; LS.setItem(KL, Date.now()); return true; }
   var NOSRV = 0;
   function flush() {
+    if (SIM && !MAN) return; MAN = 0;
     ld(); var P = Q.filter(function (x) { return x.st === 'w'; });
     if (SYNC || !P.length || (!navigator.onLine && OFF)) { later(); return; }
     var t = tok(); if (!t) { later(); return; }
@@ -187,7 +188,7 @@
     var d = box(h);
     d.querySelectorAll('[data-rm]').forEach(function (b) { b.onclick = function () { var id = b.getAttribute('data-rm'); if (b.dataset.k !== '1') { b.dataset.k = '1'; b.textContent = 'متأكد؟ امسح'; return; } ld(); Q = Q.filter(function (x) { return x.id !== id; }); sv(); d.remove(); list(); }; });
     d.querySelectorAll('[data-up]').forEach(function (b) { b.onclick = function () { var id = b.getAttribute('data-up'); ld(); Q.forEach(function (x) { if (x.id === id) { x.st = 'w'; x.err = ''; if (x.dup && x.f === 'cnSaleSave' && x.a[1]) x.a[1].again = 1; if (x.dup) x.id = uid(); x.dup = 0; } }); sv(); d.remove(); later(200); }; });
-    var g = d.querySelector('#qfnGo'); if (g) g.onclick = function () { d.remove(); LS.setItem(KL, 0); later(50); };
+    var g = d.querySelector('#qfnGo'); if (g) g.onclick = function () { d.remove(); LS.setItem(KL, 0); MAN = 1; if (SIM) { SIM = 0; OFF = false; paint(); } later(50); };
   }
   function ui() {
     var st = document.createElement('style'); st.id = 'qfnCss';
@@ -205,20 +206,20 @@
 
   function on(cb) { /* مفتوح للكل لما QFN_ALL=1، أو لنسخة معيّنة بـ ‎?net=1‎ (‎?net=0‎ يقفله) */
     if (window.QFN_ALL === 1) return cb(); var v = ''; try { v = LS.getItem('qfn') || ''; } catch (e) { }
-    try { google.script.url.getLocation(function (l) { var p = l && l.parameter && l.parameter.net; if (p === '1' || p === '0') { try { LS.setItem('qfn', p); } catch (e) { } v = p; } if (v === '1') cb(); }); } catch (e) { if (v === '1') cb(); }
+    try { google.script.url.getLocation(function (l) { var p = l && l.parameter && l.parameter.net; if (p === 'sim') { SIM = 1; p = '1'; } if (p === '1' || p === '0') { try { LS.setItem('qfn', p); } catch (e) { } v = p; } if (v === '1') cb(); }); } catch (e) { if (v === '1') cb(); }
   }
   function start() { on(start2); }
   function start2() {
     if (window.QFN_ON) return; window.QFN_ON = 1;
     if (!hook()) return;
-    ld(); ui(); paint();
+    ld(); ui(); if (SIM) { OFF = true; } paint();
     window.addEventListener('online', function () { if (!navigator.onLine) return; ping(); });
     window.addEventListener('offline', function () { goOff(true); });
     window.addEventListener('storage', function (e) { if (e.key === KQ) { ld(); paint(); } });
     setInterval(function () { if (OFF && navigator.onLine) ping(); }, 20000);
     later(4000);
   }
-  function ping() { try { google.script.run.withSuccessHandler(function () { goOff(false); }).withFailureHandler(function (e) { if (!netErr(e)) goOff(false); }).qfNetPing(); } catch (e) { } }
+  function ping() { if (SIM) return; try { google.script.run.withSuccessHandler(function () { goOff(false); }).withFailureHandler(function (e) { if (!netErr(e)) goOff(false); }).qfNetPing(); } catch (e) { } }
   window.QFN = { list: list, flush: function () { LS.setItem(KL, 0); flush(); }, q: function () { ld(); return Q; }, off: function (v) { goOff(!!v); }, v: 1 };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
 })();
