@@ -110,5 +110,6 @@
     /* فترة التجربة: بيظهر في نسخ العرض بس (اللي فيها صندوق «نسخة عرض للتجربة») */
     [800, 2500, 6000].forEach(function (ms) { setTimeout(function () { if (!on && ($('qfDmBox') || /نسخة تجريبية|نسخة عرض للتجربة|نسخة العرض/.test(d.body.innerText || ''))) { try { sessionStorage.setItem('qfsup', '1'); } catch (e) { } start(); } }, ms); });
   }
+  try { window.top.postMessage({ qf: 'supLd' }, SITE); setTimeout(function () { try { window.top.postMessage({ qf: 'supSt', on: on, dm: !!$('qfDmBox'), tx: /نسخة تجريبية/.test(d.body.innerText || ''), b: !!bell() }, SITE); } catch (e) { } }, 7000); } catch (e) { }
   if (d.body) boot(); else d.addEventListener('DOMContentLoaded', boot);
 })();
