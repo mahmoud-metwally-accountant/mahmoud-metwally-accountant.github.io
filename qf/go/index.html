@@ -679,6 +679,7 @@
   window.addEventListener('message', function (e) {
     if (!goodOrigin(e.origin) || !e.data) return; /* الرسالة بتيجي من إطار جوه إطار جوجل، فالتحقق بالأصل */
     var q = e.data.qf;
+    if (q === 'supIn') { try { document.getElementById('sup').style.display = 'none'; } catch (x) { } return; } /* البرنامج فيه زرار «دعم فني» بتاعه، فزرار البوابة يستخبى */
     if (q === 'ready') { src = e.source; hideAll(); chg(IN ? 0 : true); if (PHC) { if (Date.now() - PHC.t < 90000) try { e.source.postMessage({ qf: 'login', u: PHC.u, p: PHC.p }, e.origin); } catch (x) { } PHC = null; } }
     else if (q === 'in') { IN = true; if ($('rm').checked) lss('qf_in', '1'); chg(0); hideAll(); }
     else if (q === 'out') { IN = false; lss('qf_in', ''); chg(true); }
