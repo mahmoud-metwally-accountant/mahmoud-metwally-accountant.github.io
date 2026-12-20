@@ -1,6 +1,6 @@
 /* قيد فريد – زرار «دعم فني» جوه كل البرامج
    الطلب بيوصل مكتب قيد فريد (إشعار على التطبيق ونسخة على الإيميل)، وجنبه زرار واتساب مباشر.
-   QFSUP_ALL = 1 → الزرار ظاهر في كل البرامج. 0 → بيظهر بس مع ‎?sup=1‎ في الرابط (للتجربة).
+   QFSUP_ALL = 1 → الزرار ظاهر في كل البرامج. 0 → بيظهر بس في نسخ العرض أو مع ‎?sup=1‎ (للتجربة).
    إبداع – المحاسب محمود متولي · 0539336110 */
 (function () {
   if (window.QFSUP) return; window.QFSUP = 1;
@@ -107,6 +107,8 @@
     if (ALL === 1 || window.QFSUP_ALL === 1) return start();
     try { if (sessionStorage.getItem('qfsup') === '1') return start(); } catch (e) { }
     try { google.script.url.getLocation(function (l) { if (l && l.parameter && l.parameter.sup === '1') { try { sessionStorage.setItem('qfsup', '1'); } catch (e) { } start(); } }); } catch (e) { }
+    /* فترة التجربة: بيظهر في نسخ العرض بس (اللي فيها صندوق «نسخة عرض للتجربة») */
+    [800, 2500, 6000].forEach(function (ms) { setTimeout(function () { if (!on && $('qfDmBox')) { try { sessionStorage.setItem('qfsup', '1'); } catch (e) { } start(); } }, ms); });
   }
   if (d.body) boot(); else d.addEventListener('DOMContentLoaded', boot);
 })();
