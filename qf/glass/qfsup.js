@@ -108,8 +108,8 @@
     try { if (sessionStorage.getItem('qfsup') === '1') return start(); } catch (e) { }
     try { google.script.url.getLocation(function (l) { if (l && l.parameter && l.parameter.sup === '1') { try { sessionStorage.setItem('qfsup', '1'); } catch (e) { } start(); } }); } catch (e) { }
     /* فترة التجربة: بيظهر في نسخ العرض بس (اللي فيها صندوق «نسخة عرض للتجربة») */
-    [800, 2500, 6000].forEach(function (ms) { setTimeout(function () { if (!on && ($('qfDmBox') || /نسخة تجريبية|نسخة عرض للتجربة|نسخة العرض/.test(d.body.innerText || ''))) { try { sessionStorage.setItem('qfsup', '1'); } catch (e) { } start(); } }, ms); });
+    var n = 0, iv = setInterval(function () { if (on || ++n > 60) { clearInterval(iv); return; } if ($('qfDmBox') || /نسخة تجريبية|نسخة عرض للتجربة|نسخة العرض/.test(d.body.innerText || '')) { clearInterval(iv); try { sessionStorage.setItem('qfsup', '1'); } catch (e) { } start(); } }, 1500);
   }
-  try { window.top.postMessage({ qf: 'supLd' }, SITE); setTimeout(function () { try { window.top.postMessage({ qf: 'supSt', on: on, dm: !!$('qfDmBox'), tx: /نسخة تجريبية/.test(d.body.innerText || ''), b: !!bell() }, SITE); } catch (e) { } }, 7000); } catch (e) { }
+  try { window.top.postMessage({ qf: 'supLd' }, SITE);  } catch (e) { }
   if (d.body) boot(); else d.addEventListener('DOMContentLoaded', boot);
 })();
