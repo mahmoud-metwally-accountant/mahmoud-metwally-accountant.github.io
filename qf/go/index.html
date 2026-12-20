@@ -278,6 +278,7 @@
       <div class="fl">اختر مجال شركتك</div>
       <div class="flds" id="flds"></div>
       <button type="button" class="lnk" id="hasCode">لديّ رمز الشركة</button>
+      <button type="button" class="lnk" id="phBtn">الدخول برقم الهاتف</button>
       </div>
 
       <div id="st3" hidden>
@@ -311,8 +312,26 @@
       <div class="er" id="er" role="alert"></div>
       <button class="go" id="go" type="submit">متابعة ←</button>
       <div class="xs" id="xs"></div>
+      <button type="button" class="lnk" id="phBtn2">الدخول برقم الهاتف بدلًا من الرمز</button>
       </div>
-      <div class="sec"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/></svg>تحفظ البوابة رمز شركتك فقط، أما كلمة المرور فتكتبها في شاشة برنامجك</div>
+
+      <div id="st4" hidden>
+      <div class="fbar"><span class="fb">الدخول برقم الهاتف</span><button type="button" class="lnk" id="phBack">العودة</button></div>
+      <label class="l" for="phN">رقم الهاتف المسجّل في البرنامج</label>
+      <div class="in">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18h2"/></svg>
+        <input id="phN" name="tel" type="tel" inputmode="tel" dir="ltr" autocomplete="tel" placeholder="05xxxxxxxx">
+      </div>
+      <label class="l" for="phP">كلمة المرور</label>
+      <div class="in">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+        <input id="phP" name="password" type="password" autocomplete="current-password" placeholder="كلمة المرور الخاصة ببرنامجك">
+      </div>
+      <div class="chips" id="phL"></div>
+      <div class="er" id="phE" role="alert"></div>
+      <button class="go" id="phGo" type="button">دخول ←</button>
+      </div>
+      <div class="sec"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/></svg>لا تحفظ البوابة كلمة المرور، وتصل مباشرة إلى برنامجك فقط</div>
       <div class="sig"><img class="mi" src="../../av.webp" alt=""><div><b>قيد فريد</b> · إبداع – المحاسب محمود متولي<br>واتساب: <span id="sigWa"></span></div></div>
     </form>
   </div>
@@ -548,7 +567,7 @@
   function fOf(k) { for (var i = 0; i < FL.length; i++) if (FL[i].k === k) return FL[i]; return null; }
   $('flds').innerHTML = FL.map(function (f) { return '<button type="button" class="fd" data-f="' + f.k + '" style="--fc:' + f.c + '"><i>' + svg(f.i) + '</i><b>' + f.n + '</b><small>' + f.s + '</small></button>'; }).join('');
   $('eds').innerHTML = FL.map(function (f) { return '<button type="button" data-f="' + f.k + '">' + f.n + '</button>'; }).join('');
-  function step(n) { $('st1').hidden = n !== 1; $('st2').hidden = n !== 2; $('st3').hidden = n !== 3; }
+  function step(n) { $('st1').hidden = n !== 1; $('st2').hidden = n !== 2; $('st3').hidden = n !== 3; $('st4').hidden = n !== 4; }
   function setField(k, quiet) {
     var F = fOf(k); FLD = F ? k : ''; lss('qf_f', FLD); FD = F ? { n: '', t: F.n, c: F.c } : null;
     [].forEach.call(document.querySelectorAll('#eds button'), function (b) { b.classList.toggle('on', b.getAttribute('data-f') === FLD); });
@@ -660,7 +679,7 @@
   window.addEventListener('message', function (e) {
     if (!goodOrigin(e.origin) || !e.data) return; /* الرسالة بتيجي من إطار جوه إطار جوجل، فالتحقق بالأصل */
     var q = e.data.qf;
-    if (q === 'ready') { src = e.source; hideAll(); chg(IN ? 0 : true); }
+    if (q === 'ready') { src = e.source; hideAll(); chg(IN ? 0 : true); if (PHC) { if (Date.now() - PHC.t < 90000) try { e.source.postMessage({ qf: 'login', u: PHC.u, p: PHC.p }, e.origin); } catch (x) { } PHC = null; } }
     else if (q === 'in') { IN = true; if ($('rm').checked) lss('qf_in', '1'); chg(0); hideAll(); }
     else if (q === 'out') { IN = false; lss('qf_in', ''); chg(true); }
     else if (q === 'reload') load(true);
@@ -696,7 +715,42 @@
       APP = d.u; load(true);
     });
   }
-  $('sf').addEventListener('submit', function (e) { e.preventDefault(); submit(); });
+  $('sf').addEventListener('submit', function (e) { e.preventDefault(); if (!$('st4').hidden) return phGo(); submit(); });
+
+  /* ---------- الدخول برقم الهاتف وكلمة المرور: الدليل بيدوّر على الرقم ويرجّع الشركة، وكلمة المرور بتروح للبرنامج بس ---------- */
+  var PHC = null;
+  function phShow() { step(4); $('phE').textContent = ''; $('phL').innerHTML = ''; setTimeout(function () { try { $('phN').focus({ preventScroll: true }); } catch (e) { } }, 60); }
+  $('phBtn').addEventListener('click', phShow); $('phBtn2').addEventListener('click', phShow);
+  $('phBack').addEventListener('click', function () { $('phP').value = ''; step(1); });
+  function phOpen(d, u, p) {
+    lss('qf_n', d.n); lss('qf_t', d.t || ''); lss('qf_k', d.c || ''); lss('qf_app', ''); lss('qf_sc', '');
+    if (d.u !== APP) { IN = false; lss('qf_in', ''); }
+    PHC = { u: u, p: p, t: Date.now() }; $('phP').value = ''; $('phL').innerHTML = '';
+    APP = d.u; load(true);
+  }
+  function phGo() {
+    var u = $('phN').value.replace(/[٠-٩]/g, function (c) { return '٠١٢٣٤٥٦٧٨٩'.indexOf(c); }).replace(/\D/g, ''), p = $('phP').value;
+    $('phE').textContent = ''; $('phL').innerHTML = '';
+    if (u.length < 8) { $('phE').textContent = 'اكتب رقم هاتفك المسجّل في برنامجك.'; $('phN').focus(); return; }
+    if (!p) { $('phE').textContent = 'اكتب كلمة المرور.'; $('phP').focus(); return; }
+    $('phGo').disabled = true; $('phGo').textContent = 'جارٍ البحث…';
+    var done = function (m) { $('phGo').disabled = false; $('phGo').textContent = 'دخول ←'; if (m) $('phE').textContent = m; };
+    regLoad(function (R) {
+      if (!R || !R.reg) return done('تعذّر البحث الآن. ادخل برمز الشركة، أو حاول بعد قليل.');
+      var ac = window.AbortController ? new AbortController() : null, t = setTimeout(function () { if (ac) ac.abort(); }, 30000);
+      fetch(R.reg + '?ph=' + encodeURIComponent(u), ac ? { signal: ac.signal } : {}).then(function (r) { clearTimeout(t); return r.json(); }).then(function (j) {
+        var L = j && j.ok && j.d;
+        if (j && j.slow) return done('محاولات كثيرة لهذا الرقم. حاول بعد عشر دقائق.');
+        if (!L || !L.length) return done('لا يوجد مستخدم بهذا الرقم. تأكّد من الرقم، أو ادخل برمز الشركة.');
+        done('');
+        if (L.length === 1) return phOpen(L[0], u, p);
+        $('phE').textContent = 'رقمك مسجّل في أكثر من شركة، اختر الشركة:';
+        $('phL').innerHTML = L.map(function (d, i) { return '<div class="chip" role="button" tabindex="0" data-i="' + i + '"><span class="dot" style="background:' + esc(/^#[0-9a-f]{3,6}$/i.test(d.c || '') ? d.c : '#3D4DB5') + '">' + esc((d.n || 'ق').trim().charAt(0)) + '</span><span class="tx"><b>' + esc(d.n) + '</b><small>' + esc(d.t || '') + '</small></span></div>'; }).join('');
+        [].forEach.call($('phL').querySelectorAll('.chip'), function (c) { var f = function () { phOpen(L[+c.getAttribute('data-i')], u, $('phP').value || p); }; c.addEventListener('click', f); c.addEventListener('keydown', function (e) { if (e.key === 'Enter') f(); }); });
+      }).catch(function () { clearTimeout(t); done('تعذّر البحث الآن. تحقّق من الاتصال وحاول مرة أخرى.'); });
+    });
+  }
+  $('phGo').addEventListener('click', phGo);
 
   window.addEventListener('online', function () { if (!ready && APP && !$('gate').classList.contains('on')) load(true); });
   document.addEventListener('visibilitychange', function () {
