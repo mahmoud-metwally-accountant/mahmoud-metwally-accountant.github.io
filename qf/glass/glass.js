@@ -23,3 +23,11 @@ window.QFG_OFF = 0;
   function ld() { var s = document.createElement('script'); s.src = 'https://mahmoud-metwally-accountant.github.io/qf/glass/qfsup.js?t=' + Math.floor(Date.now() / 9e5); document.body.appendChild(s); }
   if (document.body) ld(); else document.addEventListener('DOMContentLoaded', ld);
 })();
+
+/* وضع «من غير نت» (qfnet.js): الحركات بتتحفظ على الجهاز لما النت يفصل وبتترفع لوحدها لما يرجع.
+   مقفول لحد ما QFN_ALL يبقى 1 جوه qfnet.js، أو لنسخة معيّنة بـ ?net=1 */
+(function () {
+  if (window.QFN_L) return; window.QFN_L = 1;
+  function ld() { var s = document.createElement('script'); s.src = 'https://mahmoud-metwally-accountant.github.io/qf/glass/qfnet.js?t=' + Math.floor(Date.now() / 9e5); document.body.appendChild(s); }
+  if (document.body) ld(); else document.addEventListener('DOMContentLoaded', ld);
+})();
