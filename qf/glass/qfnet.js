@@ -3,7 +3,7 @@
    والسيرفر بيمنع تكرارها برقم ثابت لكل حركة. شغال مع عائلات قيد فريد التلاتة:
    (call(fn,..) المدارس والمقصف والسياحة) (gs(fn,args,ok) النادي والجمعية) (call(action,p) الخليج وفرست والعمالة وبنك الدم) */
 (function () {
-  if (window.QFN) return;
+  if (window.QFNET) return;
   var QFN_ALL_DEFAULT = 0; if (window.QFN_ALL == null) window.QFN_ALL = QFN_ALL_DEFAULT;
   if (window.QFN_DEMO == null) window.QFN_DEMO = 1; /* شغال في نسخ العرض بس، ومعاه زرار «جرّب من غير نت» */
   function isDemo() { try { return !!document.getElementById('qfDmBox') || /(نسخة|نسخه)[\s\u00a0]+(عرض|تجريبي)|للتصفح|للتجربة/.test(document.body.innerText || ''); } catch (e) { return false; } }
@@ -229,6 +229,6 @@
     later(4000);
   }
   function ping() { if (SIM) return; try { google.script.run.withSuccessHandler(function () { goOff(false); }).withFailureHandler(function (e) { if (!netErr(e)) goOff(false); }).qfNetPing(); } catch (e) { } }
-  window.QFN = { list: list, flush: function () { LS.setItem(KL, 0); flush(); }, q: function () { ld(); return Q; }, off: function (v) { goOff(!!v); }, v: 1 };
+  window.QFNET = { list: list, flush: function () { LS.setItem(KL, 0); flush(); }, q: function () { ld(); return Q; }, off: function (v) { goOff(!!v); }, v: 1 };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
 })();
