@@ -188,7 +188,7 @@
     var d = box(h);
     d.querySelectorAll('[data-rm]').forEach(function (b) { b.onclick = function () { var id = b.getAttribute('data-rm'); if (b.dataset.k !== '1') { b.dataset.k = '1'; b.textContent = 'متأكد؟ امسح'; return; } ld(); Q = Q.filter(function (x) { return x.id !== id; }); sv(); d.remove(); list(); }; });
     d.querySelectorAll('[data-up]').forEach(function (b) { b.onclick = function () { var id = b.getAttribute('data-up'); ld(); Q.forEach(function (x) { if (x.id === id) { x.st = 'w'; x.err = ''; if (x.dup && x.f === 'cnSaleSave' && x.a[1]) x.a[1].again = 1; if (x.dup) x.id = uid(); x.dup = 0; } }); sv(); d.remove(); later(200); }; });
-    var g = d.querySelector('#qfnGo'); if (g) g.onclick = function () { d.remove(); LS.setItem(KL, 0); MAN = 1; if (SIM) { SIM = 0; OFF = false; paint(); } later(50); };
+    var g = d.querySelector('#qfnGo'); if (g) g.onclick = function () { d.remove(); LS.setItem(KL, 0); MAN = 1; if (SIM) { SIM = 0; OFF = false; try { LS.setItem('qfn', '1'); } catch (e) { } paint(); } later(50); };
   }
   function ui() {
     var st = document.createElement('style'); st.id = 'qfnCss';
@@ -206,7 +206,7 @@
 
   function on(cb) { /* مفتوح للكل لما QFN_ALL=1، أو لنسخة معيّنة بـ ‎?net=1‎ (‎?net=0‎ يقفله) */
     if (window.QFN_ALL === 1) return cb(); var v = ''; try { v = LS.getItem('qfn') || ''; } catch (e) { }
-    try { google.script.url.getLocation(function (l) { var p = l && l.parameter && l.parameter.net; if (p === 'sim') { SIM = 1; p = '1'; } if (p === '1' || p === '0') { try { LS.setItem('qfn', p); } catch (e) { } v = p; } if (v === '1') cb(); }); } catch (e) { if (v === '1') cb(); }
+    try { google.script.url.getLocation(function (l) { var p = l && l.parameter && l.parameter.net; if (p === '1' || p === '0' || p === 'sim') { try { LS.setItem('qfn', p); } catch (e) { } v = p; } if (v === 'sim') SIM = 1; if (v === '1' || v === 'sim') cb(); }); } catch (e) { if (v === 'sim') SIM = 1; if (v === '1' || v === 'sim') cb(); }
   }
   function start() { on(start2); }
   function start2() {
