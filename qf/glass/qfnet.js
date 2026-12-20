@@ -6,7 +6,7 @@
   if (window.QFN) return;
   var QFN_ALL_DEFAULT = 0; if (window.QFN_ALL == null) window.QFN_ALL = QFN_ALL_DEFAULT;
   if (window.QFN_DEMO == null) window.QFN_DEMO = 1; /* شغال في نسخ العرض بس، ومعاه زرار «جرّب من غير نت» */
-  function isDemo() { try { return !!document.getElementById('qfDmBox') || /نسخة (عرض|تجريبية)|نسخة عرض للتجربة/.test(document.body.innerText || ''); } catch (e) { return false; } }
+  function isDemo() { try { return !!document.getElementById('qfDmBox') || /(نسخة|نسخه)[\s\u00a0]+(عرض|تجريبي)|للتصفح|للتجربة/.test(document.body.innerText || ''); } catch (e) { return false; } }
   var LS = window.localStorage, KQ = 'qfnQ', KC = 'qfnC', KL = 'qfnL';
   var SIM = 0, MAN = 0, DEMO = 0, Q = [], OFF = !navigator.onLine, SYNC = 0, FAM = '', ORIG = null, NOTE = 0;
   /* الحركات اللي تتحفظ من غير نت (حركات مالية وتشغيلية بس، من غير إعدادات أو مستخدمين أو مسح) */
@@ -215,10 +215,12 @@
     var v = ''; try { v = LS.getItem('qfn') || ''; } catch (e) { }
     try { google.script.url.getLocation(function (l) { var p = l && l.parameter && l.parameter.net; if (p === '1' || p === '0' || p === 'sim') { try { LS.setItem('qfn', p); } catch (e) { } v = p; } if (v === 'sim') SIM = 1; if (v === '1' || v === 'sim') cb(); }); } catch (e) { if (v === 'sim') SIM = 1; if (v === '1' || v === 'sim') cb(); }
   }
-  function start() { on(start2); }
+  function tell(k, x) { try { window.parent.postMessage({ qfn: k, x: x }, '*'); } catch (e) { } }
+  function start() { tell('loaded', isDemo()); on(start2); }
   function start2() {
     if (window.QFN_ON) return; window.QFN_ON = 1;
-    if (!hook()) return;
+    if (!hook()) { tell('nohook', 0); return; }
+    tell('on', FAM + (DEMO ? ' demo' : '') + (SIM ? ' sim' : ''));
     ld(); ui(); if (SIM) { OFF = true; } paint();
     window.addEventListener('online', function () { if (!navigator.onLine) return; ping(); });
     window.addEventListener('offline', function () { goOff(true); });
