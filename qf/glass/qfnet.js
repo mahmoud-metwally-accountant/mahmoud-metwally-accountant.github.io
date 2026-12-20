@@ -6,7 +6,7 @@
   if (window.QFN) return;
   var QFN_ALL_DEFAULT = 0; if (window.QFN_ALL == null) window.QFN_ALL = QFN_ALL_DEFAULT;
   if (window.QFN_DEMO == null) window.QFN_DEMO = 1; /* شغال في نسخ العرض بس، ومعاه زرار «جرّب من غير نت» */
-  function isDemo() { try { return !!document.getElementById('qfDmBox') || /نسخة (عرض|تجريبية)/.test((document.body.innerText || '').slice(0, 20000)); } catch (e) { return false; } }
+  function isDemo() { try { return !!document.getElementById('qfDmBox') || /نسخة (عرض|تجريبية)|نسخة عرض للتجربة/.test(document.body.innerText || ''); } catch (e) { return false; } }
   var LS = window.localStorage, KQ = 'qfnQ', KC = 'qfnC', KL = 'qfnL';
   var SIM = 0, MAN = 0, DEMO = 0, Q = [], OFF = !navigator.onLine, SYNC = 0, FAM = '', ORIG = null, NOTE = 0;
   /* الحركات اللي تتحفظ من غير نت (حركات مالية وتشغيلية بس، من غير إعدادات أو مستخدمين أو مسح) */
