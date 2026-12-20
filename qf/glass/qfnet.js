@@ -4,7 +4,7 @@
    (call(fn,..) المدارس والمقصف والسياحة) (gs(fn,args,ok) النادي والجمعية) (call(action,p) الخليج وفرست والعمالة وبنك الدم) */
 (function () {
   if (window.QFNET) return;
-  var QFN_ALL_DEFAULT = 0; if (window.QFN_ALL == null) window.QFN_ALL = QFN_ALL_DEFAULT;
+  var QFN_ALL_DEFAULT = 1; if (window.QFN_ALL == null) window.QFN_ALL = QFN_ALL_DEFAULT;
   if (window.QFN_DEMO == null) window.QFN_DEMO = 1; /* شغال في نسخ العرض بس، ومعاه زرار «جرّب من غير نت» */
   function isDemo() { try { return !!document.getElementById('qfDmBox') || /(نسخة|نسخه)[\s\u00a0]+(عرض|تجريبي)|للتصفح|للتجربة/.test(document.body.innerText || ''); } catch (e) { return false; } }
   var LS = window.localStorage, KQ = 'qfnQ', KC = 'qfnC', KL = 'qfnL';
@@ -50,9 +50,10 @@
   function tmp() { return new Date().toLocaleTimeString('ar-EG', { hour: 'numeric', minute: '2-digit' }); }
 
   /* ===== الكاش: آخر نتيجة لكل شاشة، عشان الشاشات تفتح من غير نت ===== */
-  var C = null; function cld() { if (C) return C; try { C = JSON.parse(LS.getItem(KC) || '{}') || {}; } catch (e) { C = {}; } return C; }
+  var C = null; function cld() { if (C) return C; try { C = JSON.parse(LS.getItem(KC) || '{}') || {}; } catch (e) { C = {}; } var bad = 0; Object.keys(C).forEach(function (k) { if (SECRET.test(k) || NOC.test(k.split('|')[0]) || /^api\|\["(login|resume|changePw)/.test(k)) { delete C[k]; bad = 1; } }); if (bad) try { LS.setItem(KC, JSON.stringify(C)); } catch (e) { } return C; }
   function ckey(fn, a) { var t = tok(); try { return fn + '|' + JSON.stringify(a.map(function (x) { return x === t && t ? '' : x; })); } catch (e) { return ''; } }
-  function cput(fn, a, r) { if (/^(login|logout|loginKey|loginRt|tryRt|getLogo|qfNet)/.test(fn)) return; var k = ckey(fn, a); if (!k) return; var j; try { j = JSON.stringify(r); } catch (e) { return; } if (!j || j.length > 250000) return; cld(); C[k] = { t: Date.now(), r: j }; var ks = Object.keys(C).sort(function (x, y) { return C[y].t - C[x].t; }), tot = 0; ks.forEach(function (x) { tot += C[x].r.length; if (tot > 1500000) delete C[x]; }); try { LS.setItem(KC, JSON.stringify(C)); } catch (e) { C = {}; try { LS.removeItem(KC); } catch (x) { } } }
+  var NOC = /^(login|logout|loginKey|loginRt|loginRemember|resume|tryRt|changePw|setPw|myPw|resetPw|pwView|getLogo|qfNet|qfPh|upload)/i, SECRET = /"(pass|password|pw|pwd|newPw|oldPw|pin|otp|code2|secret|token)"\s*:/i;
+  function cput(fn, a, r) { if (NOC.test(fn) || (typeof a[0] === 'string' && NOC.test(a[0]))) return; var k = ckey(fn, a); if (!k || SECRET.test(k)) return; if (!k) return; var j; try { j = JSON.stringify(r); } catch (e) { return; } if (!j || j.length > 250000) return; cld(); C[k] = { t: Date.now(), r: j }; var ks = Object.keys(C).sort(function (x, y) { return C[y].t - C[x].t; }), tot = 0; ks.forEach(function (x) { tot += C[x].r.length; if (tot > 1500000) delete C[x]; }); try { LS.setItem(KC, JSON.stringify(C)); } catch (e) { C = {}; try { LS.removeItem(KC); } catch (x) { } } }
   function cget(fn, a) { var k = ckey(fn, a), o = k && cld()[k]; if (!o) return undefined; try { return JSON.parse(o.r); } catch (e) { return undefined; } }
 
   /* ===== تسجيل الحركة على الجهاز ===== */
@@ -212,7 +213,7 @@
   }
 
   function on(cb) { /* مفتوح للكل لما QFN_ALL=1، أو لنسخة معيّنة بـ ‎?net=1‎ (‎?net=0‎ يقفله) */
-    if (window.QFN_ALL === 1) return cb();
+    if (window.QFN_ALL === 1) { if (window.QFN_DEMO === 1) { var m = 0, iw = setInterval(function () { if (isDemo()) { clearInterval(iw); DEMO = 1; paint(); } else if (++m > 40) clearInterval(iw); }, 500); } return cb(); }
     if (window.QFN_DEMO === 1) { var n = 0, iv = setInterval(function () { if (window.QFN_ON) return clearInterval(iv); if (isDemo()) { clearInterval(iv); DEMO = 1; cb(); } else if (++n > 40) clearInterval(iv); }, 500); if (isDemo()) { clearInterval(iv); DEMO = 1; return cb(); } }
     var v = ''; try { v = LS.getItem('qfn') || ''; } catch (e) { }
     try { google.script.url.getLocation(function (l) { var p = l && l.parameter && l.parameter.net; if (p === '1' || p === '0' || p === 'sim') { try { LS.setItem('qfn', p); } catch (e) { } v = p; } if (v === 'sim') SIM = 1; if (v === '1' || v === 'sim') cb(); }); } catch (e) { if (v === 'sim') SIM = 1; if (v === '1' || v === 'sim') cb(); }
@@ -223,7 +224,7 @@
     if (window.QFN_ON) return; window.QFN_ON = 1;
     if (!hook()) { tell('nohook', 0); return; }
     tell('on', FAM + (DEMO ? ' demo' : '') + (SIM ? ' sim' : ''));
-    ld(); ui(); if (SIM) { OFF = true; } paint();
+    cld(); ld(); ui(); if (SIM) { OFF = true; } paint();
     window.addEventListener('online', function () { if (!navigator.onLine) return; ping(); });
     window.addEventListener('offline', function () { goOff(true); });
     window.addEventListener('storage', function (e) { if (e.key === KQ) { ld(); paint(); } });
