@@ -601,7 +601,7 @@
       if (d && d.wrong) $('hint').textContent = 'هذا الرمز غير مسجّل في هذا المجال. تأكّد من اختيار مجال شركتك الصحيح.';
       $('hint').style.display = d && !d.many && !d.wrong ? 'none' : ''; cb && cb(d); });
   }
-  $('co').addEventListener('input', function () { $('er').textContent = ''; clearTimeout(tmr); show(null); tmr = setTimeout(check, 350); });
+  $('co').addEventListener('input', function () { $('er').textContent = ''; clearTimeout(tmr); show(null); tmr = setTimeout(check, 200); });
 
   /* ---------- فتح البرنامج جوه البوابة ---------- */
   var qs = location.search;
@@ -714,6 +714,8 @@
 
   /* البداية */
   chips();
+  /* تسخين الدليل أول ما الصفحة تفتح، عشان لما العميل يكتب رمزه اسم شركته يظهر على طول */
+  regLoad(function (R) { if (R && R.reg && window.fetch) try { fetch(R.reg + '?f=school&p=qfwarm').catch(function () { }); } catch (e) { } });
   function saved() { return { n: lsg('qf_n') || 'قيد فريد', t: lsg('qf_t'), c: lsg('qf_k'), m: 'frame', u: APP }; }
   if (qc && !qa) { /* رابط فيه رمز الشركة: يفتح البرنامج على طول */
     if (norm(lsg('qf_sc')) !== norm(qc)) { APP = ''; IN = false; }
@@ -725,10 +727,9 @@
   }
   else if (QF && fOf(QF) && !APP) { gate(); toField(QF); } /* رابط مجال زي /qf/schools */
   else if (APP && /[?&](gate|change)=1/.test(qs)) gate(); /* رابط يفتح شاشة البوابة نفسها حتى لو فيه شركة محفوظة */
-  else if (APP) { /* آخر شركة اتفتحت على الجهاز ده */
-    setField(lsg('qf_f'), 1); $('co').value = lsg('qf_sc') || APP; show(saved()); load(true);
-    if (lsg('qf_sc') && history.replaceState) { var np0 = newPath(lsg('qf_t'), lsg('qf_sc')); if (np0) try { history.replaceState(null, '', np0); } catch (e) { } }
-    if (lsg('qf_sc')) find(lsg('qf_sc'), lsg('qf_f'), function (d) { if (d && d.off) { leave(); $('er').textContent = 'برنامج «' + d.n + '» موقوف حاليًا. يُرجى التواصل مع إدارة شركتك.'; } });
+  else if (APP) { /* آخر شركة اتفتحت على الجهاز ده: شاشة البوابة بتظهر كل مرة، والشركة مكتوبة جاهزة، والعميل يدوس «متابعة» */
+    if (lsg('qf_sc')) { setField(lsg('qf_f'), 1); $('co').value = lsg('qf_sc'); gate(true); check(); }
+    else { setField(lsg('qf_f'), 1); $('co').value = APP; show(saved()); load(true); } /* شركة محفوظة من رابط قديم من غير رمز */
   }
   else gate();
 })();
