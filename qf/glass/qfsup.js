@@ -18,7 +18,7 @@
   }
   function user() { return (tx($('uName')) || tx($('meName')) || tx($('uN'))).slice(0, 40); }
 
-  var css = '#qfSupB{position:relative}#qfSupB .qsl{margin-inline-start:4px;font-weight:700}' +
+  var css = 'html body #qfSupB{position:relative;display:inline-flex!important;align-items:center;justify-content:center;gap:5px;width:auto!important;min-width:0;height:34px;padding:0 12px!important;margin:0 3px;border-radius:999px!important;border:1px solid rgba(255,255,255,.55)!important;background:linear-gradient(135deg,var(--qa,var(--p,#3D4DB5)),var(--qb,var(--p2,#6a5acd)))!important;color:#fff!important;font:800 12.5px/1 inherit!important;font-family:inherit!important;cursor:pointer;-webkit-mask:none!important;mask:none!important;box-shadow:0 6px 16px -8px rgba(20,24,60,.6);text-indent:0!important;overflow:visible!important;flex:0 0 auto}html body #qfSupB:before,html body #qfSupB:after{display:none!important;content:none!important}#qfSupB .qsi{font-size:15px;line-height:1}#qfSupB .qsl{font-weight:800;white-space:nowrap}' +
     '#qfSupF{position:fixed;z-index:9998;bottom:calc(env(safe-area-inset-bottom,0px) + 14px);left:14px;display:inline-flex;align-items:center;gap:6px;border:1px solid rgba(255,255,255,.5);border-radius:999px;padding:9px 14px;font:700 13px/1 inherit;font-family:inherit;color:#fff;cursor:pointer;background:linear-gradient(135deg,var(--qa,var(--p,#3D4DB5)),var(--qb,var(--p2,#6a5acd)));box-shadow:0 10px 26px -12px rgba(20,24,60,.55);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}' +
     '#qfSupM{position:fixed;inset:0;z-index:9999;display:none;align-items:center;justify-content:center;padding:16px;background:rgba(10,12,30,.42);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);font-family:inherit}' +
     '#qfSupM.on{display:flex}#qfSupM *{box-sizing:border-box;font-family:inherit}' +
@@ -37,7 +37,7 @@
     '#qfSupM .sd[disabled]{opacity:.6;cursor:default}#qfSupM .x{position:absolute;top:10px;left:12px;border:0;background:none;font-size:20px;cursor:pointer;color:inherit;opacity:.6}' +
     '#qfSupM .ok{display:none;text-align:center;padding:10px 4px}#qfSupM .ok b{display:block;font-size:40px;margin-bottom:6px}#qfSupM.sent .ok{display:block}#qfSupM.sent .fm{display:none}' +
     '#qfSupM .ft{margin-top:12px;font-size:11.5px;opacity:.6;text-align:center}' +
-    '@media(max-width:760px){#qfSupB .qsl{display:none}#qfSupF .qsl{display:none}#qfSupF{padding:10px 12px;bottom:calc(env(safe-area-inset-bottom,0px) + 76px)}}';
+    '@media(max-width:760px){html body #qfSupB{padding:0 9px!important;height:32px}#qfSupB .qsl{display:none}#qfSupF .qsl{display:none}#qfSupF{padding:10px 12px;bottom:calc(env(safe-area-inset-bottom,0px) + 76px)}}';
 
   function build() {
     if ($('qfSupM')) return;
@@ -89,7 +89,7 @@
       if (!x || x.parentNode !== b.parentNode) {
         if (x) x.remove();
         x = d.createElement('button'); x.id = 'qfSupB'; x.type = 'button'; x.title = 'الدعم الفني'; x.setAttribute('aria-label', 'الدعم الفني');
-        x.className = b.className || 'btn s sm'; x.innerHTML = '🛟<span class="qsl">دعم فني</span>';
+        x.innerHTML = '<span class="qsi">🛟</span><span class="qsl">دعم فني</span>';
         x.addEventListener('click', open); b.parentNode.insertBefore(x, b);
       }
     }
