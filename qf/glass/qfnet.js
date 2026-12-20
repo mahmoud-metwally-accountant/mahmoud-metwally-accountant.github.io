@@ -40,9 +40,10 @@
   }
   function lbl(it) {
     var fn = it.f === 'tvApi' || it.f === 'api' ? it.a[0] : it.f, o = null;
-    it.a.forEach(function (x) { if (x && typeof x === 'object' && !x.__qfT && !o) o = x; }); if (o && o.rec && typeof o.rec === 'object') o = o.rec;
+    it.a.forEach(function (x) { if (x && typeof x === 'object' && !x.__qfT && !o) o = x; }); var en = o && o.entity && { reps: 'مندوب', employers: 'صاحب عمل', orders: 'طلب', workers: 'عامل', clients: 'عميل', sup: 'مورد', donors: 'متبرع' }[o.entity]; if (o && o.rec && typeof o.rec === 'object') o = o.rec;
     var s = LB[fn] || (it.f === 'tvApi' ? 'حركة سياحة' : 'حركة');
     if (fn === 'vSave') s = it.a[1] === 'pay' ? 'سند صرف' : 'سند قبض';
+    if (en) s = s + ' ' + en;
     if (o) { var am = o.amt || o.tot || o.total || o.amount || o.cash || 0; if (o.lines && o.lines.length && !am) am = o.lines.reduce(function (t, l) { return t + (Number(l.dr) || 0) + (Number(l.q) || 0) * (Number(l.p) || 0); }, 0); if (Number(am)) s += ' · ' + Number(am).toLocaleString('ar-EG', { maximumFractionDigits: 2 }); var n = o.party || o.n || o.name || o.desc || o.sup || ''; if (n) s += ' · ' + String(n).slice(0, 30); }
     return s;
   }
@@ -142,7 +143,8 @@
       var u = who(); if (it.u && u && it.u !== u) { upd(it, function (i) { Q[i].st = 'h'; Q[i].err = 'سجّلها ' + it.u + '، وهتترفع لما يدخل هو'; }); return nx(); }
       var a = it.a.map(function (x) { return x && x.__qfT ? t : x; });
       LS.setItem(KL, Date.now());
-      if (NOSRV) return direct(it, a);
+      if (!NOSRV && typeof google.script.run.qfNetSync !== 'function') NOSRV = 1;
+      if (NOSRV) { try { return direct(it, a); } catch (e) { return bad(it, String(e && e.message || e)); } }
       google.script.run.withSuccessHandler(function (r) { okd(it, r); }).withFailureHandler(function (e) {
         var m = String((e && e.message) || e || '');
         if (netErr(e)) { goOff(true); return fin(); }
@@ -228,7 +230,7 @@
     setInterval(function () { if (OFF && navigator.onLine) ping(); }, 20000);
     later(4000);
   }
-  function ping() { if (SIM) return; try { google.script.run.withSuccessHandler(function () { goOff(false); }).withFailureHandler(function (e) { if (!netErr(e)) goOff(false); }).qfNetPing(); } catch (e) { } }
+  function ping() { if (SIM) return; if (typeof google.script.run.qfNetPing !== 'function') { if (navigator.onLine) goOff(false); return; } try { google.script.run.withSuccessHandler(function () { goOff(false); }).withFailureHandler(function (e) { if (!netErr(e)) goOff(false); }).qfNetPing(); } catch (e) { } }
   window.QFNET = { list: list, flush: function () { LS.setItem(KL, 0); flush(); }, q: function () { ld(); return Q; }, off: function (v) { goOff(!!v); }, v: 1 };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
 })();
