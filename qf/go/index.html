@@ -17,11 +17,17 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap">
+<script>if (window.navigator.standalone === true) document.documentElement.classList.add('qf-sa');</script>
 <style>
   :root { --a: #3D4DB5; --b: #A877E6; --d: #1B1F4B; --ink: #1d1f36; --mut: #626783; --line: #dfe2f0; --ok: #1f7a4d; --er: #c0263b; --ac: #3D4DB5; }
   * { box-sizing: border-box; }
   html, body { margin: 0; height: 100%; overflow: hidden; font-family: Cairo, -apple-system, "SF Arabic", "Geeza Pro", Tahoma, sans-serif; -webkit-text-size-adjust: 100%; background: var(--d); }
   body { position: fixed; inset: 0; }
+  /* الآيفون من أيقونة الشاشة الرئيسية: iOS يفتح الصفحة أقصر من الشاشة بمقدار شريط الساعة، ولا يكمّلها إلا إذا كان ارتفاع الصفحة 100vh ثابتًا */
+  html.qf-sa, html.qf-sa body { height: 100vh; }
+  html.qf-sa body { position: relative; inset: auto; }
+  html.qf-sa.qf-short, html.qf-sa.qf-short body { height: 100%; }
+  html.qf-own #chg.mini { display: none; }
   #top { position: absolute; top: 0; left: 0; right: 0; height: env(safe-area-inset-top, 0px); background: linear-gradient(90deg, var(--b), var(--a)); z-index: 3; }
   #app { position: absolute; top: env(safe-area-inset-top, 0px); left: 0; right: 0; bottom: 0; border: 0; width: 100%; height: calc(100% - env(safe-area-inset-top, 0px)); background: #fff; display: block; }
 
@@ -666,7 +672,7 @@
     $('go').disabled = false; $('go').textContent = 'متابعة ←'; chg(false);
   }
   function load(withSplash) {
-    ready = false; src = null; clearTimeout(timer);
+    ready = false; src = null; clearTimeout(timer); BAR = ''; document.documentElement.style.background = ''; document.documentElement.classList.remove('qf-own');
     $('spin').style.display = ''; $('wait').style.display = ''; $('msg').style.display = 'none';
     $('spN').textContent = lsg('qf_n') || 'قيد فريد';
     chg(false); if (withSplash) { $('gate').classList.remove('on'); splash.classList.add('on'); splash.classList.remove('hide'); }
@@ -684,9 +690,12 @@
     else if (q === 'in') { IN = true; if ($('rm').checked) lss('qf_in', '1'); chg(0); hideAll(); }
     else if (q === 'out') { IN = false; lss('qf_in', ''); chg(true); }
     else if (q === 'reload') load(true);
+    else if (q === 'bar') { var bc = String(e.data.c || ''); BAR = /^rgb\(\d{1,3}, ?\d{1,3}, ?\d{1,3}\)$/.test(bc) ? bc : ''; if (ios && standalone) document.documentElement.style.background = BAR; }
+    else if (q === 'own') document.documentElement.classList.add('qf-own'); /* البرنامج فيه «تغيير الشركة» في قائمته، فالزر العائم يستخبى */
+    else if (q === 'leave') leave();
   });
   frame.addEventListener('load', function () { if (frame.getAttribute('src')) setTimeout(function () { if (!ready && frame.getAttribute('src')) { hideAll(); chg(IN ? 0 : true); } }, 6000); });
-  function leave() { clearTimeout(timer); frame.removeAttribute('src'); frame.dataset.app = ''; APP = ''; IN = false; ['qf_app', 'qf_in', 'qf_sc'].forEach(function (k) { lss(k, ''); }); gate(); }
+  function leave() { clearTimeout(timer); frame.removeAttribute('src'); frame.dataset.app = ''; APP = ''; IN = false; BAR = ''; document.documentElement.style.background = ''; document.documentElement.classList.remove('qf-own'); ['qf_app', 'qf_in', 'qf_sc'].forEach(function (k) { lss(k, ''); }); gate(); }
 
   $('retry').addEventListener('click', function () { load(true); });
   $('direct').addEventListener('click', function () { if (APP) location.href = APP; });
@@ -766,13 +775,16 @@
   /* الآيفون (من أيقونة الشاشة الرئيسية): iOS أحيانًا يحسب ارتفاع الصفحة أقصر من الشاشة بمقدار شريط الساعة، فيبقى شريط فاضي تحت البرنامج.
      نمد الصفحة لطول الشاشة الحقيقي، ونبلغ البرنامج بمقدار منطقة شريط الرجوع للرئيسية تحت، عشان يحط قائمته فوقها مباشرة */
   function sab() { var d = document.createElement('div'); d.style.cssText = 'position:fixed;left:0;bottom:0;height:0;padding-bottom:env(safe-area-inset-bottom,0px);visibility:hidden'; document.body.appendChild(d); var v = d.offsetHeight || 0; d.remove(); return v; }
+  var T0 = Date.now(), BAR = '';
   function fit() {
     if (!(ios && standalone)) return;
-    var por = !window.matchMedia || matchMedia('(orientation: portrait)').matches, H = por ? Math.max(screen.width, screen.height) : Math.min(screen.width, screen.height), h = window.innerHeight;
-    var el = [document.documentElement, document.body];
-    if (H - h > 20 && H - h < 140) el.forEach(function (x) { x.style.height = H + 'px'; }); else el.forEach(function (x) { x.style.height = ''; });
-    if (src) try { src.postMessage({ qf: 'sab', v: sab() }, '*'); } catch (x) { }
+    var por = !window.matchMedia || matchMedia('(orientation: portrait)').matches, H = por ? Math.max(screen.width, screen.height) : Math.min(screen.width, screen.height), gap = H - window.innerHeight, D = document.documentElement;
+    /* ارتفاع الصفحة 100vh ثابت (في الـ CSS). لو iOS ما كمّلش الشاشة بعد ثانيتين: نرجع للارتفاع الظاهر، ولون الشريط الباقي يبقى نفس لون القائمة السفلية للبرنامج */
+    var sh = gap > 20 && gap < 140 && Date.now() - T0 > 2000; if (gap <= 20) sh = false;
+    D.classList.toggle('qf-short', sh); D.style.background = BAR || '';
+    if (src) try { src.postMessage({ qf: 'sab', v: sh ? 0 : sab(), own: 1 }, '*'); } catch (x) { }
   }
+  setTimeout(fit, 2200);
   fit(); window.addEventListener('resize', function () { setTimeout(fit, 120); }); window.addEventListener('orientationchange', function () { setTimeout(fit, 350); });
   window.addEventListener('message', function (e) { if (goodOrigin(e.origin) && e.data && e.data.qf === 'ready') setTimeout(fit, 50); });
   function closeInst(remember) { $('inst').style.display = 'none'; if (remember) lss('qf_inst', '1'); }
