@@ -2,10 +2,10 @@
    MODE: 0 = مقفولة، 1 = الرموز المذكورة في DEMO فقط (نسخ العرض وما وافق عليه المالك)، 2 = كل البرامج. OFF = رموز شركات تُستثنى.
    يُولَّد من ui/build.py فلا يُعدَّل يدويًا. */
 (function () {
-  if (window.QFUI) return; var MODE = window.QFUI_MODE == null ? 0 : window.QFUI_MODE, OFF = [], DEMO = ['canteen-demo', '101', 'labor-demo', 'canteen', 'aladdin'];
+  if (window.QFUI) return; var MODE = window.QFUI_MODE == null ? 0 : window.QFUI_MODE, OFF = ['first'], DEMO = ['canteen-demo', '101', 'labor-demo', 'canteen', 'aladdin', 'gulf', 'club', 'jameya', '102'];
   if (!MODE) return;
   var id = ''; [].some.call(document.scripts, function (s) { if (s.src) return false; var m = /\/qf\/(?!go|glass|office|me)[\w-]+\/([\w-]+)"/.exec(s.textContent.slice(0, 400)); if (m) id = m[1]; return !!m; });
-  if (OFF.indexOf(id) >= 0 || (MODE === 1 && DEMO.indexOf(id) < 0)) return;
+  if (!id || OFF.indexOf(id) >= 0 || (MODE === 1 && DEMO.indexOf(id) < 0)) return;
   var Q = window.QFUI = { v: 1, id: id, err: [] };
   function css(i, t) { if (document.getElementById(i)) return false; var s = document.createElement('style'); s.id = i; s.textContent = t; document.head.appendChild(s); return true; }
   function run(i, c, J) { if (!css(i, c)) return; J.forEach(function (f) { try { f(); } catch (e) { Q.err.push(i + ': ' + e.message); } }); }
