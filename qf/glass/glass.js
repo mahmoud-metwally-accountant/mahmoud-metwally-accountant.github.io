@@ -31,3 +31,12 @@ window.QFG_OFF = 0;
   function ld() { var s = document.createElement('script'); s.src = 'https://mahmoud-metwally-accountant.github.io/qf/glass/qfnet.js?t=' + Math.floor(Date.now() / 9e5); document.body.appendChild(s); }
   if (document.body) ld(); else document.addEventListener('DOMContentLoaded', ld);
 })();
+
+/* طبقة الشكل المشتركة (qfui.js): كل طفرة شكل تصل إلى كل البرامج من هنا.
+   QFUI_MODE = 0 مقفولة، 1 نسخ العرض فقط، 2 كل البرامج */
+window.QFUI_MODE = 1;
+(function () {
+  if (!window.QFUI_MODE || window.QFUI_L) return; window.QFUI_L = 1;
+  function ld() { var s = document.createElement('script'); s.src = 'https://mahmoud-metwally-accountant.github.io/qf/glass/qfui.js?t=' + Math.floor(Date.now() / 9e5); document.body.appendChild(s); }
+  if (document.body) ld(); else document.addEventListener('DOMContentLoaded', ld);
+})();
