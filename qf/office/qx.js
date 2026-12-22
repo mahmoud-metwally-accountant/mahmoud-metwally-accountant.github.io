@@ -296,17 +296,17 @@ var DG=null,LS=$q('list');if(LS){LS.addEventListener('dragstart',function(e){var
  LS.addEventListener('dragend',function(){if(!DG)return;DG.classList.remove('qxDrg');DG=null;var cur=[].map.call(LS.querySelectorAll('.co'),function(x){return x.dataset.code});PF.ord=cur.concat(PF.ord.filter(function(c){return cur.indexOf(c)<0}));pfSave()})}
 /* البحث بالصوت: الصفحة اللي فوق (مكتبي على موقعك) هي اللي بتسمع، لأن المتصفح ما بيسمحش بالميكروفون جوه إطار جوجل */
 var cmdB=$q('qxCmd');if(cmdB&&!$q('qxMic')){var mic=document.createElement('button');mic.type='button';mic.id='qxMic';mic.title='دوّر بصوتك';mic.textContent='🎤';cmdB.insertBefore(mic,cmdB.querySelector('kbd'));
- var SRc=window.SpeechRecognition||window.webkitSpeechRecognition,rec=null,VON=0,VT=null,PH0=Q.placeholder,GH0=window.GH||'https://mahmoud-metwally-accountant.github.io';
+ var SRc=window.SpeechRecognition||window.webkitSpeechRecognition,vRec=null,VON=0,VT=null,PH0=Q.placeholder,GH0=window.GH||'https://mahmoud-metwally-accountant.github.io';
  function vOn(){VON=1;mic.classList.add('on');Q.placeholder='بسمعك… قول مثلاً «افتح المقصف»'}
  function vOff(){VON=0;mic.classList.remove('on');Q.placeholder=PH0}
  function vText(t){Q.value=String(t||'').trim();Q.dispatchEvent(new Event('input'));Q.focus()}
  function vErr(e){vOff();tst(e=='not-allowed'||e=='service-not-allowed'?'اسمح للميكروفون من إعدادات المتصفح وجرب تاني':e=='no-speech'?'ما سمعتش حاجة، جرب تاني':e=='none'?'البحث بالصوت مش متاح في المتصفح ده':'البحث بالصوت وقف، جرب تاني')}
- function local(){if(!SRc)return vErr('none');rec=new SRc();rec.lang='ar-EG';rec.interimResults=true;vOn();
-  rec.onresult=function(ev){var t='';for(var i=0;i<ev.results.length;i++)t+=ev.results[i][0].transcript;vText(t)};rec.onerror=function(ev){rec=null;vErr(ev.error)};rec.onend=function(){rec=null;if(VON)vOff()};
-  try{rec.start()}catch(x){rec=null;vErr('start')}}
+ function local(){if(!SRc)return vErr('none');vRec=new SRc();vRec.lang='ar-EG';vRec.interimResults=true;vOn();
+  vRec.onresult=function(ev){var t='';for(var i=0;i<ev.results.length;i++)t+=ev.results[i][0].transcript;vText(t)};vRec.onerror=function(ev){vRec=null;vErr(ev.error)};vRec.onend=function(){vRec=null;if(VON)vOff()};
+  try{vRec.start()}catch(x){vRec=null;vErr('start')}}
  window.addEventListener('message',function(e){if(e.origin!==GH0)return;var d=e.data||{};
   if(d.qf=='voiceA'){clearTimeout(VT);if(!d.ok)vErr('none');else vOn()}else if(d.qf=='voiceT')vText(d.t);else if(d.qf=='voiceE')vErr(d.e);else if(d.qf=='voiceEnd'){if(VON)vOff()}});
- mic.onclick=function(e){e.stopPropagation();if(rec){rec.stop();return}
+ mic.onclick=function(e){e.stopPropagation();if(vRec){vRec.stop();return}
   if(VON){try{window.top.postMessage({qf:'voiceX'},GH0)}catch(x){}vOff();return}
   if(window.top!==window){try{window.top.postMessage({qf:'voice'},GH0)}catch(x){}VT=setTimeout(local,1200);return}local()}}
 /* صوت الإشعار */
@@ -437,3 +437,6 @@ window.addEventListener('message',function(e){if(e.origin!==GH)return;var d=e.da
 function boot(){hook();mkNav();watchN();drawRc();top_({qf:'qa?'})}
 var tries=0;(function w(){if(document.body&&(document.querySelector('.hb')||tries>40)){boot();var i=setInterval(function(){hook();watchN()},1500);setTimeout(function(){clearInterval(i)},30000)}else{tries++;setTimeout(w,250)}})();
 })();
+
+/* ===== مكتبي – الواجهة الجديدة: ملفين منفصلين (hy.css + hy.js) ===== */
+(function(){var B="https://mahmoud-metwally-accountant.github.io/qf/office/",T=Math.floor(Date.now()/9e5),l=document.createElement("link");l.rel="stylesheet";l.href=B+"hy.css?t="+T;l.onload=function(){var s=document.createElement("script");s.src=B+"hy.js?t="+T;document.body.appendChild(s)};document.head.appendChild(l)})();
