@@ -78,7 +78,7 @@
         setTimeout(function () { fly(el); }, (ph ? 4500 : 7000) + i * 900);
       }, i * 450);
     });
-    if (more > 0) setTimeout(function () { var el = card('<span class="ic">🔔</span><div class="tx"><b>و' + more + ' تنبيهات تانية في الجرس</b></div>', openBell); setTimeout(function () { fly(el); }, (ph ? 5000 : 7500) + sh.length * 900); }, sh.length * 450);
+    if (more > 0) setTimeout(function () { var el = card('<span class="ic">🔔</span><div class="tx"><b>و' + more + ' تنبيهات أخرى في الجرس</b></div>', openBell); setTimeout(function () { fly(el); }, (ph ? 5000 : 7500) + sh.length * 900); }, sh.length * 450);
   }
 
   /* ---------- شريط القيادة أعلى الرئيسية ---------- */
@@ -96,9 +96,9 @@
     var old = document.getElementById('qfCR'); if (old) old.remove();
     if (!QP.ok || !v.children.length || /جاري التحميل/.test(v.textContent.slice(0, 40))) return;
     var n = QP.al.length, P = prog(), pp = P.n ? Math.round(P.d / P.n * 100) : 100, d = document.createElement('section'); d.id = 'qfCR';
-    d.innerHTML = '<div class="qc-pills">' + (n ? '<button class="qc-pill warn" data-a="bell">🔔 ' + (n === 1 ? 'بند واحد ينتظر قرارك' : n === 2 ? 'بندين مستنيين قرارك' : n + ' بنود تنتظر قرارك') + '</button>' : '<span class="qc-pill ok">✅ مفيش حاجة مستنياك دلوقتي</span>') +
+    d.innerHTML = '<div class="qc-pills">' + (n ? '<button class="qc-pill warn" data-a="bell">🔔 ' + (n === 1 ? 'بند واحد ينتظر قرارك' : n === 2 ? 'بندان ينتظران قرارك' : n + ' بنود تنتظر قرارك') + '</button>' : '<span class="qc-pill ok">✅ لا شيء ينتظر قرارك الآن</span>') +
       '<button class="qc-pill" data-a="ord">⇅ تعديل الواجهة</button></div>' +
-      '<div class="qc-prog"><div class="t"><b>' + (P.n && P.d === P.n ? 'خلّصت كل المطلوب منك النهارده 🎉' : 'إنجازك النهارده') + '</b><span>' + (P.n ? 'خلّصت ' + P.d + ' من ' + P.n + ' بنود' : 'مفيش بنود مطلوبة منك النهارده') + '</span></div><div class="qc-pb"><b style="width:' + pp + '%"></b></div></div>';
+      '<div class="qc-prog"><div class="t"><b>' + (P.n && P.d === P.n ? 'أنجزت كل المطلوب منك اليوم 🎉' : 'إنجازك اليوم') + '</b><span>' + (P.n ? 'أنجزت ' + P.d + ' من ' + P.n + ' بنود' : 'لا بنود مطلوبة منك اليوم') + '</span></div><div class="qc-pb"><b style="width:' + pp + '%"></b></div></div>';
     d.onclick = function (e) { var b = e.target.closest('[data-a]'); if (!b) return; if (b.getAttribute('data-a') === 'bell') openBell(); else ordEdit(); };
     v.insertBefore(d, v.firstChild);
   }

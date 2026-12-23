@@ -44,11 +44,11 @@
     var st = d.createElement('style'); st.id = 'qfSupCss'; st.textContent = css; d.head.appendChild(st);
     var m = d.createElement('div'); m.id = 'qfSupM'; m.setAttribute('role', 'dialog'); m.setAttribute('aria-modal', 'true'); m.setAttribute('aria-label', 'الدعم الفني');
     m.innerHTML = '<div class="bx" style="position:relative"><button class="x" type="button" aria-label="إغلاق">✕</button>' +
-      '<div class="fm"><h4><i>🛟</i>الدعم الفني</h4><p>اكتب مشكلتك أو طلبك، وهيوصل على طول للمحاسب محمود متولي.</p><div class="who" id="qfSupW"></div>' +
-      '<textarea id="qfSupT" rows="4" maxlength="380" placeholder="مثال: مش عارف أحفظ سند القبض"></textarea>' +
+      '<div class="fm"><h4><i>🛟</i>الدعم الفني</h4><p>اكتب مشكلتك أو طلبك، وسيصل مباشرة إلى المحاسب محمود متولي.</p><div class="who" id="qfSupW"></div>' +
+      '<textarea id="qfSupT" rows="4" maxlength="380" placeholder="مثال: لا أستطيع حفظ سند القبض"></textarea>' +
       '<input id="qfSupP" type="tel" inputmode="tel" maxlength="20" placeholder="رقم جوالك للتواصل (اختياري)">' +
       '<div class="er" id="qfSupE"></div><div class="row2"><button class="sd" type="button" id="qfSupS">📨 ابعت الطلب</button><button class="wa" type="button" id="qfSupA">💬 واتساب ' + WAS + '</button></div></div>' +
-      '<div class="ok"><b>✅</b><div style="font-weight:800;font-size:16px;margin-bottom:6px">وصل طلبك</div><div style="font-size:13px;opacity:.8;line-height:1.7">هيتواصل معاك المحاسب محمود متولي في أقرب وقت.<br>لو الموضوع مستعجل كلّمه واتساب.</div><div class="row2" style="margin-top:12px"><button class="wa" type="button" id="qfSupA2">💬 واتساب</button></div></div>' +
+      '<div class="ok"><b>✅</b><div style="font-weight:800;font-size:16px;margin-bottom:6px">وصل طلبك</div><div style="font-size:13px;opacity:.8;line-height:1.7">سيتواصل معك المحاسب محمود متولي في أقرب وقت.<br>وللأمور العاجلة يمكنك مراسلته على واتساب.</div><div class="row2" style="margin-top:12px"><button class="wa" type="button" id="qfSupA2">💬 واتساب</button></div></div>' +
       '<div class="ft">قيد فريد · إبداع – المحاسب محمود متولي</div></div>';
     d.body.appendChild(m);
     m.addEventListener('click', function (e) { if (e.target === m || (e.target.className === 'x')) close(); });
@@ -71,10 +71,10 @@
   function send() {
     var t = $('qfSupT').value.trim(), p = $('qfSupP').value.trim().replace(/[^\d+ ]/g, '');
     if (t.length < 3) { $('qfSupE').textContent = 'اكتب طلبك الأول.'; $('qfSupT').focus(); return; }
-    if (Date.now() - last < 30000) { $('qfSupE').textContent = 'طلبك اللي فات لسه واصل، استنى شوية قبل طلب جديد.'; return; }
+    if (Date.now() - last < 30000) { $('qfSupE').textContent = 'وصل طلبك السابق قبل لحظات، انتظر قليلًا قبل إرسال طلب جديد.'; return; }
     last = Date.now(); try { localStorage.setItem('qfSupP', p); } catch (e) { }
     var u = user(), q = REG + '?sup=1&w=in&n=' + encodeURIComponent(coName()) + '&c=&p=' + encodeURIComponent(p.slice(0, 20)) + '&t=' + encodeURIComponent(((u ? '[' + u + '] ' : '') + t).slice(0, 400));
-    var b = $('qfSupS'); b.disabled = true; b.textContent = '... بيتبعت';
+    var b = $('qfSupS'); b.disabled = true; b.textContent = 'جارٍ الإرسال…';
     var done = function () { b.disabled = false; b.textContent = '📨 ابعت الطلب'; $('qfSupT').value = ''; $('qfSupM').classList.add('sent'); };
     try { fetch(q, { mode: 'no-cors', keepalive: true }).then(done, function () { var i = new Image(); i.onload = i.onerror = done; i.src = q; }); }
     catch (e) { var i = new Image(); i.onload = i.onerror = done; i.src = q; }
