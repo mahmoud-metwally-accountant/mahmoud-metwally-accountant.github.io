@@ -76,7 +76,7 @@
     function lab(a) { var t = a.querySelector('.nt'); return ((t ? t.textContent : a.textContent) || '').replace(/^[^\u0600-\u06FFa-zA-Z0-9]+/, '').trim(); }
     function ico(a) { var i = a.querySelector('.ni,.ei'); if (i) return i.textContent.trim(); var m = (a.textContent || '').trim().match(/^[^\u0600-\u06FFa-zA-Z0-9\s]+/); return m ? m[0] : '•'; }
     /* عنوان الشريط السفلي: الجزء الأول قبل واو العطف، وسطران بدل القص */
-    function sl(t) { return t.length > 13 ? t.split(/ و(?=[\u0600-\u06FF]{3})/)[0] : t; }
+    function sl(t) { t = t.replace(/\s*\(.*$/, ''); return t.length > 13 ? t.split(/ و(?=[\u0600-\u06FF]{3})/)[0] : t; }
     var bar = document.createElement('nav'); bar.id = 'qfTab';
     function draw() {
       if (!logged()) { bar.innerHTML = ''; return; }

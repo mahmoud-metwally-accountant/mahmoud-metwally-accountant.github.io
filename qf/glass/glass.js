@@ -46,3 +46,10 @@ window.QFUI_MODE = 1;
   if (window.QFOLD_L || !window.CSS || !CSS.supports || CSS.supports('color', 'color-mix(in srgb,red 50%,blue)')) return; window.QFOLD_L = 1;
   var s = document.createElement('script'); s.src = 'https://mahmoud-metwally-accountant.github.io/qf/glass/qfold.js?t=' + Math.floor(Date.now() / 9e5); (document.head || document.documentElement).appendChild(s);
 })();
+
+/* خانة التاريخ الفارغة: متصفح كروم العربي يعكس حروف «يوم/شهر/سنة»، وهذا يعيدها إلى ترتيبها. الشكل فقط، والقيمة لا تتغير */
+(function () {
+  if (document.getElementById('qfDt')) return; var s = document.createElement('style'), P = '::-webkit-datetime-edit'; s.id = 'qfDt';
+  s.textContent = ['', '-fields-wrapper', '-text', '-year-field', '-month-field', '-day-field'].map(function (x) { return 'input[type=date]' + P + x; }).join() + '{unicode-bidi:normal!important}';
+  (document.head || document.documentElement).appendChild(s);
+})();
