@@ -141,7 +141,7 @@ function allChip(){var ds=document.querySelector('.dist');if(!ds)return;var o=ds
 /* ===== إضافات: الاشتراكات، الدعم الفني، ملخص الصبح، النسخة الاحتياطية، نسخ العرض جنب الأساسية ===== */
 var META={subs:{}};
 function CALL(){return window.call?call.apply(null,arguments):Promise.reject('')}
-function isDemo(c){return /^نسخة (تجربة|طبق الأصل)/.test(c.note||'')||/-demo$/i.test(c.code)||/نسخة العرض|تجربة/.test(c.name||'')}
+function isDemo(c){return /^(نسخة (تجربة|طبق الأصل)|رابط عرض)/.test(c.note||'')||/-demo$/i.test(c.code)||/نسخة العرض|تجربة/.test(c.name||'')}
 function dLeft(c){var d=(META.subs||{})[c.code];if(!d)return null;var t=new Date(d+'T23:59:59+03:00').getTime();return Math.ceil((t-Date.now())/864e5)}
 function subTxt(n){return n<0?'الاشتراك خلص من '+(-n)+' يوم':n==0?'الاشتراك بيخلص النهارده':'باقي '+n+' يوم على الاشتراك'}
 function loadMeta(){CALL('qxMeta').then(function(m){META=m&&m.subs?m:{subs:{}};deco();morn()}).catch(function(){})}
