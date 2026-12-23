@@ -40,3 +40,9 @@ window.QFUI_MODE = 1;
   function ld() { var s = document.createElement('script'); s.src = 'https://mahmoud-metwally-accountant.github.io/qf/glass/qfui.js?t=' + Math.floor(Date.now() / 9e5); document.body.appendChild(s); }
   if (document.body) ld(); else document.addEventListener('DOMContentLoaded', ld);
 })();
+
+/* المتصفحات القديمة (ويندوز 7 و8): qfold.js يعوّض مزج الألوان والرموز الناقصة. المتصفح الحديث لا يحمّله أصلًا */
+(function () {
+  if (window.QFOLD_L || !window.CSS || !CSS.supports || CSS.supports('color', 'color-mix(in srgb,red 50%,blue)')) return; window.QFOLD_L = 1;
+  var s = document.createElement('script'); s.src = 'https://mahmoud-metwally-accountant.github.io/qf/glass/qfold.js?t=' + Math.floor(Date.now() / 9e5); (document.head || document.documentElement).appendChild(s);
+})();
