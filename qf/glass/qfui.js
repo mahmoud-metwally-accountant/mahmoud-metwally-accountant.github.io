@@ -329,7 +329,7 @@
    Q.lv(field, opt) تعيد: n أسماء، ok(k) هل يُعرض، pic(k) صورة المعاينة، on(box, k) تشغيل، keep(box, k) إبقاء المشهد عند تحديث الأرقام، off() إيقاف */
 (function () {
   if (Q.lv) return;
-  var U = 'https://mahmoud-metwally-accountant.github.io/qf/live/', V = '?v=4', X = 0, LS = {};
+  var U = 'https://mahmoud-metwally-accountant.github.io/qf/live/', V = '?v=5', X = 0, LS = {};
   /* ملفات المشاهد الخاصة بالجمعية: المقر الواقعي وحده في ملف، وبقية أشكالها في ملف. كل ملف يُحفظ محركه باسمه فلا يختلطان */
   var FS = { club: 'scene-club.js', 'club hq': 'scene-hq.js' }, EN = {};
   var F = {
@@ -626,7 +626,7 @@
    Q.lv(field, opt) تعيد: n أسماء، ok(k) هل يُعرض، pic(k) صورة المعاينة، on(box, k) تشغيل، keep(box, k) إبقاء المشهد عند تحديث الأرقام، off() إيقاف */
 (function () {
   if (Q.lv) return;
-  var U = 'https://mahmoud-metwally-accountant.github.io/qf/live/', V = '?v=4', X = 0, LS = {};
+  var U = 'https://mahmoud-metwally-accountant.github.io/qf/live/', V = '?v=5', X = 0, LS = {};
   /* ملفات المشاهد الخاصة بالجمعية: المقر الواقعي وحده في ملف، وبقية أشكالها في ملف. كل ملف يُحفظ محركه باسمه فلا يختلطان */
   var FS = { club: 'scene-club.js', 'club hq': 'scene-hq.js' }, EN = {};
   var F = {
