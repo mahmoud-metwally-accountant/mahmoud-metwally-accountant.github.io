@@ -16,6 +16,7 @@
 <link rel="icon" type="image/png" href="icon-192.png">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://script.google.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap">
 <script>if (window.navigator.standalone === true) document.documentElement.classList.add('qf-sa');</script>
 <style>
@@ -702,7 +703,9 @@
     chg(false); if (withSplash) { $('gate').classList.remove('on'); splash.classList.add('on'); splash.classList.remove('hide'); }
     if (!navigator.onLine) { fail('لا يوجد اتصال بالإنترنت. تحقّق من الشبكة وحاول مرة أخرى.'); return; }
     if (!APP) { gate(); return; }
-    frame.src = APP + '?ios=1' + (SCR ? '&s=' + SCR : '') + '&t=' + Date.now(); SCR = '';
+    /* على غير الآيفون: الواجهة محفوظة في المتصفح فلا تُنزَّل كاملة مع كل تبويب */
+    var apl = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+    frame.src = APP + '?ios=1' + (apl ? '' : '&ld=1') + (SCR ? '&s=' + SCR : '') + '&t=' + Date.now(); SCR = '';
     frame.dataset.app = APP;
     timer = setTimeout(function () { if (!src) fail('تأخّر فتح البرنامج. قد يكون الاتصال ضعيفًا، أو يحتاج هذا البرنامج إلى الفتح مباشرة.'); }, 30000);
   }
