@@ -637,6 +637,29 @@
   var QF = (qs.match(/[?&]f=([a-z]+)/) || [])[1] || ''; // رابط مجال: يفتح البوابة على المجال ده
   var SCR = (qs.match(/[?&]s=([a-z0-9_]+)/) || [])[1] || ''; // فتح شاشة معيّنة (من «فتح في تبويب جديد» جوه البرنامج)
   var APP = clean(qa ? decodeURIComponent(qa) : lsg('qf_app')), IN = lsg('qf_in') === '1' && !!APP;
+  /* الجلسة المفتوحة: أي تبويب جديد أو تحديث للصفحة يدخل على البرنامج مباشرة طالما الشركة مفتوحة في تبويب.
+     لا يُحفظ هنا أي دخول؛ البرنامج نفسه هو الذي يقرّر إن كانت الجلسة صالحة */
+  var LID = Math.random().toString(36).slice(2, 10), SCN = null;
+  function lvR(st) { try { var o = JSON.parse(st.getItem('qf_live') || 'null'); return o && clean(o.u) ? o : null; } catch (e) { return null; } }
+  /* مفتاح مستقل لكل تبويب مفتوح (qf_w_…)، حتى لا تتعارض الكتابة بين التبويبات */
+  function lvG() {
+    try { var o = lvR(sessionStorage); if (o) return o; } catch (e) { }
+    try { o = lvR(localStorage); if (!o) return null; var n = 0; Object.keys(localStorage).forEach(function (k) { if (k.indexOf('qf_w_') !== 0) return; if (Date.now() - Number(localStorage.getItem(k)) < 12 * 3600 * 1000) n++; else localStorage.removeItem(k); }); if (n) return o; lss('qf_live', ''); } catch (e) { }
+    return null;
+  }
+  function lvOn() {
+    if (!APP) return;
+    var j = JSON.stringify({ u: APP, n: lsg('qf_n'), t: lsg('qf_t'), k: lsg('qf_k'), sc: SCN === null ? lsg('qf_sc') : SCN });
+    lss('qf_w_' + LID, String(Date.now())); lss('qf_live', j); try { sessionStorage.setItem('qf_live', j); } catch (e) { }
+  }
+  function lvOff(all) { /* all: خروج من البرنامج أو تغيير الشركة */
+    lss('qf_w_' + LID, ''); if (!all) return;
+    try { sessionStorage.removeItem('qf_live'); } catch (e) { }
+    try { var o = lvR(localStorage); if (o && o.u === APP) lss('qf_live', ''); } catch (e) { }
+  }
+  window.addEventListener('pagehide', function () { lvOff(); });
+  window.addEventListener('pageshow', function (e) { if (e.persisted && IN) lvOn(); });
+  function lvGo(L) { APP = clean(L.u); IN = true; SCN = L.sc || ''; lss('qf_n', L.n); lss('qf_t', L.t || ''); lss('qf_k', L.k || ''); load(true); }
   var frame = $('app'), splash = $('splash'), src = null, ready = false, timer = null, hiddenAt = 0;
   function chg(on) { var b = $('chg'); b.classList.toggle('on', !!on || on === 0); b.classList.toggle('mini', on === 0); }
   /* الدعم الفني: الرسالة بتتبعت من جهاز العميل نفسه على واتساب أو البريد، ومفيش محادثة عامة */
@@ -688,15 +711,15 @@
     var q = e.data.qf;
     if (q === 'supIn') { try { document.getElementById('sup').style.display = 'none'; } catch (x) { } return; } /* البرنامج فيه زرار «دعم فني» بتاعه، فزرار البوابة يستخبى */
     if (q === 'ready') { src = e.source; hideAll(); chg(IN ? 0 : true); if (PHC) { if (Date.now() - PHC.t < 90000) try { e.source.postMessage({ qf: 'login', u: PHC.u, p: PHC.p }, e.origin); } catch (x) { } PHC = null; } }
-    else if (q === 'in') { IN = true; if ($('rm').checked) lss('qf_in', '1'); chg(0); hideAll(); }
-    else if (q === 'out') { IN = false; lss('qf_in', ''); chg(true); }
+    else if (q === 'in') { IN = true; if ($('rm').checked) lss('qf_in', '1'); chg(0); hideAll(); lvOn(); }
+    else if (q === 'out') { IN = false; lss('qf_in', ''); chg(true); lvOff(1); }
     else if (q === 'reload') load(true);
     else if (q === 'bar') { var bc = String(e.data.c || ''); BAR = /^rgb\(\d{1,3}, ?\d{1,3}, ?\d{1,3}\)$/.test(bc) ? bc : ''; if (ios && standalone) document.documentElement.style.background = BAR; }
     else if (q === 'own') document.documentElement.classList.add('qf-own'); /* البرنامج فيه «تغيير الشركة» في قائمته، فالزر العائم يستخبى */
     else if (q === 'leave') leave();
   });
   frame.addEventListener('load', function () { if (frame.getAttribute('src')) setTimeout(function () { if (!ready && frame.getAttribute('src')) { hideAll(); chg(IN ? 0 : true); } }, 6000); });
-  function leave() { clearTimeout(timer); frame.removeAttribute('src'); frame.dataset.app = ''; APP = ''; IN = false; BAR = ''; document.documentElement.style.background = ''; document.documentElement.classList.remove('qf-own'); ['qf_app', 'qf_in', 'qf_sc'].forEach(function (k) { lss(k, ''); }); gate(); }
+  function leave() { lvOff(1); SCN = null; clearTimeout(timer); frame.removeAttribute('src'); frame.dataset.app = ''; APP = ''; IN = false; BAR = ''; document.documentElement.style.background = ''; document.documentElement.classList.remove('qf-own'); ['qf_app', 'qf_in', 'qf_sc'].forEach(function (k) { lss(k, ''); }); gate(); }
 
   $('retry').addEventListener('click', function () { load(true); });
   $('direct').addEventListener('click', function () { if (APP) location.href = APP; });
@@ -723,7 +746,7 @@
       lss('qf_app', r ? d.u : ''); lss('qf_sc', r && !d.link ? sc : ''); lss('qf_f', r && d.byName ? FLD : '');
       if (d.u !== APP) { IN = false; lss('qf_in', ''); }
       if (!d.link && !d.byName && history.replaceState) { var np = newPath(d.t, v.trim()); if (np && location.pathname !== np) try { history.replaceState(null, '', np); } catch (e) { } }
-      APP = d.u; load(true);
+      SCN = d.link ? '' : sc; APP = d.u; load(true);
     });
   }
   $('sf').addEventListener('submit', function (e) { e.preventDefault(); if (!$('st4').hidden) return phGo(); submit(); });
@@ -737,7 +760,7 @@
     lss('qf_n', d.n); lss('qf_t', d.t || ''); lss('qf_k', d.c || ''); lss('qf_app', ''); lss('qf_sc', '');
     if (d.u !== APP) { IN = false; lss('qf_in', ''); }
     PHC = { u: u, p: p, t: Date.now() }; $('phP').value = ''; $('phL').innerHTML = '';
-    APP = d.u; load(true);
+    SCN = ''; APP = d.u; load(true);
   }
   function phGo() {
     var u = $('phN').value.replace(/[٠-٩]/g, function (c) { return '٠١٢٣٤٥٦٧٨٩'.indexOf(c); }).replace(/\D/g, ''), p = $('phP').value;
@@ -797,11 +820,13 @@
   /* تسخين الدليل أول ما الصفحة تفتح، عشان لما العميل يكتب رمزه اسم شركته يظهر على طول */
   regLoad(function (R) { if (R && R.reg && window.fetch) try { fetch(R.reg + '?f=school&p=qfwarm').catch(function () { }); } catch (e) { } });
   function saved() { return { n: lsg('qf_n') || 'قيد فريد', t: lsg('qf_t'), c: lsg('qf_k'), m: 'frame', u: APP }; }
-  if (qc && !qa) { /* رابط فيه رمز الشركة: شاشة البوابة بتظهر الأول والشركة مكتوبة جاهزة، والعميل يدوس «متابعة» (عشان يشوف الدعم الفني والاستشارات) */
+  var LV = !qa && !/[?&](gate|change|reset)=1/.test(qs) ? lvG() : null;
+  if (LV && (qc ? !!LV.sc && norm(LV.sc) === norm(qc) : !QF || fits(QF, LV.t))) { var np0 = qc ? newPath(LV.t, qc) : ''; if (np0) try { history.replaceState(null, '', np0); } catch (e) { } lvGo(LV); }
+  else if (qc && !qa) { /* رابط فيه رمز الشركة: شاشة البوابة بتظهر الأول والشركة مكتوبة جاهزة، والعميل يدوس «متابعة» (عشان يشوف الدعم الفني والاستشارات) */
     if (norm(lsg('qf_sc')) !== norm(qc)) { APP = ''; IN = false; }
     var FW = { school: 'schools', canteen: 'canteen', travel: 'travel', labor: 'labor', blood: 'blood', club: 'club', assoc: 'assoc' };
     var qk = QF && fOf(QF) && !fOf(QF).x ? QF : '';
-    setField(qk, 1); $('co').value = qc; gate(true); check();
+    setField(qk, 1); $('co').value = qc; gate(true); check(function (d) { if (LV && d && d.u === LV.u && $('gate').classList.contains('on') && $('co').value === qc) lvGo(LV); });
     /* الرابط الظاهر: qf/<المجال>/<رمز الشركة> */
     if (qk && FW[qk] && history.replaceState) try { history.replaceState(null, '', '/qf/' + FW[qk] + '/' + encodeURIComponent(qc)); } catch (e) { }
   }
