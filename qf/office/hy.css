@@ -188,3 +188,4 @@ body.o-lock .hwS[data-w=desk]{position:fixed!important;inset:0;height:auto;z-ind
 body.o-lock .hwS[data-w=desk]{bottom:auto;height:54svh}.o-tr{place-items:end stretch;padding:0}.o-tr:before{background:linear-gradient(rgba(16,5,9,0) 38svh,#1a0a0d 53svh)}
 .o-tr .o-in{width:100%;padding:0 14px calc(14px + env(safe-area-inset-bottom));gap:10px}#hy .o-cd{padding:14px 16px 16px;border-radius:24px}#hy .o-cd h2{font-size:20px;margin-top:10px}.o-ac{margin-top:14px}
 .o-st{width:auto;margin:0 0 8px}#hy .o-st button{flex:1;min-width:0;padding:0 6px}}
+.usC{margin-top:12px}.usT tr.z td:not(:last-child){opacity:.6}#hy .usS{display:block;margin-top:4px;font-size:12px}#hy .usT .usO{margin:0;justify-content:flex-end;flex-wrap:nowrap}#hy .usT bdi{font-weight:700}@media (max-width:820px){#hy .y-tw table.usT td:last-child{flex:1 0 100%}#hy .usT .usO .hyB{flex:1;justify-content:center}}
