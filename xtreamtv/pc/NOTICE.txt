@@ -1,0 +1,8 @@
+اكستريم - إبداع
+This program uses, unmodified:
+- libmpv (LGPL-2.1-or-later build, git b7b815eabe): https://github.com/mpv-player/mpv
+  Windows build and exact sources/recipe: https://github.com/zhongfly/mpv-winbuild (release 2026-12-26-b7b815eabe)
+  libmpv-2.dll is a separate file; you may replace it with your own compatible build.
+- FFmpeg and the other libraries inside libmpv, under their own LGPL/BSD/MIT licenses (see the build link above).
+- Eclipse Temurin OpenJDK 25.0.1 runtime (GPL-2.0 with Classpath Exception): https://adoptium.net  License texts: rt\legal
+- Cairo font (SIL Open Font License 1.1): https://github.com/Gue3bara/Cairo
