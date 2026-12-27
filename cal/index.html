@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex"><meta name="referrer" content="no-referrer"><title>نقل المواعيد إلى تقويم الجوال</title>
+<style>*{box-sizing:border-box}body{margin:0;min-height:100vh;background:#12163a;color:#fff;font:16px/1.8 -apple-system,"Segoe UI",Tahoma,sans-serif;padding:calc(env(safe-area-inset-top) + 28px) 20px 40px}main{max-width:460px;margin:0 auto}h1{font-size:25px;line-height:1.5;margin:0 0 6px}p{margin:0 0 16px;color:#cfd4f5}.b{display:block;width:100%;border:0;border-radius:16px;padding:16px;text-align:center;font-size:18px;font-weight:800;line-height:1.5;font-family:inherit;text-decoration:none;cursor:pointer}.g{background:#ffd37a;color:#23190a}.w{background:rgba(255,255,255,.12);color:#fff;font-size:16px;font-weight:700;margin:0 0 10px}ol{background:rgba(255,255,255,.07);border-radius:16px;padding:14px 38px 14px 16px;margin:20px 0}li{margin:4px 0}details{border-top:1px solid rgba(255,255,255,.16);padding-top:14px}summary{cursor:pointer;font-weight:700;padding:6px 0 12px}b{color:#fff}#s{min-height:28px;color:#ffd37a}</style></head>
+<body><main><h1>نقل المواعيد إلى تقويم الآيفون</h1><div id="v"><p>اضغط الزر، ثم وافق على رسالة الآيفون.</p><a class="b g" id="a">نقل المواعيد الآن</a>
+<ol><li>اضغط «اشتراك» عندما يسألك الآيفون.</li><li>اترك خيار «إزالة التنبيهات» <b>مغلقًا</b>، حتى يصلك التنبيه بصوته.</li><li>اضغط «إضافة». الضغط مرة أخرى لا يلزم.</li></ol>
+<details><summary>لم يُفتح التقويم؟</summary><button class="b w" id="c" type="button">نسخ الرابط</button><p>ثم افتح الإعدادات، وابحث عن «حسابات التقويم»، واختر «إضافة حساب»، ثم «آخر»، ثم «إضافة تقويم مشترك به»، والصق الرابط.</p><a class="b w" id="f">إضافة نسخة واحدة بدل الاشتراك</a><p>النسخة لا تتغيّر بعد ذلك إذا عدّلت المواعيد في البرنامج، وقد تتكرر المواعيد إذا أضفتها مرتين.</p></details><p id="s" role="status"></p></div></main>
+<script>
+(function () {
+  var k = location.hash.slice(1), u = 'script.google.com/macros/s/AKfycbysEN3ofuLpHtnyUCN65IJzp_2yvcfHuI-MJox-_xx-zXaDKCrKQa0QnfgxfjeCG35a/exec?ics=' + k, $ = function (i) { return document.getElementById(i); };
+  if (!/^[0-9a-f]{64}$/.test(k)) { $('v').innerHTML = '<p>هذه الصفحة تُفتح من داخل البرنامج: افتح «متابعة»، ثم اضغط «نقل المواعيد إلى الجوال».</p>'; return; }
+  $('a').href = 'webcal://' + u; $('f').href = 'https://' + u;
+  $('c').onclick = function () { var x = 'https://' + u, ok = function () { $('s').textContent = 'نُسخ الرابط.'; }, no = function () { prompt('انسخ الرابط', x); }; try { navigator.clipboard.writeText(x).then(ok, no); } catch (e) { no(); } };
+})();
+</script></body></html>
