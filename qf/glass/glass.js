@@ -53,3 +53,10 @@ window.QFUI_MODE = 1;
   s.textContent = ['', '-fields-wrapper', '-text', '-year-field', '-month-field', '-day-field'].map(function (x) { return 'input[type=date]' + P + x; }).join() + '{unicode-bidi:normal!important}';
   (document.head || document.documentElement).appendChild(s);
 })();
+
+/* التقويم والمواعيد (qfcal.js): الزر لا يظهر إلا في برنامج وصله ملف الخادم QfCal.gs. الإيقاف للكل: احذف هذه الكتلة */
+(function () {
+  if (window.QFCAL_L) return; window.QFCAL_L = 1;
+  function ld() { var s = document.createElement('script'); s.src = 'https://mahmoud-metwally-accountant.github.io/qf/glass/qfcal.js?t=' + Math.floor(Date.now() / 9e5); document.body.appendChild(s); }
+  if (document.body) ld(); else document.addEventListener('DOMContentLoaded', ld);
+})();

@@ -307,3 +307,6 @@ var rz;addEventListener('resize',function(){clearTimeout(rz);rz=setTimeout(funct
 if(window.D&&D.portal)soon();
 }
 })();
+
+/* المواعيد (qfcal.js) في «مكتبي»: الملف نفسه المستعمل في كل البرامج */
+(function () { if (window.QFCAL_L) return; window.QFCAL_L = 1; window.QFCAL_AT = '.hyT .hyIb'; window.QFCAL_C = ['#7d1535', '#a3264b']; var s = document.createElement('script'); s.src = 'https://mahmoud-metwally-accountant.github.io/qf/glass/qfcal.js?t=' + Math.floor(Date.now() / 9e5); document.body.appendChild(s); })();
