@@ -2,7 +2,7 @@
    لا يظهر إلا في برنامج وصله ملف الخادم QfAi.gs، ولمن يسمح له مدير النظام. لا يحتوي هذا الملف أي بيانات ولا مفاتيح.
    الرجوع: window.QFAI_ON = 0 */
 (function () {
-  if (window.QFAI || window.QFAI_ON === 0) return; var Q = window.QFAI = { v: 1, i: null, H: [] }, d = document, TKN = '', FF = null, busy = 0, W = null, SEQ = 0, gear = 0;
+  if (window.QFAI || window.QFAI_ON === 0) return; var Q = window.QFAI = { v: 1, i: null, H: [] }, d = document, TKN = '', FF = null, busy = 0, W = null, SEQ = 0, gear = 0, DEAD = 0;
   var IC = { bot: '<path d="M12 8V4H8"/><rect width="16" height="12" x="4" y="8" rx="2"/><path d="M2 14h2M20 14h2M15 13v2M9 13v2"/>', x: '<path d="M18 6 6 18M6 6l12 12"/>', set: '<path d="M20 7h-9M14 17H5"/><circle cx="17" cy="17" r="3"/><circle cx="7" cy="7" r="3"/>', add: '<path d="M12 5v14M5 12h14"/>', clip: '<path d="m21.4 11.1-9.2 9.2a6 6 0 0 1-8.5-8.5l8.6-8.6A4 4 0 1 1 18 8.8l-8.6 8.6a2 2 0 0 1-2.8-2.8l8.5-8.5"/>', go: '<path d="M12 19V5M5 12l7-7 7 7"/>', key: '<circle cx="7.5" cy="15.5" r="5.5"/><path d="m21 2-9.6 9.6M15.5 7.5l3 3L22 7l-3-3"/>' };
   function ic(n, s) { return '<svg viewBox="0 0 24 24" width="' + (s || 20) + '" height="' + (s || 20) + '" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + IC[n] + '</svg>'; }
   function E(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
@@ -111,9 +111,12 @@
   function rd(p) {
     var me = SV; p.qfa = 1; p.qfw = []; window.setLst(); api('qfaInv', [{ mime: (p.im.match(/^data:(image\/\w+)/) || [])[1], b64: p.im.split(',')[1], model: mdl() }], function (r) { p.qfa = 2; if (SV !== me || !p.I.length) return; var x = p.I[0]; ['d', 'no', 's', 'vt', 'a', 'tax', 'it'].forEach(function (k) { if ((x[k] === '' || x[k] == null) && r[k] !== '' && r[k] != null) x[k] = r[k]; }); p.qfw = r.w || []; window.setLst(); window.setCk(); }, function (e) { p.qfa = 0; p.qfw = [e || 'تعذّرت القراءة']; if (SV === me) window.setLst(); });
   }
+  /* الشكل الجديد (qfai3.js) للشركة التي وصلها ملف الخادم الجديد. إن تعذّر تحميله يبقى هذا الشكل يعمل */
+  function up(t, r, no) { var s = d.createElement('script'), z = 0, bad = function () { if (z) return; z = 1; window.QFAI3_I = null; no(); }; window.QFAI3_I = { t: t, r: r }; s.src = 'https://mahmoud-metwally-accountant.github.io/qf/glass/qfai3.js?t=' + Math.floor(Date.now() / 9e5); s.onload = function () { if (z) return; if (window.QFAI3) { z = 1; DEAD = 1; } else bad(); }; s.onerror = bad; d.body.appendChild(s); }
   function tick() {
+    if (DEAD) return;
     var t = tok(), lg = d.getElementById('login'); if (lg && !lg.classList.contains('hide') && lg.offsetParent) t = '';
-    if (t !== TKN) { TKN = t; Q.i = null; Q.H = []; FF = null; busy = 0; SEQ++; HOST.je = null; kill(); if (t && !d.getElementById('feroB')) setTimeout(function () { if (tok() === t) api('qfaInfo', [], function (r) { Q.i = r; HOST.hook(); if (r.can || (r.set && !r.has)) mount(); }, function () { }); }, 1500); return; }
+    if (t !== TKN) { TKN = t; Q.i = null; Q.H = []; FF = null; busy = 0; SEQ++; HOST.je = null; kill(); if (t && !d.getElementById('feroB')) setTimeout(function () { if (tok() === t) api('qfaInfo', [], function (r) { var v1 = function () { Q.i = r; HOST.hook(); if (r.can || (r.set && !r.has)) mount(); }; if (r.v >= 2 && !window.QFAI3_OFF) return up(t, r, v1); v1(); }, function () { }); }, 1500); return; }
     if (Q.i && d.getElementById('qfAi')) look();
   }
   d.addEventListener('keydown', function (e) { if (e.key === 'Escape' && $('p')) close(); });
