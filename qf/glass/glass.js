@@ -60,3 +60,17 @@ window.QFUI_MODE = 1;
   function ld() { var s = document.createElement('script'); s.src = 'https://mahmoud-metwally-accountant.github.io/qf/glass/qfcal.js?t=' + Math.floor(Date.now() / 9e5); document.body.appendChild(s); }
   if (document.body) ld(); else document.addEventListener('DOMContentLoaded', ld);
 })();
+
+/* المساعد الذكي (qfai.js): لا يظهر إلا في برنامج وصله ملف الخادم QfAi.gs وفُعّل بمفتاح الشركة. الإيقاف للكل: احذف هذه الكتلة */
+(function () {
+  if (window.QFAI_L) return; window.QFAI_L = 1;
+  function ld() { var s = document.createElement('script'); s.src = 'https://mahmoud-metwally-accountant.github.io/qf/glass/qfai.js?t=' + Math.floor(Date.now() / 9e5); document.body.appendChild(s); }
+  if (document.body) ld(); else document.addEventListener('DOMContentLoaded', ld);
+})();
+
+/* مزايا المدارس لبقية البرامج (qfmore.js): مركز التقارير، كعوب الملفات، إغلاق الجلسة بعد ساعة، مفتاح Enter. لا يعمل في برنامج المدارس. الإيقاف للكل: احذف هذه الكتلة */
+(function () {
+  if (window.QFMORE_L) return; window.QFMORE_L = 1;
+  function ld() { var s = document.createElement('script'); s.src = 'https://mahmoud-metwally-accountant.github.io/qf/glass/qfmore.js?t=' + Math.floor(Date.now() / 9e5); document.body.appendChild(s); }
+  if (document.body) ld(); else document.addEventListener('DOMContentLoaded', ld);
+})();
