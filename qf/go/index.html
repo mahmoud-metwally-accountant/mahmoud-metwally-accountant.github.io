@@ -12,9 +12,9 @@
 <meta name="format-detection" content="telephone=no">
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="icon" type="image/png" href="icon-192.png">
-<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="/qf/go/apple-touch-icon.png">
+<link rel="icon" type="image/png" href="/qf/go/icon-192.png">
+<link rel="manifest" href="/qf/go/manifest.webmanifest">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://script.google.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap">
@@ -411,7 +411,7 @@
   function getJSON(u, cb) { var x = new XMLHttpRequest(); x.open('GET', u + '?t=' + Math.floor(Date.now() / 600000)); x.timeout = 15000; x.onload = function () { var j = null; try { if (x.status === 200) j = JSON.parse(x.responseText); } catch (e) { } cb(j); }; x.onerror = x.ontimeout = function () { cb(null); }; x.send(); }
   function regLoad(cb) {
     if (REG) return cb(REG); regQ.push(cb); if (regQ.length > 1) return;
-    getJSON('c.json', function (j) { REG = j && j.v === 2 && j.e ? j : null; getJSON('schools.json', function (o) { OLD = (o && o.schools) || {}; var q = regQ; regQ = []; q.forEach(function (f) { f(REG); }); }); });
+    getJSON('/qf/go/c.json', function (j) { REG = j && j.v === 2 && j.e ? j : null; getJSON('/qf/go/schools.json', function (o) { OLD = (o && o.schools) || {}; var q = regQ; regQ = []; q.forEach(function (f) { f(REG); }); }); });
   }
   function hex(b) { return Array.prototype.map.call(new Uint8Array(b), function (x) { return ('0' + x.toString(16)).slice(-2); }).join(''); }
   function b64d(s) { var r = atob(s), u = new Uint8Array(r.length); for (var i = 0; i < r.length; i++) u[i] = r.charCodeAt(i); return u; }
@@ -650,6 +650,16 @@
   var APP = clean(qa ? decodeURIComponent(qa) : lsg('qf_app')), IN = lsg('qf_in') === '1' && !!APP;
   /* الجلسة المفتوحة: أي تبويب جديد أو تحديث للصفحة يدخل على البرنامج مباشرة طالما الشركة مفتوحة في تبويب.
      لا يُحفظ هنا أي دخول؛ البرنامج نفسه هو الذي يقرّر إن كانت الجلسة صالحة */
+  /* شركة هذا التبويب: التخزين مشترك بين كل التبويبات والشركات، فلا يُقرأ منه الاسم بعد الفتح */
+  var CO = !qa || APP === clean(lsg('qf_app')) ? { n: lsg('qf_n'), t: lsg('qf_t'), k: lsg('qf_k'), sc: lsg('qf_sc') } : { n: '', t: '', k: '', sc: '' }, TT = '';
+  function coSet(n, t, k, sc) { CO = { n: n || '', t: t || '', k: k || '', sc: sc || '' }; TT = ''; }
+  function ttl(t) { if (t) TT = t; if (TT) document.title = TT + ' - ' + (CO.n || 'قيد فريد'); }
+  /* سجل محفوظ من نسخة سابقة قد يحمل اسم شركة أخرى: يُصحَّح من قائمة الجهاز أو من الدليل برابط البرنامج نفسه */
+  function coFix(L) {
+    var put = function (d, k) { CO.n = d.n || CO.n; CO.t = d.t || ''; CO.k = k || ''; $('spN').textContent = CO.n || 'قيد فريد'; ttl(); lvOn(); };
+    var x = list().filter(function (i) { return i.u === APP && i.n; })[0]; if (x) return put(x, x.k);
+    var a = APP; if (L.sc) find(L.sc, QF, function (d) { if (d && d.u === a && APP === a) put(d, d.c); });
+  }
   var LID = Math.random().toString(36).slice(2, 10), SCN = null;
   function lvR(st) { try { var o = JSON.parse(st.getItem('qf_live') || 'null'); return o && clean(o.u) ? o : null; } catch (e) { return null; } }
   /* مفتاح مستقل لكل تبويب مفتوح (qf_w_…)، حتى لا تتعارض الكتابة بين التبويبات */
@@ -660,7 +670,7 @@
   }
   function lvOn() {
     if (!APP) return;
-    var j = JSON.stringify({ u: APP, n: lsg('qf_n'), t: lsg('qf_t'), k: lsg('qf_k'), sc: SCN === null ? lsg('qf_sc') : SCN });
+    var j = JSON.stringify({ v: 2, u: APP, n: CO.n, t: CO.t, k: CO.k, sc: SCN === null ? CO.sc : SCN });
     lss('qf_w_' + LID, String(Date.now())); lss('qf_live', j); try { sessionStorage.setItem('qf_live', j); } catch (e) { }
   }
   function lvOff(all) { /* all: خروج من البرنامج أو تغيير الشركة */
@@ -670,7 +680,7 @@
   }
   window.addEventListener('pagehide', function () { lvOff(); });
   window.addEventListener('pageshow', function (e) { if (e.persisted && IN) lvOn(); });
-  function lvGo(L) { APP = clean(L.u); IN = true; SCN = L.sc || ''; lss('qf_n', L.n); lss('qf_t', L.t || ''); lss('qf_k', L.k || ''); load(true); }
+  function lvGo(L) { APP = clean(L.u); IN = true; SCN = L.sc || ''; coSet(L.n, L.t, L.k, L.sc); if (L.v !== 2) coFix(L); load(true); }
   var frame = $('app'), splash = $('splash'), src = null, srcO = '', ready = false, timer = null, hiddenAt = 0;
   function chg(on) { var b = $('chg'); b.classList.toggle('on', !!on || on === 0); b.classList.toggle('mini', on === 0); }
   /* الدعم الفني: الرسالة بتتبعت من جهاز العميل نفسه على واتساب أو البريد، ومفيش محادثة عامة */
@@ -678,18 +688,18 @@
     var obs = new MutationObserver(function () { $('sup').classList.toggle('on', $('chg').classList.contains('on')); });
     obs.observe($('chg'), { attributes: true, attributeFilter: ['class'] });
     function body() {
-      var n = lsg('qf_n') || '', c = lsg('qf_sc') || '', t = $('supT').value.trim(), ph = $('supP').value.trim();
+      var n = CO.n, c = CO.sc, t = $('supT').value.trim(), ph = $('supP').value.trim();
       return 'طلب دعم فني – قيد فريد\nالشركة: ' + n + (c ? ' (رمزها: ' + c + ')' : '') + (ph ? '\nجوال التواصل: ' + ph : '') + '\n\nالطلب:\n' + t;
     }
     function ok() { if ($('supT').value.trim().length < 3) { $('supE').textContent = 'اكتب طلبك أولًا.'; $('supT').focus(); return false; } $('supE').textContent = ''; return true; }
-    function upd() { $('supW').href = 'https://wa.me/' + WA[0][1] + '?text=' + encodeURIComponent(body()); $('supM').href = 'mailto:' + MAIL + '?subject=' + encodeURIComponent('طلب دعم فني – ' + (lsg('qf_n') || 'قيد فريد')) + '&body=' + encodeURIComponent(body()); }
+    function upd() { $('supW').href = 'https://wa.me/' + WA[0][1] + '?text=' + encodeURIComponent(body()); $('supM').href = 'mailto:' + MAIL + '?subject=' + encodeURIComponent('طلب دعم فني – ' + (CO.n || 'قيد فريد')) + '&body=' + encodeURIComponent(body()); }
     $('supT').addEventListener('input', upd); $('supP').addEventListener('input', upd);
     /* نسخة من الطلب بتوصل لمكتب المحاسب كإشعار على موبايله (عن طريق دليل الشركات)، مرة واحدة لكل طلب */
     var lastSup = '';
     function note(w) {
       var t = $('supT').value.trim(); if (t === lastSup) return; lastSup = t;
       try { regLoad(function (R) { if (!R || !R.reg || !window.fetch) return;
-        fetch(R.reg + '?sup=1&w=' + w + '&n=' + encodeURIComponent((lsg('qf_n') || '').slice(0, 60)) + '&c=' + encodeURIComponent((lsg('qf_sc') || '').slice(0, 30)) + '&p=' + encodeURIComponent($('supP').value.trim().slice(0, 20)) + '&t=' + encodeURIComponent(t.slice(0, 400)), { mode: 'no-cors', keepalive: true }).catch(function () { }); }); } catch (e) { }
+        fetch(R.reg + '?sup=1&w=' + w + '&n=' + encodeURIComponent(CO.n.slice(0, 60)) + '&c=' + encodeURIComponent(CO.sc.slice(0, 30)) + '&p=' + encodeURIComponent($('supP').value.trim().slice(0, 20)) + '&t=' + encodeURIComponent(t.slice(0, 400)), { mode: 'no-cors', keepalive: true }).catch(function () { }); }); } catch (e) { }
     }
     $('supW').addEventListener('click', function (e) { if (!ok()) { e.preventDefault(); return; } upd(); note('wa'); });
     $('supM').addEventListener('click', function (e) { if (!ok()) { e.preventDefault(); return; } upd(); note('mail'); });
@@ -711,7 +721,7 @@
     var d = pvF.contentDocument, v = d.getElementById('view'), t = d.getElementById('title'); if (!v) return;
     [].forEach.call(d.querySelectorAll('#nav a[data-go]'), function (a) { a.classList.toggle('on', a.getAttribute('data-go') === k); });
     if (t && pvS.tt[k]) t.textContent = pvS.tt[k];
-    document.title = (pvS.tt[k] || 'قيد فريد') + ' - ' + (lsg('qf_n') || 'قيد فريد');
+    ttl(pvS.tt[k] || 'قيد فريد');
     if (k === 'home' && pvS.home) v.innerHTML = pvS.home;
     else v.innerHTML = '<style>.pvk{border-radius:14px;background:color-mix(in srgb,currentColor 9%,transparent);margin:0 0 14px;animation:pvk 1.2s ease-in-out infinite alternate}@keyframes pvk{to{opacity:.45}}</style><div class="pvk" style="height:64px"></div><div class="pvk" style="height:120px"></div><div class="pvk" style="height:280px"></div>';
   }
@@ -754,7 +764,7 @@
   function load(withSplash) {
     ready = false; src = null; clearTimeout(timer); BAR = ''; document.documentElement.style.background = ''; document.documentElement.classList.remove('qf-own');
     $('spin').style.display = ''; $('wait').style.display = ''; $('msg').style.display = 'none';
-    $('spN').textContent = lsg('qf_n') || 'قيد فريد';
+    $('spN').textContent = CO.n || 'قيد فريد';
     chg(false); if (withSplash) { $('gate').classList.remove('on'); splash.classList.add('on'); splash.classList.remove('hide'); }
     if (!navigator.onLine) { fail('لا يوجد اتصال بالإنترنت. تحقّق من الشبكة وحاول مرة أخرى.'); return; }
     if (!APP) { gate(); return; }
@@ -771,7 +781,7 @@
     if (q === 'supIn') { try { document.getElementById('sup').style.display = 'none'; } catch (x) { } return; } /* البرنامج فيه زرار «دعم فني» بتاعه، فزرار البوابة يستخبى */
     if (q === 'shot') { if (PVC && e.source === src && e.data.s) PVC.postMessage({ k: 'shot', id: String(e.data.id || ''), u: APP, s: e.data.s }); }
     else if (q === 'painted') { if (e.source === src) pvOff(); }
-    else if (q === 'title') { if (e.source === src && !pvPick) document.title = String(e.data.t || 'قيد فريد').slice(0, 60) + ' - ' + (lsg('qf_n') || 'قيد فريد'); pvPick = pvF ? pvPick : ''; }
+    else if (q === 'title') { if (e.source === src && !pvPick) ttl(String(e.data.t || 'قيد فريد').slice(0, 60)); pvPick = pvF ? pvPick : ''; }
     else if (q === 'ready') { src = e.source; srcO = e.origin; pvSend(); hideAll(); chg(IN ? 0 : true); if (PHC) { if (Date.now() - PHC.t < 90000) try { e.source.postMessage({ qf: 'login', u: PHC.u, p: PHC.p }, e.origin); } catch (x) { } PHC = null; } }
     else if (q === 'in') { pvSend(); IN = true; if ($('rm').checked) lss('qf_in', '1'); chg(0); hideAll(); lvOn(); }
     else if (q === 'out') { IN = false; lss('qf_in', ''); chg(true); lvOff(1); }
@@ -781,7 +791,7 @@
     else if (q === 'leave') leave();
   });
   frame.addEventListener('load', function () { if (frame.getAttribute('src')) setTimeout(function () { if (!ready && frame.getAttribute('src')) { hideAll(); chg(IN ? 0 : true); } }, 6000); });
-  function leave() { lvOff(1); SCN = null; clearTimeout(timer); frame.removeAttribute('src'); frame.dataset.app = ''; APP = ''; IN = false; BAR = ''; document.documentElement.style.background = ''; document.documentElement.classList.remove('qf-own'); ['qf_app', 'qf_in', 'qf_sc'].forEach(function (k) { lss(k, ''); }); gate(); }
+  function leave() { lvOff(1); SCN = null; coSet(); clearTimeout(timer); frame.removeAttribute('src'); frame.dataset.app = ''; APP = ''; IN = false; BAR = ''; document.documentElement.style.background = ''; document.documentElement.classList.remove('qf-own'); ['qf_app', 'qf_in', 'qf_sc'].forEach(function (k) { lss(k, ''); }); gate(); }
 
   $('retry').addEventListener('click', function () { load(true); });
   $('direct').addEventListener('click', function () { if (APP) location.href = APP; });
@@ -802,7 +812,7 @@
       if (!d) { if (!$('gate').classList.contains('on')) gate(1); $('er').textContent = REG || OLD ? (FLD ? 'لا توجد شركة بهذا الاسم أو الرمز في هذا المجال. تحقّق من ذلك مع إدارة شركتك.' : 'لا توجد شركة بهذا الرمز. تحقّق من الرمز مع إدارة شركتك.') : 'تعذّر تحميل قائمة الشركات. تحقّق من الاتصال وحاول مرة أخرى.'; return; }
       var sc = d.byName ? d.n : v.trim();
       if (r) keep({ c: d.link ? d.u : sc, n: d.n, t: d.t, k: d.c || '', f: d.byName ? FLD : '' });
-      lss('qf_n', d.n); lss('qf_t', d.t || ''); lss('qf_k', d.c || '');
+      lss('qf_n', d.n); lss('qf_t', d.t || ''); lss('qf_k', d.c || ''); coSet(d.n, d.t, d.c, d.link ? '' : sc);
       $('go').disabled = true; $('go').textContent = 'جارٍ الفتح…';
       /* كل البرامج بتفتح جوه البوابة، والعنوان يفضل على موقعك */
       lss('qf_app', r ? d.u : ''); lss('qf_sc', r && !d.link ? sc : ''); lss('qf_f', r && d.byName ? FLD : '');
@@ -819,7 +829,7 @@
   $('phBtn').addEventListener('click', phShow); $('phBtn2').addEventListener('click', phShow);
   $('phBack').addEventListener('click', function () { $('phP').value = ''; step(1); });
   function phOpen(d, u, p) {
-    lss('qf_n', d.n); lss('qf_t', d.t || ''); lss('qf_k', d.c || ''); lss('qf_app', ''); lss('qf_sc', '');
+    lss('qf_n', d.n); lss('qf_t', d.t || ''); lss('qf_k', d.c || ''); lss('qf_app', ''); lss('qf_sc', ''); coSet(d.n, d.t, d.c, '');
     if (d.u !== APP) { IN = false; lss('qf_in', ''); }
     PHC = { u: u, p: p, t: Date.now() }; $('phP').value = ''; $('phL').innerHTML = '';
     SCN = ''; APP = d.u; load(true);
@@ -881,7 +891,7 @@
   chips();
   /* تسخين الدليل أول ما الصفحة تفتح، عشان لما العميل يكتب رمزه اسم شركته يظهر على طول */
   regLoad(function (R) { if (R && R.reg && window.fetch) try { fetch(R.reg + '?f=school&p=qfwarm').catch(function () { }); } catch (e) { } });
-  function saved() { return { n: lsg('qf_n') || 'قيد فريد', t: lsg('qf_t'), c: lsg('qf_k'), m: 'frame', u: APP }; }
+  function saved() { return { n: CO.n || 'قيد فريد', t: CO.t, c: CO.k, m: 'frame', u: APP }; }
   var LV = !qa && !/[?&](gate|change|reset)=1/.test(qs) ? lvG() : null;
   if (LV && (qc ? !!LV.sc && norm(LV.sc) === norm(qc) : !QF || fits(QF, LV.t))) { var np0 = qc ? newPath(LV.t, qc) : ''; if (np0) try { history.replaceState(null, '', np0); } catch (e) { } lvGo(LV); }
   else if (qc && !qa) { /* رابط فيه رمز الشركة: شاشة البوابة بتظهر الأول والشركة مكتوبة جاهزة، والعميل يدوس «متابعة» (عشان يشوف الدعم الفني والاستشارات) */
