@@ -13,11 +13,34 @@ setT(g('qxT')||'a');setInterval(function(){if((g('qxT')||'a')=='a')setT('a')},60
 if(!$q('qxBl')){var bl=document.createElement('div');bl.id='qxBl';bl.innerHTML='<i></i><i></i><i></i>';B.insertBefore(bl,B.firstChild)}
 /* الأزرار الأساسية تطلع برا الغلاف عشان تبقى شريط عايم */
 var hb0=document.querySelector('.cover .hb');if(hb0)B.appendChild(hb0);
-/* شاشة الدخول */
-var au=$q('auth');if(au&&!au.querySelector('.qxArt')){var a=document.createElement('div');a.className='qxArt';
- a.innerHTML='<span style="width:96px;height:96px;top:46px;right:48px;font-size:44px">🏫</span><span style="width:80px;height:80px;top:96px;left:60px;font-size:38px;animation-delay:-1s">✈️</span><span style="width:72px;height:72px;top:210px;right:150px;font-size:34px;animation-delay:-2s">🥪</span><span style="width:66px;height:66px;top:250px;left:40px;font-size:30px;animation-delay:-3s">⚽</span><span style="width:60px;height:60px;top:330px;right:56px;font-size:28px;animation-delay:-1.5s">🩸</span><h2>قيد فريد</h2><p>كل شركاتك في مكان واحد</p>';
- var fc=au.querySelector('.qa-card'),wr=document.createElement('div');wr.className='qxLg';au.insertBefore(wr,fc);wr.appendChild(a);wr.appendChild(fc);
- var hi=$q('aG');if(hi&&!/👋/.test(hi.textContent))hi.textContent=hi.textContent+' 👋'}
+/* شاشة الدخول: باب المكتب. صورتان (مغلق ومفتوح)، والدرفتان مقصوصتان من الأولى وتدوران بعد نجاح الدخول */
+var au=$q('auth');if(au&&!$q('lgS'))(function(){
+ var PV='?v=1',L=0.38079,R=0.61921,T=0.2675,BT=0.85759,IW=2100,IH=1400,TOP=.045,BOT=.955,O='https://mahmoud-metwally-accountant.github.io/qf/office/',S=document.createElement('div'),z='',W=0,H=0,pre,run=0,went=0;
+ S.id='lgS';S.setAttribute('aria-hidden','true');S.innerHTML='<div class="lgi"><img class="lgo" alt=""><img class="lgc" alt=""><u class="lgl"></u><u class="lgr"></u><s></s></div><b class="lgf"></b>';B.appendChild(S);
+ var I=S.firstChild,o=I.children[0],c=I.children[1],l=I.children[2],r=I.children[3];
+ function fit(){var w=innerWidth,h=innerHeight,n=w<h*1.45,cd=au.querySelector('.qa-card');S.classList.toggle('lgN',n);au.classList.toggle('lgN',n);
+  if(n){if(w!=W||!H){var free=Math.max(230,Math.min(h-cd.offsetHeight+24,w*1.24));H=free}}else H=h;W=w;
+  var k=H/(IH*(BOT-TOP)),iw=IW*k,ih=IH*k,cx=n?w/2:Math.min(w*.35,cd.getBoundingClientRect().left-iw*.25);I.style.width=iw+'px';I.style.height=ih+'px';I.style.left=(cx-iw/2)+'px';I.style.top=(-TOP*ih)+'px';
+  I.style.transformOrigin=(L+R)*50+'% '+(T+BT)*50+'%';S.style.setProperty('--dx',(w/2-cx)+'px');S.style.setProperty('--dy',(h*.48-(-TOP*ih+ih*(T+BT)/2))+'px');
+  [[l,L],[r,(L+R)/2]].forEach(function(x){var e=x[0].style,dw=iw*(R-L)/2;e.left=iw*x[1]+'px';e.top=ih*T+'px';e.width=dw+'px';e.height=ih*(BT-T)+'px';e.backgroundSize=iw+'px '+ih+'px';e.backgroundPosition=-iw*x[1]+'px '+-ih*T+'px'});
+  var s=I.children[4].style;s.left=iw*L+'px';s.width=iw*(R-L)+'px';s.top=ih*T+'px';s.height=ih*(BT-T)+'px';if(n)au.style.setProperty('--sh',H+'px');S.style.setProperty('--sh',H+'px')}
+ function on(){if(z=='on')return;z='on';run++;S.className='';if(!c.src){c.src=O+'lg-door.webp'+PV;l.style.backgroundImage=r.style.backgroundImage='url('+c.src+')';c.onload=function(){setTimeout(function(){o.src=O+'lg-room.webp'+PV},300)}}S.style.display='block';H=0;fit()}
+ function off(){if(z!='on')return;z='';var n=++run,fast=!went||!o.complete||!o.naturalWidth||matchMedia('(prefers-reduced-motion:reduce)').matches;went=0;S.classList.remove('busy');if(fast){S.style.display='none';return}S.classList.add('go');setTimeout(function(){if(n==run){S.style.display='none';S.className=''}},1300)}
+ function see(){getComputedStyle(au).display=='none'?off():on()}
+ new MutationObserver(see).observe(au,{attributes:true,attributeFilter:['style']});addEventListener('resize',function(){if(z=='on')fit()});
+ /* النصوص بالفصحى، والدوال نفسها كما هي */
+ var TX={'انتهت الجلسة، ادخل تاني.':'انتهت الجلسة. سجّل الدخول من جديد.','كلمتين السر مش زي بعض.':'كلمتا السر غير متطابقتين.','دخلت بكلمة سر مؤقتة. اختار يوزر وكلمة سر جداد عشان تكمّل.':'دخلت بكلمة سر مؤقتة. اختر اسم مستخدم وكلمة سر جديدين للمتابعة.','لسه ما اتعملش يوزر وكلمة سر. افتح رابط اللوحة الأصلي وإنت داخل بجيميلك واختارهم من هناك.':'لم يُنشأ اسم مستخدم وكلمة سر بعد. افتح رابط اللوحة الأصلي وأنت داخل بحساب جوجل، واخترهما من هناك.'},er=$q('aE'),bt=$q('aB');
+ function fix(){var t=er.textContent,n=TX[t]||t.replace(/^اتبعتت قبل كده من شوية على (.*)، صالحة نص ساعة\.$/,'أُرسلت قبل قليل إلى $1، وهي صالحة نصف ساعة.').replace(/^بعتنا كلمة سر مؤقتة على إيميلك (.*)، صالحة نص ساعة\.$/,'أرسلنا كلمة سر مؤقتة إلى بريدك $1، وهي صالحة نصف ساعة.');if(n!=t)er.textContent=n}
+ function words(){var m=window.AM||'in',h=new Date().getHours(),g=h>=4&&h<12?'صباح الخير':'مساء الخير';$q('aG').textContent=g+' أستاذ محمود';
+  $q('aT').textContent=m=='setup'?'اختر اسم المستخدم وكلمة السر':m=='ch'?'تغيير اسم المستخدم وكلمة السر':'';$q('aS').textContent=m=='setup'?'تدخل بهما من أي جوال أو كمبيوتر. كلمة السر 10 أحرف على الأقل، فيها حروف وأرقام، ولا تستخدمها في مكان آخر.':m=='ch'?'اكتب كلمة السر الحالية، ثم الاسم وكلمة السر الجديدين.':'';bt.textContent=m=='in'?'تسجيل الدخول':'حفظ ودخول';fix()}
+ var P2={aO:'كلمة السر الحالية',aU:'اسم المستخدم',aP:'كلمة السر',aP2:'أعد كتابة كلمة السر'};for(var k in P2){$q(k).placeholder=P2[k];$q(k).setAttribute('aria-label',P2[k])}
+ var rm=$q('aRw');rm.querySelector('b').textContent='تذكرني على هذا الجهاز';rm.querySelector('small').textContent='تبقى داخلًا 30 يومًا ما لم تضغط «خروج». لا تخترها على جهاز غيرك.';
+ var EY='<svg viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/><path class="x" d="M4 20L20 4"/></svg>';[].forEach.call(au.querySelectorAll('.qa-eye'),function(e){e.innerHTML=EY});
+ var sa=window.showAuth;if(sa)window.showAuth=function(){var v=sa.apply(this,arguments);words();if(z=='on'){H=0;fit()}return v};
+ new MutationObserver(function(){fix();if(er.textContent&&bt.dataset.b){S.classList.remove('no');void S.offsetWidth;S.classList.add('no')}if(z=='on'&&S.classList.contains('lgN'))fit()}).observe(er,{childList:true,characterData:true,subtree:true});
+ new MutationObserver(function(){var d=bt.disabled;S.classList.toggle('busy',d);if(d){bt.dataset.b=1;went=1;bt.textContent='جارٍ الدخول…'}else{if(getComputedStyle(au).display!='none'){bt.textContent=(window.AM||'in')=='in'?'تسجيل الدخول':'حفظ ودخول'}setTimeout(function(){delete bt.dataset.b;if(z=='on')went=0},0)}}).observe(bt,{attributes:true,attributeFilter:['disabled']});
+ words();see();
+})();
 /* شريط الأوامر والثيم */
 var cv=document.querySelector('.cover');
 if(cv&&!$q('qxTop')){var tp=document.createElement('div');tp.id='qxTop';
@@ -122,7 +145,7 @@ document.addEventListener('keydown',function(e){if((e.ctrlKey||e.metaKey)&&(e.ke
 
 
 /* ===== شاشة التحميل بشعار قيد فريد ===== */
-(function(){if($q('qxLd'))return;var l=document.createElement('div');l.id='qxLd';l.innerHTML='<div class="lg"><b>ق</b><i></i></div><p>بنفتح مكتبك…</p><small>قيد فريد · كل شركاتك في مكان واحد</small>';B.appendChild(l);
+(function(){if($q('qxLd'))return;var l=document.createElement('div');l.id='qxLd';l.innerHTML='<div class="lg"><b>ق</b><i></i></div><p>يُفتح مكتبك…</p><small>قيد فريد · كل شركاتك في مكان واحد</small>';B.appendChild(l);
  var t0=Date.now();function ready(){var au=$q('auth');return (window.D&&D.companies)||(au&&au.offsetParent!==null&&getComputedStyle(au).display!='none')||Date.now()-t0>12000}
  (function w(){if(ready()){l.classList.add('off');setTimeout(function(){l.remove()},700)}else setTimeout(w,200)})()})();
 /* ===== رسومات للشاشات الفاضية ===== */
