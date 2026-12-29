@@ -116,7 +116,7 @@
   function tick() {
     if (DEAD) return;
     var t = tok(), lg = d.getElementById('login'); if (lg && !lg.classList.contains('hide') && lg.offsetParent) t = '';
-    if (t !== TKN) { TKN = t; Q.i = null; Q.H = []; FF = null; busy = 0; SEQ++; HOST.je = null; kill(); if (t && !d.getElementById('feroB')) setTimeout(function () { if (tok() === t) api('qfaInfo', [], function (r) { var v1 = function () { Q.i = r; HOST.hook(); if (r.can || (r.set && !r.has)) mount(); }; if (r.v >= 2 && !window.QFAI3_OFF) return up(t, r, v1); v1(); }, function () { }); }, 1500); return; }
+    if (t !== TKN) { TKN = t; Q.i = null; Q.H = []; FF = null; busy = 0; SEQ++; HOST.je = null; kill(); var gf = 0; try { gf = typeof google.script.run.qfaInfo === 'function'; } catch (e) { } if (t && (gf || !d.getElementById('feroB'))) setTimeout(function () { if (tok() === t) api('qfaInfo', [], function (r) { var v1 = function () { if (d.getElementById('feroB')) return; Q.i = r; HOST.hook(); if (r.can || (r.set && !r.has)) mount(); }; if (r.v >= 2 && !window.QFAI3_OFF) return up(t, r, v1); v1(); }, function () { }); }, 1500); return; }
     if (Q.i && d.getElementById('qfAi')) look();
   }
   d.addEventListener('keydown', function (e) { if (e.key === 'Escape' && $('p')) close(); });

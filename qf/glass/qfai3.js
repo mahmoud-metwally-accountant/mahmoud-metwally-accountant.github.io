@@ -70,11 +70,31 @@
       ['bag', 'الشركات', '#0891b2', 'cos', ['كم المستحق علينا لكل شركة؟', 'ما أكبر خمسة مستحقات للموردين؟']],
       ['plane', 'السياحة', '#be185d', '', ['ما ربحية السياحة والعمرة هذا الشهر؟', 'ما الأقساط المستحقة على الحجوزات؟']],
       ['je', 'قيد يدوي', '#475569', 'man', ['>جهّز قيد تسوية إيجار بمبلغ 3,000 جنيه من الخزنة', '@أرفق صورة مستند ليقرأه فيرو']]
+    ],
+    cant: [
+      ['coll', 'المبيعات', '#0e9f6e', '', ['كم مبيعات اليوم وهذا الشهر؟', 'قارن مبيعات هذا الشهر بالشهر السابق', 'ما أكثر أيام الأسبوع مبيعًا؟']],
+      ['prof', 'الأرباح', '#7c3aed', '', ['ما أكثر الأصناف ربحًا هذا الشهر؟', 'كم صافي الربح هذا الشهر؟', 'ما الأصناف التي هامش ربحها ضعيف؟']],
+      ['shirt', 'المخزون', '#d97706', '', ['ما الأصناف التي قاربت النفاد؟', 'ما الأصناف التي تنتهي صلاحيتها قريبًا؟', 'كم قيمة المخزون الآن؟']],
+      ['bank', 'الصندوق والبنك', '#2563eb', '', ['كم رصيد الصندوق والبنك الآن؟', 'هل يوجد فرق في آخر جرد للصندوق؟', 'كم أُودع في البنك هذا الشهر؟']],
+      ['exp', 'المصروفات', '#e0672b', '', ['ما أكبر خمسة مصروفات هذا الشهر؟', 'كم الهالك هذا الشهر وما أسبابه؟']],
+      ['bag', 'الموردون', '#0891b2', '', ['كم المستحق للموردين الآن؟', 'كم اشترينا هذا الشهر؟']],
+      ['vat', 'الضريبة', '#be185d', '', ['ما ضريبة القيمة المضافة المستحقة هذا الربع؟']],
+      ['je', 'قيد يومية', '#475569', 'je', ['>جهّز قيد إيجار المقصف لهذا الشهر بمبلغ 2,000 ريال من البنك', '@أرفق صورة مستند ليقرأه فيرو']]
+    ],
+    tour: [
+      ['plane', 'الحجوزات', '#2563eb', '', ['كم ملف حجز هذا الشهر وما قيمتها؟', 'ما الرحلات خلال عشرة أيام؟', 'ما الملفات التي لم تُؤكد بعد؟']],
+      ['coll', 'العملاء', '#0e9f6e', '', ['من عليهم أكبر مبالغ من العملاء؟', 'من يسافر قريبًا وعليه مبلغ؟', 'من العملاء الذين لم يحجزوا منذ مدة؟']],
+      ['bank', 'الخزنة والبنك', '#d97706', '', ['كم رصيد الخزنة والبنك الآن؟', 'ما أكبر حركات النقدية هذا الشهر؟']],
+      ['prof', 'الأرباح', '#7c3aed', '', ['ما ربح كل نوع حجز هذا الشهر؟', 'قارن أرباح هذا الشهر بالشهر السابق']],
+      ['bag', 'الموردون', '#0891b2', '', ['كم المستحق علينا لكل مورد؟', 'من أكبر الموردين هذا الشهر؟']],
+      ['exp', 'المصروفات', '#e0672b', '', ['ما أكبر خمسة مصروفات هذا الشهر؟', 'كم مرتبات هذا الشهر؟']],
+      ['ord', 'الإلغاءات', '#be185d', '', ['ما الحجوزات الملغاة هذا الشهر وأسبابها؟']],
+      ['je', 'قيد يومية', '#475569', 'je', ['>جهّز قيد إيجار المكتب بمبلغ 5,000 جنيه من الخزنة', '@أرفق صورة مستند ليقرأه فيرو']]
     ]
   };
   /* أسئلة عن الشاشة المفتوحة: أول نمط يطابق اسمها. وما لا نمط له فيه سؤالان عامان عنها */
   var CX = [[/الرئيسية|لوحة (المتابعة|العمل)/, ['لخّص لي الوضع اليوم', 'ما الذي يحتاج قراري الآن؟']], [/القوائم|التقارير المالية|تقارير المالك/, ['اشرح لي هذه القوائم في خمسة أسطر', 'لماذا تغيّر الصافي عن الشهر الماضي؟']], [/ميزان/, ['هل الميزان متوازن؟', 'ما أكبر خمسة أرصدة فيه؟']], [/يومية|قيود/, ['ما آخر عشرة قيود سُجّلت؟', 'هل توجد قيود غير متوازنة؟']], [/بنك/, ['ما أكبر حركات البنك هذا الشهر؟']], [/عهد/, ['ما العهد التي تأخرت تسويتها؟', 'كم إجمالي العهد القائمة؟']], [/موازنة|ميزانية/, ['ما البنود التي تجاوزت الموازنة؟']], [/ضريبة/, ['كم المستحق عن هذا الربع؟']], [/رواتب|الموظف/, ['كم إجمالي رواتب هذا الشهر؟', 'ما الذي تغيّر عن الشهر السابق؟']], [/كشف حساب/, ['لخّص لي هذا الحساب']], [/إعدادات|المستخدم|نسخ|سجل|تعلّم|محادثة|الشات/, null]];
-  function nav() { return [].slice.call(d.querySelectorAll('#nav a')).map(function (a) { var k = a.getAttribute('data-k') || (/^n_/.test(a.id) ? a.id.slice(2) : ''), t = (a.lastChild && a.querySelector('.tx7,.nt,.tx') || a).textContent.replace(/^[^\u0600-\u06ffA-Za-z]+/, '').trim(); return [t, k]; }).filter(function (x) { return x[1] && x[0].length > 2; }); }
+  function nav() { return [].slice.call(d.querySelectorAll('#nav a')).map(function (a) { var k = a.getAttribute('data-k') || a.getAttribute('data-go') || (/^n_/.test(a.id) ? a.id.slice(2) : ''), t = (a.lastChild && a.querySelector('.tx7,.nt,.tx') || a).textContent.replace(/^[^\u0600-\u06ffA-Za-z]+/, '').trim(); return [t, k]; }).filter(function (x) { return x[1] && x[0].length > 2; }); }
   function topics() { var N = nav().map(function (x) { return x[1]; }); return (SK[Q.i.k] || []).filter(function (s) { return !s[3] || N.indexOf(s[3]) >= 0; }); }
   function lbl(q) { return q.replace(/^[>@]/, ''); }
 
@@ -174,12 +194,13 @@
   ].join('');
 
   /* ---------- البناء ---------- */
+  function sch() { try { return typeof google.script.run.qfaInfo === 'function'; } catch (e) { return false; } }
   function mount() {
-    if (d.getElementById('qfAi')) return; var h = d.createElement('div'); h.id = 'qfAi'; h.className = 'noprint'; var r = h.attachShadow({ mode: 'open' }), s = d.createElement('style'), w = d.createElement('div'); s.textContent = CS; w.id = 'r'; h.style.setProperty('--f', getComputedStyle(d.body).fontFamily);
+    if (d.getElementById('qfAi')) return; if (d.getElementById('feroB') && !d.getElementById('qfOf')) { var of = d.createElement('style'); of.id = 'qfOf'; of.textContent = '#feroB,#feroP{display:none!important}'; d.head.appendChild(of); } var h = d.createElement('div'); h.id = 'qfAi'; h.className = 'noprint'; var r = h.attachShadow({ mode: 'open' }), s = d.createElement('style'), w = d.createElement('div'); s.textContent = CS; w.id = 'r'; h.style.setProperty('--f', getComputedStyle(d.body).fontFamily);
     w.innerHTML = '<i id="pb"></i><button id="fab" type="button" title="فيرو، مساعدك الذكي (Ctrl + مسافة)" aria-label="فتح المساعد الذكي فيرو">' + fabS() + '</button>'; r.appendChild(s); r.appendChild(w); d.body.appendChild(h);
     ['keydown', 'keyup', 'keypress', 'input', 'change', 'paste', 'dragenter', 'dragover', 'dragleave', 'drop'].forEach(function (e) { h.addEventListener(e, function (v) { if (e === 'keydown' && hot(v)) return; v.stopPropagation(); if (e === 'keydown' && v.key === 'Escape') esc(); }); }); $('fab').onclick = function () { burst(); open(); }; look();
   }
-  function kill() { var h = d.getElementById('qfAi'); if (h) h.remove(); look.k = ''; }
+  function kill() { var of = d.getElementById('qfOf'); if (of) of.remove(); var h = d.getElementById('qfAi'); if (h) h.remove(); look.k = ''; }
   function close() { var p = $('p'); if (!p) return; keep(); p.remove(); var f = $('fab'); if (f) { f.hidden = false; f.focus({ preventScroll: true }); } look(); }
   function esc() { if (!$('P').hidden) return palOff(); if (!$('G').hidden) { $('G').hidden = true; return; } if ($('D')) return $('D').remove(); if ($('S') && Q.i.can) return $('S').remove(); close(); }
   function hot(e) { if ((e.ctrlKey || e.metaKey) && !e.altKey && !e.shiftKey && (e.code === 'Space' || e.key === ' ')) { e.preventDefault(); e.stopPropagation(); if ($('p')) close(); else open(); return true; } }
@@ -191,7 +212,7 @@
   function open() {
     var f = $('fab'); if (!f || $('p')) return; look(); var p = d.createElement('section'); p.id = 'p'; p.setAttribute('role', 'dialog'); p.setAttribute('aria-label', 'المساعد الذكي فيرو'); f.hidden = true;
     var B = function (i, c, t) { return '<button type="button" id="' + i + '" title="' + t + '" aria-label="' + t + '">' + sv(IC[c]) + '</button>'; };
-    p.innerHTML = '<div id="H">' + mas('mh', 1) + '<div class="t">فيرو<small id="sm">يقرأ دفاترك ولا يعدّلها</small></div><svg class="sky" viewBox="0 0 390 142" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><g fill="currentColor">' + SKY[Q.i.k === 'lab' ? 'eg' : 'sa'] + '</g><rect y="118" width="390" height="40" fill="currentColor"/></svg>' + B('z', 'sz', ST[0]) + B('gr', 'gear', 'النموذج والإعداد') + B('nw', 'add', 'محادثة جديدة') + B('hi', 'clock', 'المحادثات السابقة') + B('cx', 'x', 'إغلاق') + '</div><div id="G" hidden></div><div id="W"></div><div id="L" aria-live="polite" hidden></div>' +
+    p.innerHTML = '<div id="H">' + mas('mh', 1) + '<div class="t">فيرو<small id="sm">يقرأ دفاترك ولا يعدّلها</small></div><svg class="sky" viewBox="0 0 390 142" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><g fill="currentColor">' + SKY[(Q.i.k === 'lab' || Q.i.k === 'tour') ? 'eg' : 'sa'] + '</g><rect y="118" width="390" height="40" fill="currentColor"/></svg>' + B('z', 'sz', ST[0]) + B('gr', 'gear', 'النموذج والإعداد') + B('nw', 'add', 'محادثة جديدة') + B('hi', 'clock', 'المحادثات السابقة') + B('cx', 'x', 'إغلاق') + '</div><div id="G" hidden></div><div id="W"></div><div id="L" aria-live="polite" hidden></div>' +
       '<div id="F"><div id="nt" role="status" hidden></div><div id="qq" aria-live="polite"></div><div id="rp"></div><div id="fn"></div><div id="rw"><label class="rb" title="إرفاق صورة أو ملف PDF" tabindex="0" role="button" id="fl">' + sv(IC.clip, 21) + '<input type="file" id="fi" accept="image/*,application/pdf" hidden></label>' + '<button type="button" class="rb" id="pq" title="الأسئلة الجاهزة" aria-label="الأسئلة الجاهزة">' + sv(IC.bolt, 21) + '</button><textarea id="q" rows="1" placeholder="اكتب سؤالك" aria-label="سؤالك"></textarea><button type="button" class="rb" id="go" title="إرسال" aria-label="إرسال">' + sv(IC.send, 21) + '</button></div></div><div id="P" hidden></div>';
     $('r').appendChild(p); size(+ls('qfa3z') || 0); geo(); wire(p); list(); bars(); if (busy) { p.classList.add('bz'); face(2); $('sm').textContent = 'يراجع الحسابات…'; } else if (QQ.length) { var w = QQ.join('\n'); QQ = []; bars(); fill(w); } if (!Q.i.can) setts(); else if (wide()) $('q').focus({ preventScroll: true });
   }
@@ -296,14 +317,14 @@
   /* روابط داخل الإجابة: مستند، حساب، مشترك، عميل، شاشة. تفتح شاشات البرنامج نفسها بصلاحية المستخدم */
   function links(root) {
     var K = Q.i.k, N = nav(), has = function (k) { return N.some(function (x) { return x[1] === k; }); }, R = [];
-    if (K === 'jam') { if (typeof window.dcO === 'function') R.push(['d', '(?:PV|IV|KS|CC|IO|F|X|E|L|B|I|C|M|R|Y|V)\\d{1,7}', 'فتح المستند']); if (has('led') && typeof window.lo6 === 'function') R.push(['a', '[1-5]\\d{7,11}', 'فتح كشف الحساب']); } if (K === 'club' && has('stmt') && typeof window.stmtOf === 'function') R.push(['s', 'S\\d{1,6}', 'فتح كشف الحساب']); if (K === 'lab' && has('stmt')) R.push(['p', '[AC]\\d{4}', 'فتح كشف الحساب']);
+    if (K === 'jam') { if (typeof window.dcO === 'function') R.push(['d', '(?:PV|IV|KS|CC|IO|F|X|E|L|B|I|C|M|R|Y|V)\\d{1,7}', 'فتح المستند']); if (has('led') && typeof window.lo6 === 'function') R.push(['a', '[1-5]\\d{7,11}', 'فتح كشف الحساب']); } if (K === 'club' && has('stmt') && typeof window.stmtOf === 'function') R.push(['s', 'S\\d{1,6}', 'فتح كشف الحساب']); if (K === 'lab' && has('stmt')) R.push(['p', '[AC]\\d{4}', 'فتح كشف الحساب']); if ((K === 'cant' || K === 'tour') && has('stm')) R.push(['g', '[1-4]\\d{6}', 'فتح كشف الحساب']);
     var re = new RegExp('(^|[^A-Za-z0-9\\u0660-\\u0669_\\-\\/.,])(?:' + (R.length ? R.map(function (x) { return '(' + x[1] + ')'; }).join('|') : '(?!)') + ')(?![A-Za-z0-9_]|[.,\\-\\/]\\d)|«([^«»\\n]{4,60})»', 'g'), w = d.createTreeWalker(root, NodeFilter.SHOW_TEXT), L = [], n; while ((n = w.nextNode())) if (!n.parentNode.closest('a,button,.hr,.sm,.dr')) L.push(n);
     L.forEach(function (n) {
       var s = n.data, o = '', at = 0, m, hit = 0; re.lastIndex = 0; while ((m = re.exec(s))) { var x = null, v = '', pre = m[1] || '', sc = m[R.length + 2]; if (sc) { var k = N.filter(function (q) { return q[0] === sc.trim(); })[0]; if (k) { x = ['g', '', 'فتح الشاشة']; v = k[1]; } } else for (var j = 0; j < R.length; j++) if (m[j + 2]) { x = R[j]; v = m[j + 2]; } if (!x) continue; o += E(s.slice(at, m.index)) + (sc ? '«' : E(pre)) + '<a class="k" role="button" tabindex="0" data-l="' + x[0] + '" data-v="' + E(v) + '" title="' + x[2] + '">' + E(sc || v) + '</a>' + (sc ? '»' : ''); at = m.index + m[0].length; hit = 1; }
       if (hit) { var sp = d.createElement('span'); sp.innerHTML = o + E(s.slice(at)); n.parentNode.replaceChild(sp, n); }
     });
   }
-  function jump(k, v) { close(); try { if (k === 'd') window.dcO(v); else if (k === 'a') window.lo6(v); else if (k === 's') window.stmtOf(v); else if (k === 'p') window.go('stmt', v); else window.go(v); } catch (e) { } }
+  function jump(k, v) { close(); try { if (k === 'd') window.dcO(v); else if (k === 'a') window.lo6(v); else if (k === 's') window.stmtOf(v); else if (k === 'p') window.go('stmt', v); else if (k === 'g') window.go('stm', { acc: v }); else window.go(v); } catch (e) { } }
   function qOf(i) { return Q.H[i - 1] && Q.H[i - 1].role === 'user' ? Q.H[i - 1].text : ''; }
   function list(still) {
     var L = $('L'), H = Q.H, p = $('p'); if (!L) return; p.classList.toggle('f0', !H.length); $('W').hidden = !!H.length; L.hidden = !H.length; if (!H.length) { $('sm').textContent = 'يقرأ دفاترك ولا يعدّلها'; face(1, 1); L.innerHTML = ''; return hub(); }
@@ -443,6 +464,7 @@
     je: null, hook: function () {
       var i = Q.i; if (!i) return; if (i.je && typeof window.mjForm === 'function' && typeof window.gs === 'function') HOST.je = function (x) { window.gs('mjList', [], function (r) { MJD = r; window.mjForm(''); d.getElementById('mj_d').value = x.d; d.getElementById('mj_s').value = x.s; d.getElementById('mj_l').innerHTML = ''; x.l.forEach(function (l) { window.mjAdd(l); }); window.mjTot(); }); };
       if (i.je && !HOST.je && typeof window.manScr === 'function' && typeof window.go === 'function') HOST.je = function (x) { window.go('man'); (function w(n) { var b = d.getElementById('m_b'), S = d.getElementById('m_ds'); if (!b || !S) return n < 60 && setTimeout(function () { w(n + 1); }, 150); d.getElementById('m_dt').value = x.d; var tb = b.parentNode; if (tb.style) tb.style.minWidth = '640px'; S.value = x.s; while (b.querySelectorAll('.ml').length < x.l.length) d.getElementById('m_add').click(); [].forEach.call(b.querySelectorAll('.ml'), function (r, k) { var l = x.l[k]; if (!l) return; r.querySelector('.m_a').value = (String(l[0]).match(/^\d+/) || [''])[0]; r.querySelector('.m_d').value = l[1] || ''; r.querySelector('.m_c').value = l[2] || ''; }); })(0); };
+      if (i.je && !HOST.je && (i.k === 'cant' || i.k === 'tour') && typeof window.go === 'function') HOST.je = function (x) { window.go('je', { pre: 1, d: x.d, desc: x.s, lines: x.l.map(function (l) { return [(String(l[0]).match(/^\d+/) || [''])[0], '', l[1] || '', l[2] || '', '', '']; }) }); };
       if (i.inv && typeof window.setLst === 'function' && !window.setLst.qfa) { var o = window.setLst; window.setLst = function () { var r = o.apply(this, arguments); try { invB(); } catch (e) { } return r; }; window.setLst.qfa = 1; if (d.getElementById('s_l')) try { invB(); } catch (e) { } }
       if (i.set) ['settings', 'usersScr'].forEach(function (f) { if (typeof window[f] !== 'function' || window[f].qfa || f === 'usersScr' && window.settings) return; var s = window[f]; window[f] = function () { var r = s.apply(this, arguments); setTimeout(function () { card(0); }, 0); return r; }; window[f].qfa = 1; if (onS()) card(0); });
     }
@@ -473,7 +495,7 @@
   function got(r) { if (r && r.v >= 3) more(); Q.i = r; mine(); HOST.hook(); if (r.can || (r.set && !r.has)) mount(); }
   function tick() {
     var t = tok(), lg = d.getElementById('login'); if (lg && !lg.classList.contains('hide') && lg.offsetParent) t = '';
-    if (t !== TKN) { TKN = t; Q.i = null; Q.H = []; FF = null; RP = ''; QQ = []; busy = 0; SEQ++; HOST.je = null; kill(); if (t && !d.getElementById('feroB')) setTimeout(function () { if (tok() === t) api('qfaInfo', [], got, function () { }); }, 1500); return; }
+    if (t !== TKN) { TKN = t; Q.i = null; Q.H = []; FF = null; RP = ''; QQ = []; busy = 0; SEQ++; HOST.je = null; kill(); if (t && (!d.getElementById('feroB') || sch())) setTimeout(function () { if (tok() === t) api('qfaInfo', [], got, function () { }); }, 1500); return; }
     if (Q.i && d.getElementById('qfAi')) look();
   }
   /* يبدأ من بيانات qfai.js حتى لا يتكرر الطلب عند الدخول */
