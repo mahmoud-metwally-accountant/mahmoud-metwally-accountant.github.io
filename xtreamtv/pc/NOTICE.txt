@@ -6,4 +6,4 @@ This program uses, unmodified:
 - FFmpeg and the other libraries inside libmpv, under their own LGPL/BSD/MIT licenses (see the build link above).
 - Eclipse Temurin OpenJDK 25.0.1 runtime (GPL-2.0 with Classpath Exception): https://adoptium.net  License texts: rt\legal
 - Cairo font (SIL Open Font License 1.1): https://github.com/Gue3bara/Cairo
-- IBM Plex Sans Arabic font (SIL Open Font License 1.1): https://github.com/IBM/plex
+- IBM Plex Sans Arabic, Alexandria, Readex Pro and El Messiri fonts (SIL Open Font License 1.1): https://github.com/google/fonts
